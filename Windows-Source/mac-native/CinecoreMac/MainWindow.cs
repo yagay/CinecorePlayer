@@ -797,7 +797,14 @@ public sealed partial class MainWindow : Window
                     if (string.IsNullOrEmpty(folder) || !Directory.Exists(folder)) return new System.Collections.Generic.List<LibraryItem>();
                     return Directory.EnumerateFiles(folder).Where(LibraryStore.IsVideoPath)
                         .OrderBy(path => Path.GetFileName(path), StringComparer.CurrentCultureIgnoreCase)
-                        .Select(path => new LibraryItem { Path = path, Title = Path.GetFileNameWithoutExtension(path) })
+                        .Select(path =>
+                        {
+                            var info = new FileInfo(path);
+                            long size = 0;
+                            DateTime modified = default;
+                            try { size = info.Length; modified = info.LastWriteTimeUtc; } catch (IOException) { } catch (UnauthorizedAccessException) { }
+                            return new LibraryItem { Path = path, Title = Path.GetFileNameWithoutExtension(path), Bytes = size, SortDateUtc = modified };
+                        })
                         .ToList();
                 }
                 catch (System.IO.IOException) { return new System.Collections.Generic.List<LibraryItem>(); }
@@ -809,22 +816,32 @@ public sealed partial class MainWindow : Window
         var queue = hasList ? known : _videoQueue.ToList();
         var rows = new System.Collections.Generic.List<PlaybackQueuePanel.Row>();
         if (!queue.Any(item => string.Equals(item.Path, current, StringComparison.OrdinalIgnoreCase)))
-            rows.Add(new PlaybackQueuePanel.Row(_hud.Title, true, null));
+            rows.Add(new PlaybackQueuePanel.Row(_hud.Title, true, null, IsStream(current) ? null : current,
+                Duration: _hud.Duration, Height: _probe?.Height ?? 0, Position: _hud.Position, Width: _probe?.Width ?? 0,
+                Live: () => (_hud.Position, _hud.Duration, _probe?.Width ?? 0, _probe?.Height ?? 0)));
         for (int i = 0; i < queue.Count; i++)
         {
             var item = queue[i];
             int index = i;
             bool playing = string.Equals(item.Path, current, StringComparison.OrdinalIgnoreCase);
+            var resume = _library.ResumeFor(item);
             rows.Add(new PlaybackQueuePanel.Row(playing ? _hud.Title : item.Title, playing, playing ? null : () =>
             {
                 if (hasList) { PlayPlaybackListAt(queue, index, null); return; }
                 if (!_videoQueue.Remove(item)) return;
                 SaveResumePoint();
                 StartVideo(item.Path, item.Title);
-            }));
+            }, item.IsNetwork || IsStream(item.Path) ? null : item.Path, item.SortDateUtc, item.Bytes,
+                playing ? _hud.Duration : item.DurationMinutes > 0 ? item.DurationMinutes.Value * 60 : resume?.Duration ?? item.ResumeDuration,
+                item.VideoHeight > 0 ? item.VideoHeight : playing ? _probe?.Height ?? 0 : 0,
+                playing ? _hud.Position : resume?.Position ?? item.ResumeSeconds, playing ? _probe?.Width ?? 0 : 0,
+                playing ? () => (_hud.Position, _hud.Duration, _probe?.Width ?? 0, _probe?.Height ?? 0) : null));
         }
         if (_nextDlnaEpisode is { } episode && !queue.Any(item => string.Equals(item.Path, episode.Path, StringComparison.OrdinalIgnoreCase)))
-            rows.Add(new PlaybackQueuePanel.Row(episode.Title, false, OpenNextEpisodeFromPrompt));
+            rows.Add(new PlaybackQueuePanel.Row(episode.Title, false, OpenNextEpisodeFromPrompt,
+                Modified: episode.SortDateUtc, Bytes: episode.Bytes,
+                Duration: episode.DurationMinutes > 0 ? episode.DurationMinutes.Value * 60 : episode.ResumeDuration,
+                Height: episode.VideoHeight, Position: episode.ResumeSeconds));
 
         _playbackQueueAnchor = at;
         _hud.ResetPanels();

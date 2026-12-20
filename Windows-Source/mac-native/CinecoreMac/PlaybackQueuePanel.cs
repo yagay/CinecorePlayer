@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.IO;
+using System.Threading;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
@@ -9,13 +11,25 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Media;
+using Avalonia.Media.Imaging;
 using Avalonia.Threading;
 
 namespace CinecoreMac;
 
 internal sealed class PlaybackQueuePanel : Grid
 {
-    internal sealed record Row(string Title, bool IsCurrent, Action? Play);
+    internal sealed record Row(string Title, bool IsCurrent, Action? Play,
+        string? Path = null, DateTime Modified = default, long Bytes = 0, double Duration = 0, int Height = 0,
+        double Position = 0, int Width = 0, Func<(double Position, double Duration, int Width, int Height)>? Live = null);
+    private static readonly (string Key, string Label)[] SortModes =
+    {
+        ("original", "Ordine originale"), ("title", "Nome"), ("date", "Data di modifica"),
+        ("size", "Dimensione file"), ("duration", "Durata"), ("resolution", "Risoluzione")
+    };
+    private readonly ComboBox _sort;
+    private readonly Button _direction;
+    private readonly CheckBox _preview;
+    private bool _descending = MacSettings.Get("playbackQueueDescending", false);
     public event Action? Dismissed;
 
     private static readonly IBrush PanelFill = new SolidColorBrush(Color.FromRgb(20, 25, 33));
@@ -40,7 +54,7 @@ internal sealed class PlaybackQueuePanel : Grid
             Width = 360, Padding = new Thickness(12),
             Background = PanelFill, BorderBrush = Edge, BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(12)
         };
-        var body = new Grid { RowDefinitions = new RowDefinitions("Auto,Auto,Auto,*") };
+        var body = new Grid { RowDefinitions = new RowDefinitions("Auto,Auto,Auto,Auto,*") };
         _panel.Child = body;
         Children.Add(_panel);
         var bar = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), Margin = new Thickness(4, 0, 2, 8) };
@@ -59,8 +73,30 @@ internal sealed class PlaybackQueuePanel : Grid
         _search = new TextBox { Watermark = L10n.T("Cerca nella coda"), Margin = new Thickness(0, 0, 0, 7) };
         Grid.SetRow(_search, 1);
         body.Children.Add(_search);
+        var tools = new Grid
+        {
+            ColumnDefinitions = new ColumnDefinitions("*,Auto,Auto"), Margin = new Thickness(0, 0, 0, 7)
+        };
+        _sort = new ComboBox
+        {
+            ItemsSource = SortModes.Select(mode => L10n.T(mode.Label)).ToArray(),
+            HorizontalAlignment = HorizontalAlignment.Stretch,
+            SelectedIndex = Math.Max(0, Array.FindIndex(SortModes, mode => mode.Key == MacSettings.Get("playbackQueueSort", "original")))
+        };
+        ToolTip.SetTip(_sort, L10n.T("Ordina per"));
+        _direction = new Button { Padding = new Thickness(8, 3), Margin = new Thickness(5, 0), VerticalAlignment = VerticalAlignment.Stretch };
+        SetDirectionLabel();
+        _preview = new CheckBox { Content = L10n.T("Miniature coda"), IsChecked = MacSettings.Get("playbackQueueThumbnails", false) };
+        Grid.SetColumn(_direction, 1);
+        Grid.SetColumn(_preview, 2);
+        tools.Children.Add(_sort);
+        tools.Children.Add(_direction);
+        tools.Children.Add(_preview);
+        Grid.SetRow(tools, 2);
+        body.Children.Add(tools);
+
         _count = new TextBlock { Foreground = Secondary, Margin = new Thickness(4, 0, 0, 4), FontSize = 11 };
-        Grid.SetRow(_count, 2);
+        Grid.SetRow(_count, 3);
         body.Children.Add(_count);
         _list = new ListBox { Background = Brushes.Transparent, BorderThickness = new Thickness(0), Padding = new Thickness(0) };
         _list.SetValue(ScrollViewer.HorizontalScrollBarVisibilityProperty, ScrollBarVisibility.Disabled);
@@ -77,7 +113,7 @@ internal sealed class PlaybackQueuePanel : Grid
             };
             var button = new Button
             {
-                Content = label, HorizontalAlignment = HorizontalAlignment.Stretch,
+                Content = BuildRowContent(row, label, _preview.IsChecked == true), HorizontalAlignment = HorizontalAlignment.Stretch,
                 HorizontalContentAlignment = HorizontalAlignment.Stretch, MinHeight = 32,
                 Padding = new Thickness(8, 3), Background = row.IsCurrent ? Highlight : Brushes.Transparent
             };
@@ -90,9 +126,27 @@ internal sealed class PlaybackQueuePanel : Grid
             };
             return button;
         });
-        Grid.SetRow(_list, 3);
+        Grid.SetRow(_list, 4);
         body.Children.Add(_list);
         _search.TextChanged += (_, _) => Refresh(false);
+        _sort.SelectionChanged += (_, _) =>
+        {
+            if (_sort.SelectedIndex < 0) return;
+            MacSettings.Set("playbackQueueSort", SortModes[_sort.SelectedIndex].Key);
+            Refresh(true);
+        };
+        _direction.Click += (_, _) =>
+        {
+            _descending = !_descending;
+            MacSettings.Set("playbackQueueDescending", _descending);
+            SetDirectionLabel();
+            Refresh(true);
+        };
+        _preview.Click += (_, _) =>
+        {
+            MacSettings.Set("playbackQueueThumbnails", _preview.IsChecked == true);
+            Refresh(true);
+        };
         AddHandler(KeyDownEvent, (_, e) =>
         {
             if (e.Key != Key.Escape) return;
@@ -106,6 +160,96 @@ internal sealed class PlaybackQueuePanel : Grid
             e.Handled = true;
         };
         SizeChanged += (_, _) => _panel.Width = Math.Clamp(Bounds.Width - 24, 120, 360);
+    }
+
+    private void SetDirectionLabel()
+    {
+        _direction.Content = _descending ? "↓" : "↑";
+        ToolTip.SetTip(_direction, L10n.T(_descending ? "Ordine decrescente" : "Ordine crescente"));
+    }
+
+    private static Control BuildRowContent(Row row, TextBlock label, bool showPreview)
+    {
+        var line = new Grid { ColumnDefinitions = new ColumnDefinitions(showPreview ? "78,*" : "0,*") };
+        var text = new StackPanel { Spacing = 2, VerticalAlignment = VerticalAlignment.Center };
+        var timing = new TextBlock { Foreground = Secondary, FontSize = 11, TextTrimming = TextTrimming.CharacterEllipsis };
+        var progress = new ProgressBar { Height = 3, Minimum = 0, Maximum = 1, IsHitTestVisible = false };
+        text.Children.Add(label);
+        text.Children.Add(timing);
+        text.Children.Add(progress);
+        Grid.SetColumn(text, 1);
+        line.Children.Add(text);
+        var image = new Image { Width = 74, Height = 42, Stretch = Stretch.Uniform };
+        var holder = new Border
+        {
+            Width = 74, Height = 42, HorizontalAlignment = HorizontalAlignment.Left,
+            Background = new SolidColorBrush(Color.FromRgb(12, 15, 21)), CornerRadius = new CornerRadius(4),
+            ClipToBounds = true, Child = image
+        };
+        if (showPreview) line.Children.Add(holder);
+        PlaybackQueueThumbnail.Details? details = PlaybackQueueThumbnail.CachedDetails(row.Path, row.Modified);
+        void UpdateText()
+        {
+            var live = row.Live?.Invoke();
+            double seconds = live?.Duration > 0 ? live.Value.Duration : row.Duration > 0 ? row.Duration : details?.Duration ?? 0;
+            double elapsed = live?.Position ?? row.Position;
+            int h = live?.Height > 0 ? live.Value.Height : details?.Height > 0 ? details.Height : row.Height;
+            int w = live?.Width > 0 ? live.Value.Width : details?.Width > 0 ? details.Width : row.Width;
+            string pixels = h <= 0 ? "" : w > 0 ? $"  ·  {w}×{h}" : $"  ·  {h}p";
+            timing.Text = (elapsed > 0 || seconds > 0 ? TimeLabel(elapsed) : "—") + " / " + (seconds > 0 ? TimeLabel(seconds) : "—") + pixels;
+            progress.IsVisible = seconds > 0 && elapsed > 0;
+            progress.Value = progress.IsVisible ? Math.Clamp(elapsed / seconds, 0, 1) : 0;
+        }
+        UpdateText();
+        DispatcherTimer? timer = null;
+        CancellationTokenSource? pending = null;
+        line.AttachedToVisualTree += async (_, _) =>
+        {
+            if (row.Live != null)
+            {
+                UpdateText();
+                timer ??= new DispatcherTimer(TimeSpan.FromMilliseconds(800), DispatcherPriority.Background, (_, _) => UpdateText());
+                timer.Start();
+            }
+            if (pending != null || row.Path == null) return;
+            using var request = new CancellationTokenSource();
+            pending = request;
+            try
+            {
+                if (details == null && (row.Duration <= 0 || row.Width <= 0 || row.Height <= 0))
+                {
+                    details = await PlaybackQueueThumbnail.GetDetailsAsync(row.Path, row.Modified, request.Token);
+                    if (!request.IsCancellationRequested) UpdateText();
+                }
+                if (!showPreview || request.IsCancellationRequested) return;
+                var bytes = await PlaybackQueueThumbnail.GetAsync(row.Path, row.Modified,
+                    row.Duration > 0 ? row.Duration : details?.Duration ?? 0, request.Token);
+                if (bytes == null || request.IsCancellationRequested) return;
+                using var stream = new MemoryStream(bytes);
+                image.Source = new Bitmap(stream);
+            }
+            catch (OperationCanceledException) { }
+            catch (Exception ex) { Console.Error.WriteLine("[queue thumbnail] " + ex.GetType().Name); }
+            finally { if (ReferenceEquals(pending, request)) pending = null; }
+        };
+        line.DetachedFromVisualTree += (_, _) =>
+        {
+            timer?.Stop();
+            var request = pending;
+            pending = null;
+            request?.Cancel();
+            var bitmap = image.Source as Bitmap;
+            image.Source = null;
+            bitmap?.Dispose();
+        };
+        return line;
+    }
+
+    private static string TimeLabel(double seconds)
+    {
+        if (!double.IsFinite(seconds) || seconds < 0 || seconds > TimeSpan.MaxValue.TotalSeconds) return "—";
+        var time = TimeSpan.FromSeconds(seconds);
+        return time.TotalHours >= 1 ? $"{(int)time.TotalHours}:{time.Minutes:00}:{time.Seconds:00}" : $"{time.Minutes}:{time.Seconds:00}";
     }
 
     public void Open(IReadOnlyList<Row> rows)
@@ -130,8 +274,17 @@ internal sealed class PlaybackQueuePanel : Grid
     {
         if (!IsVisible) return;
         string term = (_search.Text ?? "").Trim();
-        var matches = term.Length == 0 ? _rows.ToArray() :
-            _rows.Where(r => r.Title.Contains(term, StringComparison.CurrentCultureIgnoreCase)).ToArray();
+        var filtered = term.Length == 0 ? _rows :
+            _rows.Where(r => r.Title.Contains(term, StringComparison.CurrentCultureIgnoreCase));
+        string mode = SortModes[Math.Max(0, _sort.SelectedIndex)].Key;
+        var matches = PlaybackQueueOrder.Sort(filtered, mode, _descending, row => row.Title, (row, key) => key switch
+        {
+            "date" => row.Modified.Ticks,
+            "size" => row.Bytes,
+            "duration" => row.Duration > 0 ? row.Duration : PlaybackQueueThumbnail.CachedDetails(row.Path, row.Modified)?.Duration ?? 0,
+            "resolution" => row.Height > 0 ? row.Height : PlaybackQueueThumbnail.CachedDetails(row.Path, row.Modified)?.Height ?? 0,
+            _ => 0
+        });
         _list.ItemsSource = matches;
         _count.Text = term.Length == 0 ? matches.Length.ToString() : $"{matches.Length} / {_rows.Count}";
         if (!jumpToCurrent) return;
