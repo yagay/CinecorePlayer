@@ -1,0 +1,83 @@
+name: Package CinecorePlayer Windows x64
+on:
+  push:
+    branches: [build/windows-zh-cn]
+    paths:
+      - .github/workflows/package-windows-zh-cn.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: windows-2022
+    timeout-minutes: 35
+    env:
+      SOURCE_REV: de0f1485727f88064cd339f67eec1d7165017567
+      UPSTREAM_SETUP: https://github.com/CinecorePlayer/CinecorePlayer/releases/download/beta-v0.4.1-Avalonia-Windows/CinecorePlayer2026-Beta4.1-Windows-Setup.exe
+      UPSTREAM_SHA256: 4961ade496418fdc39bec7172ca20d7f83f9db86152b12bfb360b4bfd25a3ec9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: de0f1485727f88064cd339f67eec1d7165017567
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            9.0.x
+      - name: Install Inno Setup
+        shell: pwsh
+        run: |
+          choco upgrade innosetup --yes --no-progress
+          if ($LASTEXITCODE -ne 0) { throw 'Inno Setup install failed' }
+      - name: Restore the upstream playback dependencies
+        shell: pwsh
+        run: |
+          $setup = Join-Path $env:RUNNER_TEMP 'upstream-cinecore.exe'
+          $staging = Join-Path $env:RUNNER_TEMP 'upstream-cinecore'
+          curl.exe --fail --location --retry 3 --silent --show-error $env:UPSTREAM_SETUP --output $setup
+          if ($LASTEXITCODE -ne 0) { throw 'Official upstream setup download failed' }
+          if ((Get-FileHash -Algorithm SHA256 $setup).Hash -ine $env:UPSTREAM_SHA256) { throw 'Official setup checksum mismatch' }
+          $disable = '/MERGETASKS="!desktopicon,!lav,!mpcadec,!mpcaren,!madvr,!mpcvr,!xysub,!webview2"'
+          $p = Start-Process -FilePath $setup -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /DIR=`"$staging`" $disable" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Official dependency extraction failed ($($p.ExitCode))" }
+          $origin = Join-Path $staging 'third-parties'
+          if (!(Test-Path (Join-Path $origin 'mpv\x86_64\libmpv-2.dll'))) { throw "Missing upstream libmpv dependency in $origin" }
+          Get-ChildItem -LiteralPath $origin -Force | Copy-Item -Destination 'Windows-Source\third-parties' -Recurse -Force
+      - name: Build Windows x64 installer
+        shell: pwsh
+        run: |
+          if ((git rev-parse HEAD) -ne $env:SOURCE_REV) { throw 'Unexpected checkout' }
+          & .\Windows-Source\installer\Build-Installer-Avalonia.ps1
+          $out = 'Windows-Source\artifacts\installer'
+          $setup = Get-Item (Join-Path $out 'CinecorePlayer2026-Beta4.1-Windows-Setup.exe')
+          $hash = (Get-FileHash -Algorithm SHA256 $setup.FullName).Hash
+          $expected = (Get-Content (Join-Path $out 'CinecorePlayer2026-Beta4.1-Windows-Setup.sha256.txt')).Split(' ')[0]
+          if ($hash -ine $expected -or $setup.Length -lt 100MB) { throw 'Installer verification failed' }
+          $setup.FullName | Set-Content (Join-Path $env:RUNNER_TEMP 'cinecore-setup-path.txt')
+          "Source: $env:SOURCE_REV" | Set-Content (Join-Path $out 'SOURCE.txt')
+      - name: Verify the installed Chinese resource and helper executables
+        shell: pwsh
+        run: |
+          $setup = Get-Content (Join-Path $env:RUNNER_TEMP 'cinecore-setup-path.txt')
+          $dest = Join-Path $env:RUNNER_TEMP 'cinecore-zh-cn-check'
+          $disable = '/MERGETASKS="!desktopicon,!lav,!mpcadec,!mpcaren,!madvr,!mpcvr,!xysub,!webview2"'
+          $p = Start-Process -FilePath $setup -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /DIR=`"$dest`" $disable" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Installer smoke check failed ($($p.ExitCode))" }
+          foreach ($path in @('CinecorePlayer2026.exe','CinecorePlayer2026.dll','VideoHost\VideoHost.exe','IntroOutroDetector\IntroOutroDetector.exe','third-parties\mpv\x86_64\libmpv-2.dll')) {
+            if (!(Test-Path (Join-Path $dest $path))) { throw "Missing installed file: $path" }
+          }
+          $lang = Join-Path $pwd 'Windows-Source\mac-native\CinecoreMac\Lang\strings.tsv'
+          $assembly = Join-Path $dest 'CinecorePlayer2026.dll'
+          python -c "import pathlib,sys; p=pathlib.Path(sys.argv[1]).read_bytes(); rows=p.decode('utf-8-sig').splitlines()[1:]; assert len(rows)==1949 and all(len(f)==4 and f[3].strip() for f in (r.split(chr(9)) for r in rows)); assert p in pathlib.Path(sys.argv[2]).read_bytes(), 'Exact TSV not found in installed Avalonia assembly'; print('Installed: 1949 translated entries; zero missing')" $lang $assembly
+          if ($LASTEXITCODE -ne 0) { throw 'Simplified Chinese compiled resource check failed' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CinecorePlayer-Beta4.1-zh-CN-Windows-x64-Setup
+          path: |
+            Windows-Source/artifacts/installer/*.exe
+            Windows-Source/artifacts/installer/*.sha256.txt
+            Windows-Source/artifacts/installer/SOURCE.txt
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
