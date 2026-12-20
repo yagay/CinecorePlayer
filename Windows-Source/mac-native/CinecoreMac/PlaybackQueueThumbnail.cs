@@ -105,20 +105,22 @@ internal static class PlaybackQueueThumbnail
         finally { Gate.Release(); }
     }
 
-    public static async Task<byte[]?> GetAsync(string? path, DateTime modified, double duration, CancellationToken cancel)
+    public static async Task<byte[]?> GetAsync(string? path, DateTime modified, double duration, CancellationToken cancel, bool allowSlowStorage = false)
     {
-        if (!IsMediaFile(path, false) || path == null || MacTools.Ffmpeg is not { } exe) return null;
+        if (!IsMediaFile(path, allowSlowStorage) || path == null || MacTools.Ffmpeg is not { } exe) return null;
         await Task.Delay(180, cancel).ConfigureAwait(false);
         await Gate.WaitAsync(cancel).ConfigureAwait(false);
         try
         {
-            if (MacStorage.IsSlowMount(path) || !File.Exists(path)) return null;
-            string key = CacheKey(path, modified);
+            bool slow = MacStorage.IsSlowMount(path);
+            if ((slow && !allowSlowStorage) || QueueMediaCache.ReadFingerprint(path) is not { } stamp) return null;
+            string key = path + "|" + stamp.WriteTicks + "|" + stamp.Length;
+            int timeoutSeconds = slow ? 10 : 5;
             if (Cache.TryGetValue(key, out var image)) return image;
             double at = duration > 0 ? Math.Min(45, Math.Max(0, duration * .12)) : 2;
-            byte[]? bytes = await Extract(exe, path, at, cancel).ConfigureAwait(false);
+            byte[]? bytes = await Extract(exe, path, at, timeoutSeconds, cancel).ConfigureAwait(false);
             if (bytes == null && at > 0 && !cancel.IsCancellationRequested)
-                bytes = await Extract(exe, path, 0, cancel).ConfigureAwait(false);
+                bytes = await Extract(exe, path, 0, timeoutSeconds, cancel).ConfigureAwait(false);
             if (bytes is not null)
             {
                 Cache[key] = bytes;
@@ -130,14 +132,14 @@ internal static class PlaybackQueueThumbnail
         finally { Gate.Release(); }
     }
 
-    private static async Task<byte[]?> Extract(string exe, string path, double at, CancellationToken cancel)
+    private static async Task<byte[]?> Extract(string exe, string path, double at, int timeoutSeconds, CancellationToken cancel)
     {
         var psi = new ProcessStartInfo(exe) { UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true };
         foreach (string arg in new[]
         {
             "-v", "quiet", "-nostdin", "-threads", "1", "-filter_threads", "1", "-protocol_whitelist", "file,pipe",
             "-ss", at.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture), "-i", path,
-            "-map", "0:v:0", "-frames:v", "1", "-an", "-sn", "-vf",
+            "-map", "0:V:0", "-frames:v", "1", "-an", "-sn", "-vf",
             "scale=144:82:force_original_aspect_ratio=decrease,pad=144:82:(ow-iw)/2:(oh-ih)/2",
             "-c:v", "mjpeg", "-threads", "1", "-f", "image2pipe", "pipe:1"
         }) psi.ArgumentList.Add(arg);
@@ -146,7 +148,7 @@ internal static class PlaybackQueueThumbnail
         if (proc == null) return null;
         try { if (OperatingSystem.IsWindows()) proc.PriorityClass = ProcessPriorityClass.BelowNormal; } catch { }
         using var deadline = CancellationTokenSource.CreateLinkedTokenSource(cancel);
-        deadline.CancelAfter(TimeSpan.FromSeconds(5));
+        deadline.CancelAfter(TimeSpan.FromSeconds(timeoutSeconds));
         try
         {
             using var bytes = new MemoryStream();

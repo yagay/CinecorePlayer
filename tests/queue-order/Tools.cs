@@ -8,7 +8,8 @@ internal static class MacTools
 
 internal static class MacStorage
 {
-    public static bool IsSlowMount(string path) => false;
+    public static bool SimulateSlow { get; set; }
+    public static bool IsSlowMount(string path) => SimulateSlow;
 }
 
 internal static class PlatformPaths

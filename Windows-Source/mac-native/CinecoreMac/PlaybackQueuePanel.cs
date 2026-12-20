@@ -205,7 +205,11 @@ internal sealed class PlaybackQueuePanel : Grid
             Background = new SolidColorBrush(Color.FromRgb(12, 15, 21)), CornerRadius = new CornerRadius(4),
             ClipToBounds = true, Child = image
         };
-        if (showPreview) line.Children.Add(holder);
+        if (showPreview)
+        {
+            if (row.Path == null) ToolTip.SetTip(holder, L10n.T("Miniatura non disponibile"));
+            line.Children.Add(holder);
+        }
         QueueMediaDetails? details = PlaybackQueueThumbnail.CachedDetails(row.Path, row.Modified);
         void UpdateText()
         {
@@ -246,8 +250,13 @@ internal sealed class PlaybackQueuePanel : Grid
                 }
                 if (!showPreview || request.IsCancellationRequested) return;
                 var bytes = await PlaybackQueueThumbnail.GetAsync(row.Path, row.Modified,
-                    row.Duration > 0 ? row.Duration : details?.Duration ?? 0, request.Token);
-                if (bytes == null || request.IsCancellationRequested) return;
+                    row.Duration > 0 ? row.Duration : details?.Duration ?? 0, request.Token, LibraryMediaScanner.IncludeNetworkFolders);
+                if (request.IsCancellationRequested) return;
+                if (bytes == null)
+                {
+                    ToolTip.SetTip(holder, L10n.T("Miniatura non disponibile"));
+                    return;
+                }
                 using var stream = new MemoryStream(bytes);
                 image.Source = new Bitmap(stream);
             }

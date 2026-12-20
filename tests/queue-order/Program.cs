@@ -33,5 +33,17 @@ if (args.Length == 3)
     var jpg = await PlaybackQueueThumbnail.GetAsync(args[2], stamp, details.Duration, CancellationToken.None);
     if (jpg is not { Length: > 100 } || jpg[0] != 0xff || jpg[1] != 0xd8)
         throw new Exception("Missing JPEG preview.");
-    Console.WriteLine("Synthetic video: 320×180, 4 seconds, thumbnail extracted.");
+    var shared = Path.Combine(Path.GetDirectoryName(args[2])!, "queue-simulated-share.mp4");
+    File.Copy(args[2], shared, true);
+    try
+    {
+        MacStorage.SimulateSlow = true;
+        if (await PlaybackQueueThumbnail.GetAsync(shared, stamp, details.Duration, CancellationToken.None) != null)
+            throw new Exception("Slow storage without opt-in generated a thumbnail.");
+        var sharedPreview = await PlaybackQueueThumbnail.GetAsync(shared, stamp, details.Duration, CancellationToken.None, allowSlowStorage: true);
+        if (sharedPreview is not { Length: > 100 } || sharedPreview[0] != 0xff || sharedPreview[1] != 0xd8)
+            throw new Exception("Opted-in slow storage did not generate a JPEG thumbnail.");
+    }
+    finally { MacStorage.SimulateSlow = false; File.Delete(shared); }
+    Console.WriteLine("Synthetic video: 320×180, 4 seconds, thumbnail extracted on normal storage and opted-in simulated slow storage.");
 }
