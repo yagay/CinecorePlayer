@@ -3,131 +3,131 @@ Film	Movies	Películas	电影
 Serie TV	TV Shows	Series	电视剧
 Leggo il file…	Reading the file…	Leyendo el archivo…	正在读取文件…
 (DLNA)	(DLNA)	(DLNA)	
-·  attiva a schermo intero	·  active in full screen	·  activo en pantalla completa	
-·  non con madVR (usa MPC-VR o MPV)	·  not with madVR (use MPC-VR or MPV)	·  no con madVR (usa MPC-VR o MPV)	
-(condivisione Windows)	(Windows sharing)	(uso compartido de Windows)	
-(volume di questo film)	(volume for this film)	(volumen de esta película)	
-- analisi HDR	- HDR analysis	- análisis HDR	
-Con la chiave Subdl (Impostazioni › Sottotitoli) si cerca in più fonti.	With a Subdl key (Settings › Subtitles) there are more sources.	Con la clave de Subdl (Ajustes › Subtítulos) hay más fuentes.	
-Mln di visualizzazioni	M views	M de visualizaciones	
-Mrd di visualizzazioni	B views	mil M de visualizaciones	
-ascolti in attesa di invio	plays waiting to be sent	escuchas pendientes de envío	
-· Forzati	· Forced	· Forzados	
-· Muto	· Muted	· Silenciado	
-· aggiornato	· up to date	· actualizado	
-· controllo…	· checking…	· comprobando…	
-· fotogramma a 	· frame at 	· fotograma a 	
-· scegli l’uscita audio collegata: altrimenti il volume del player non lo comanda.	· choose the linked audio output, otherwise the player's volume doesn't control it.	· elige la salida de audio vinculada; si no, el volumen del reproductor no lo controla.	
-· ultima 	· latest 	· última 	
-· {s} bit	· {s}-bit	· {s} bits	
-· {s} canali	· {s} channels	· {s} canales	
-è scaricato e verificato. Cinecore si chiude, si aggiorna e si riapre.	is downloaded and verified. Cinecore will close, update and reopen.	se ha descargado y verificado. Cinecore se cerrará, se actualizará y se volverá a abrir.	
+·  attiva a schermo intero	·  active in full screen	·  activo en pantalla completa	· 全屏模式下启用
+·  non con madVR (usa MPC-VR o MPV)	·  not with madVR (use MPC-VR or MPV)	·  no con madVR (usa MPC-VR o MPV)	· madVR 不支持（请使用 MPC-VR 或 MPV）
+(condivisione Windows)	(Windows sharing)	(uso compartido de Windows)	（Windows 共享）
+(volume di questo film)	(volume for this film)	(volumen de esta película)	（此影片的音量）
+- analisi HDR	- HDR analysis	- análisis HDR	- HDR 分析
+Con la chiave Subdl (Impostazioni › Sottotitoli) si cerca in più fonti.	With a Subdl key (Settings › Subtitles) there are more sources.	Con la clave de Subdl (Ajustes › Subtítulos) hay más fuentes.	设置 Subdl 密钥（设置 › 字幕）可搜索更多来源。
+Mln di visualizzazioni	M views	M de visualizaciones	百万次观看
+Mrd di visualizzazioni	B views	mil M de visualizaciones	十亿次观看
+ascolti in attesa di invio	plays waiting to be sent	escuchas pendientes de envío	待提交的播放记录
+· Forzati	· Forced	· Forzados	· 强制
+· Muto	· Muted	· Silenciado	· 静音
+· aggiornato	· up to date	· actualizado	· 已是最新
+· controllo…	· checking…	· comprobando…	· 正在检查…
+· fotogramma a 	· frame at 	· fotograma a 	· 画面位于 
+· scegli l’uscita audio collegata: altrimenti il volume del player non lo comanda.	· choose the linked audio output, otherwise the player's volume doesn't control it.	· elige la salida de audio vinculada; si no, el volumen del reproductor no lo controla.	· 请选择关联的音频输出，否则播放器无法控制其音量。
+· ultima 	· latest 	· última 	· 最新 
+· {s} bit	· {s}-bit	· {s} bits	· {s} 位
+· {s} canali	· {s} channels	· {s} canales	· {s} 声道
+è scaricato e verificato. Cinecore si chiude, si aggiorna e si riapre.	is downloaded and verified. Cinecore will close, update and reopen.	se ha descargado y verificado. Cinecore se cerrará, se actualizará y se volverá a abrir.	已下载并验证。Cinecore 将关闭、更新并重新启动。
 (nessuna traccia)	(no tracks)	(ninguna pista)	（没有音轨）
-, circa {s} rimanenti	, about {s} left	, quedan unos {s}	
-0% tutti i formati alla stessa altezza, 100% alla stessa area.	0% all formats at the same height, 100% at the same area.	0% todos los formatos a la misma altura, 100% a la misma área.	
+, circa {s} rimanenti	, about {s} left	, quedan unos {s}	，预计剩余 {s}
+0% tutti i formati alla stessa altezza, 100% alla stessa area.	0% all formats at the same height, 100% at the same area.	0% todos los formatos a la misma altura, 100% a la misma área.	0% 表示所有画幅保持相同高度，100% 表示保持相同面积。
 1 album	1 album	1 álbum	1 张专辑
-1 ascolto in attesa di invio	1 play waiting to be sent	1 escucha pendiente de envío	
+1 ascolto in attesa di invio	1 play waiting to be sent	1 escucha pendiente de envío	1 条待提交的播放记录
 1 brano	1 track	1 pista	1 首曲目
 1 cartella	1 folder	1 carpeta	1 个文件夹
 1 elemento	1 item	1 elemento	1 个项目
 1 episodio	1 episode	1 episodio	1 集
 1 film	1 film	1 película	1 部电影
 1 foto	1 photo	1 foto	1 张照片
-1 minuto	1 minute	1 minuto	
-1 ora	1 hour	1 hora	
-1 ricevitore trovato: sceglilo in Dispositivo.	1 receiver found: choose it in Device.	1 receptor encontrado: elígelo en Dispositivo.	
-1 sottotitolo trovato. Toccalo per scaricarlo.	1 subtitle found. Tap it to download.	1 subtítulo encontrado. Tócalo para descargarlo.	
-10 bande	10 bands	10 bandas	
-31 bande	31 bands	31 bandas	
-2× alta	2× high	2× alta	
-2× media	2× medium	2× media	
-4× alta	4× high	4× alta	
-3D: nativo	3D: native	3D: nativo	
-60 s fa	60 s ago	hace 60 s	
-720p e meno	720p and lower	720p o menos	
+1 minuto	1 minute	1 minuto	1 分钟
+1 ora	1 hour	1 hora	1 小时
+1 ricevitore trovato: sceglilo in Dispositivo.	1 receiver found: choose it in Device.	1 receptor encontrado: elígelo en Dispositivo.	发现 1 台接收设备，请在设备设置中选择。
+1 sottotitolo trovato. Toccalo per scaricarlo.	1 subtitle found. Tap it to download.	1 subtítulo encontrado. Tócalo para descargarlo.	找到 1 个字幕，点击下载。
+10 bande	10 bands	10 bandas	10 段
+31 bande	31 bands	31 bandas	31 段
+2× alta	2× high	2× alta	2 倍高
+2× media	2× medium	2× media	2 倍中
+4× alta	4× high	4× alta	4 倍高
+3D: nativo	3D: native	3D: nativo	3D：原生
+60 s fa	60 s ago	hace 60 s	60 秒前
+720p e meno	720p and lower	720p o menos	720p 及以下
 14 dB  dinamico	14 dB  dynamic	14 dB  dinámico	
 8 dB  compresso	8 dB  compressed	8 dB  comprimido	
-A questo indirizzo non risponde un server Jellyfin o Emby	No Jellyfin or Emby server answers at this address	Ningún servidor Jellyfin o Emby responde en esta dirección	
-Abbassa il segnale prima dell’equalizzatore, per lasciare spazio alle frequenze alzate.	Lowers the signal before the equaliser, to leave room for the boosted frequencies.	Baja la señal antes del ecualizador, para dejar espacio a las frecuencias realzadas.	
-Abbina il telefono	Pair a phone	Vincular el teléfono	
+A questo indirizzo non risponde un server Jellyfin o Emby	No Jellyfin or Emby server answers at this address	Ningún servidor Jellyfin o Emby responde en esta dirección	此地址没有响应的 Jellyfin 或 Emby 服务器
+Abbassa il segnale prima dell’equalizzatore, per lasciare spazio alle frequenze alzate.	Lowers the signal before the equaliser, to leave room for the boosted frequencies.	Baja la señal antes del ecualizador, para dejar espacio a las frecuencias realzadas.	在均衡器处理前降低信号电平，为增强的频段保留余量。
+Abbina il telefono	Pair a phone	Vincular el teléfono	配对手机
 Abilita	Enable	Activar	启用
-Abilita controllo LED	Enable LED control	Activar control LED	
+Abilita controllo LED	Enable LED control	Activar control LED	启用 LED 控制
 Accedi	Sign in	Iniciar sesión	登录
-Accedi a 	Sign in to 	Iniciar sesión en 	
-Accendi un server sulla stessa rete, oppure aggiungi un server Jellyfin o Emby.	Turn on a server on the same network, or add a Jellyfin or Emby server.	Enciende un servidor en la misma red o añade un servidor Jellyfin o Emby.	
-Accessi salvati	Saved sign-ins	Accesos guardados	
-Accesso esclusivo al dispositivo CoreAudio.	Exclusive access to the CoreAudio device.	Acceso exclusivo al dispositivo CoreAudio.	
-Accesso in corso…	Signing in…	Iniciando sesión…	
-Accesso non riuscito  ·  	Sign-in failed  ·  	Error al iniciar sesión  ·  	
-Accesso richiesto	Sign-in required	Se requiere iniciar sesión	
-Accesso salvato protetto	Saved sign-in protected	Acceso guardado protegido	
-Adatta al film	Fit to the film	Ajustar a la película	
-Adatta le tracce multicanale all’impianto.	Adapts multichannel tracks to your system.	Adapta las pistas multicanal a tu equipo.	
+Accedi a 	Sign in to 	Iniciar sesión en 	登录到 
+Accendi un server sulla stessa rete, oppure aggiungi un server Jellyfin o Emby.	Turn on a server on the same network, or add a Jellyfin or Emby server.	Enciende un servidor en la misma red o añade un servidor Jellyfin o Emby.	请启动同一网络中的服务器，或添加 Jellyfin / Emby 服务器。
+Accessi salvati	Saved sign-ins	Accesos guardados	已保存的登录信息
+Accesso esclusivo al dispositivo CoreAudio.	Exclusive access to the CoreAudio device.	Acceso exclusivo al dispositivo CoreAudio.	独占访问 CoreAudio 设备。
+Accesso in corso…	Signing in…	Iniciando sesión…	正在登录…
+Accesso non riuscito  ·  	Sign-in failed  ·  	Error al iniciar sesión  ·  	登录失败 · 
+Accesso richiesto	Sign-in required	Se requiere iniciar sesión	需要登录
+Accesso salvato protetto	Saved sign-in protected	Acceso guardado protegido	已保护保存的登录信息
+Adatta al film	Fit to the film	Ajustar a la película	适应影片画面
+Adatta le tracce multicanale all’impianto.	Adapts multichannel tracks to your system.	Adapta las pistas multicanal a tu equipo.	根据你的系统适配多声道音轨。
 Aggiorna	Refresh	Actualizar	刷新
 Aggiornamenti	Updates	Actualizaciones	更新
-Aggiornamenti in arrivo	Updates coming	Actualizaciones en camino	
-Aggiornamento non installabile qui	This update can't be installed here	Esta actualización no se puede instalar aquí	
-Aggiornamento non riuscito	Update failed	Error al actualizar	
-Aggiorno…	Refreshing…	Actualizando…	
+Aggiornamenti in arrivo	Updates coming	Actualizaciones en camino	即将推出更新
+Aggiornamento non installabile qui	This update can't be installed here	Esta actualización no se puede instalar aquí	无法在此安装该更新
+Aggiornamento non riuscito	Update failed	Error al actualizar	更新失败
+Aggiorno…	Refreshing…	Actualizando…	正在刷新…
 Aggiungi	Add	Añadir	添加
-Aggiungi a playlist	Add to playlist	Añadir a lista	
-Aggiungi a una playlist	Add to a playlist	Añadir a una lista	
-Aggiungi ai preferiti	Add to favourites	Añadir a favoritos	
-Aggiungi alla coda	Add to queue	Añadir a la cola	
-Aggiungi cartella	Add folder	Añadir carpeta	
-Aggiungi film, episodi o brani con il tasto destro › Aggiungi a playlist.	Add films, episodes or tracks with right-click › Add to playlist.	Añade películas, episodios o pistas con clic derecho › Añadir a lista.	
-Aggiungi grana	Add grain	Añadir grano	
-Aggiungi la cartella dei film o delle serie dalla libreria: compariranno qui.	Add your films or series folder from the library: they will appear here.	Añade la carpeta de películas o series desde la biblioteca: aparecerán aquí.	
-Aggiungi la cartella dove tieni film, serie TV o musica: Cinecore riconosce i file e li ordina da solo.	Add the folder where you keep films, TV shows or music: Cinecore recognises the files and sorts them on its own.	Añade la carpeta donde guardas películas, series o música: Cinecore reconoce los archivos y los ordena solo.	
-Aggiungi la cartella dove tieni i tuoi film: locandine, trame e cast compariranno qui.	Add the folder where you keep your films: posters, plots and cast will appear here.	Añade la carpeta donde guardas tus películas: carteles, sinopsis y reparto aparecerán aquí.	
-Aggiungi la cartella dove tieni i tuoi video: compariranno qui, ordinati per data.	Add the folder where you keep your videos: they will appear here, sorted by date.	Añade la carpeta donde guardas tus vídeos: aparecerán aquí, ordenados por fecha.	
-Aggiungi la cartella dove tieni la tua musica: album, artisti e copertine compariranno qui.	Add the folder where you keep your music: albums, artists and covers will appear here.	Añade la carpeta donde guardas tu música: álbumes, artistas y portadas aparecerán aquí.	
-Aggiungi la cartella dove tieni le tue foto: compariranno qui, ordinate per data.	Add the folder where you keep your photos: they will appear here, sorted by date.	Añade la carpeta donde guardas tus fotos: aparecerán aquí, ordenadas por fecha.	
-Aggiungi la cartella dove tieni le tue serie: stagioni, episodi e copertine compariranno qui.	Add the folder where you keep your series: seasons, episodes and covers will appear here.	Añade la carpeta donde guardas tus series: temporadas, episodios y portadas aparecerán aquí.	
-Aggiungi le tue cartelle	Add your folders	Añade tus carpetas	
-Aggiungi server	Add server	Añadir servidor	
-Aggiungi tutto l’album alla coda	Add the whole album to the queue	Añadir todo el álbum a la cola	
-Aggiungi un brano alla coda.	Add a track to the queue.	Añade una pista a la cola.	
-Aggiungi una cartella o scegli un'altra categoria.	Add a folder or choose another category.	Añade una carpeta o elige otra categoría.	
+Aggiungi a playlist	Add to playlist	Añadir a lista	添加到播放列表
+Aggiungi a una playlist	Add to a playlist	Añadir a una lista	添加到播放列表
+Aggiungi ai preferiti	Add to favourites	Añadir a favoritos	添加到收藏
+Aggiungi alla coda	Add to queue	Añadir a la cola	添加到播放队列
+Aggiungi cartella	Add folder	Añadir carpeta	添加文件夹
+Aggiungi film, episodi o brani con il tasto destro › Aggiungi a playlist.	Add films, episodes or tracks with right-click › Add to playlist.	Añade películas, episodios o pistas con clic derecho › Añadir a lista.	右键单击电影、剧集或曲目，选择「添加到播放列表」。
+Aggiungi grana	Add grain	Añadir grano	添加胶片颗粒
+Aggiungi la cartella dei film o delle serie dalla libreria: compariranno qui.	Add your films or series folder from the library: they will appear here.	Añade la carpeta de películas o series desde la biblioteca: aparecerán aquí.	从媒体库添加电影或电视剧文件夹，内容将显示在这里。
+Aggiungi la cartella dove tieni film, serie TV o musica: Cinecore riconosce i file e li ordina da solo.	Add the folder where you keep films, TV shows or music: Cinecore recognises the files and sorts them on its own.	Añade la carpeta donde guardas películas, series o música: Cinecore reconoce los archivos y los ordena solo.	添加存放电影、电视剧或音乐的文件夹，Cinecore 将自动识别并整理文件。
+Aggiungi la cartella dove tieni i tuoi film: locandine, trame e cast compariranno qui.	Add the folder where you keep your films: posters, plots and cast will appear here.	Añade la carpeta donde guardas tus películas: carteles, sinopsis y reparto aparecerán aquí.	添加电影文件夹，这里将显示海报、剧情简介和演员信息。
+Aggiungi la cartella dove tieni i tuoi video: compariranno qui, ordinati per data.	Add the folder where you keep your videos: they will appear here, sorted by date.	Añade la carpeta donde guardas tus vídeos: aparecerán aquí, ordenados por fecha.	添加视频文件夹，这里将按日期显示视频。
+Aggiungi la cartella dove tieni la tua musica: album, artisti e copertine compariranno qui.	Add the folder where you keep your music: albums, artists and covers will appear here.	Añade la carpeta donde guardas tu música: álbumes, artistas y portadas aparecerán aquí.	添加音乐文件夹，这里将显示专辑、艺术家和封面。
+Aggiungi la cartella dove tieni le tue foto: compariranno qui, ordinate per data.	Add the folder where you keep your photos: they will appear here, sorted by date.	Añade la carpeta donde guardas tus fotos: aparecerán aquí, ordenadas por fecha.	添加照片文件夹，这里将按日期显示照片。
+Aggiungi la cartella dove tieni le tue serie: stagioni, episodi e copertine compariranno qui.	Add the folder where you keep your series: seasons, episodes and covers will appear here.	Añade la carpeta donde guardas tus series: temporadas, episodios y portadas aparecerán aquí.	添加电视剧文件夹，这里将显示季、剧集和封面。
+Aggiungi le tue cartelle	Add your folders	Añade tus carpetas	添加文件夹
+Aggiungi server	Add server	Añadir servidor	添加服务器
+Aggiungi tutto l’album alla coda	Add the whole album to the queue	Añadir todo el álbum a la cola	将整张专辑加入队列
+Aggiungi un brano alla coda.	Add a track to the queue.	Añade una pista a la cola.	将曲目加入队列。
+Aggiungi una cartella o scegli un'altra categoria.	Add a folder or choose another category.	Añade una carpeta o elige otra categoría.	添加文件夹或选择其他分类。
 Aggiunti di recente	Recently added	Añadidos recientemente	最近添加
-Aggiunto	Added	Añadido	
-Aggiunto alla coda: 	Added to queue: 	Añadido a la cola: 	
-Aggressivo	Aggressive	Agresivo	
-Agosto	August	Agosto	
-Ai titoli di coda	At the end credits	En los créditos finales	
-Album sconosciuto	Unknown album	Álbum desconocido	
-Algoritmo	Algorithm	Algoritmo	
-Alla fine o allo stop	At the end or on stop	Al final o al detener	
-Alla frequenza del file, con l’uscita riservata alla musica (gli altri programmi non suonano finché è in riproduzione).	At the file's sample rate, with the output reserved for music (other apps can't play while it's playing).	A la frecuencia del archivo, con la salida reservada a la música (otras aplicaciones no suenan mientras se reproduce).	
-Allineo i tempi sull'audio del film…	Aligning timing to the film's audio…	Alineando los tiempos con el audio de la película…	
-Allineo i tempi sull'audio del film… {s}%	Aligning timing to the film's audio… {s}%	Alineando los tiempos con el audio de la película… {s}%	
-Allunga o accorcia	Make it longer or shorter	Alarga o acorta	
-Alta	High	Alta	
-Altezza costante	Constant height	Altura constante	
-Altezza costante ↔ area costante	Constant height ↔ constant area	Altura constante ↔ área constante	
-Altezza del 	Height of 	Altura del 	
-Altezza sullo schermo	Height on screen	Altura en pantalla	
-Alto	High	Alto	
-Altre cose che puoi fare	Other things you can do	Otras cosas que puedes hacer	
-Altre info	More info	Más información	
-Altri colori…	More colours…	Más colores…	
-Altri ricevitori	Other receivers	Otros receptores	
+Aggiunto	Added	Añadido	已添加
+Aggiunto alla coda: 	Added to queue: 	Añadido a la cola: 	已加入队列：
+Aggressivo	Aggressive	Agresivo	强力
+Agosto	August	Agosto	八月
+Ai titoli di coda	At the end credits	En los créditos finales	在片尾字幕处
+Album sconosciuto	Unknown album	Álbum desconocido	未知专辑
+Algoritmo	Algorithm	Algoritmo	算法
+Alla fine o allo stop	At the end or on stop	Al final o al detener	播放结束或停止时
+Alla frequenza del file, con l’uscita riservata alla musica (gli altri programmi non suonano finché è in riproduzione).	At the file's sample rate, with the output reserved for music (other apps can't play while it's playing).	A la frecuencia del archivo, con la salida reservada a la música (otras aplicaciones no suenan mientras se reproduce).	以文件原始采样率播放，并独占音频输出（播放期间其他应用无法输出声音）。
+Allineo i tempi sull'audio del film…	Aligning timing to the film's audio…	Alineando los tiempos con el audio de la película…	正在与影片音频对齐…
+Allineo i tempi sull'audio del film… {s}%	Aligning timing to the film's audio… {s}%	Alineando los tiempos con el audio de la película… {s}%	正在与影片音频对齐… {s}%
+Allunga o accorcia	Make it longer or shorter	Alarga o acorta	延长或缩短
+Alta	High	Alta	高
+Altezza costante	Constant height	Altura constante	固定高度
+Altezza costante ↔ area costante	Constant height ↔ constant area	Altura constante ↔ área constante	固定高度 ↔ 固定面积
+Altezza del 	Height of 	Altura del 	高度：
+Altezza sullo schermo	Height on screen	Altura en pantalla	屏幕显示高度
+Alto	High	Alto	高
+Altre cose che puoi fare	Other things you can do	Otras cosas que puedes hacer	其他可用操作
+Altre info	More info	Más información	更多信息
+Altri colori…	More colours…	Más colores…	更多颜色…
+Altri ricevitori	Other receivers	Otros receptores	其他接收设备
 Altro	More	Más	更多
-Ampiezza stereo	Stereo width	Amplitud estéreo	
-Amplificatore via rete	Network amplifier	Amplificador en red	
-Amplificatore via rete…	Network amplifier…	Amplificador en red…	
+Ampiezza stereo	Stereo width	Amplitud estéreo	立体声宽度
+Amplificatore via rete	Network amplifier	Amplificador en red	网络功放
+Amplificatore via rete…	Network amplifier…	Amplificador en red…	网络功放…
 Analisi HDR	HDR analysis	Análisis HDR	HDR 分析
-Analisi HDR – 	HDR analysis – 	Análisis HDR – 	
-Analisi HDR, sincronizzazione audio, informazioni sui file.	HDR analysis, audio sync, file information.	Análisis HDR, sincronización de audio, información de archivos.	
-Analisi HDR: apri prima un video salvato sul Mac	HDR analysis: first open a video stored on the Mac	Análisis HDR: abre primero un vídeo guardado en el Mac	
-Analisi HDR: serve un video salvato sul Mac (non in streaming)	HDR analysis: needs a video stored on the Mac (not streamed)	Análisis HDR: necesita un vídeo guardado en el Mac (no en streaming)	
-Analisi HDR…	HDR analysis…	Análisis HDR…	
-Analisi audio fermata.	Audio analysis stopped.	Análisis de audio detenido.	
-Analisi audio non riuscita	Audio analysis failed	Error en el análisis de audio	
-Analisi audio non riuscita.	Audio analysis failed.	Error en el análisis de audio.	
-Analisi audio pronta, apri Sincronizzazione audio	Audio analysis ready, open Audio sync	Análisis de audio listo, abre Sincronización de audio	
-Analisi audio: risultato incerto, apri Sincronizzazione audio	Audio analysis: uncertain result, open Audio sync	Análisis de audio: resultado dudoso, abre Sincronización de audio	
-Analisi audio: velocità diversa, serve una copia convertita	Audio analysis: different speed, a converted copy is needed	Análisis de audio: velocidad distinta, se necesita una copia convertida	
+Analisi HDR – 	HDR analysis – 	Análisis HDR – 	HDR 分析 –
+Analisi HDR, sincronizzazione audio, informazioni sui file.	HDR analysis, audio sync, file information.	Análisis HDR, sincronización de audio, información de archivos.	HDR 分析、音画同步、文件信息。
+Analisi HDR: apri prima un video salvato sul Mac	HDR analysis: first open a video stored on the Mac	Análisis HDR: abre primero un vídeo guardado en el Mac	HDR 分析：请先打开本地视频
+Analisi HDR: serve un video salvato sul Mac (non in streaming)	HDR analysis: needs a video stored on the Mac (not streamed)	Análisis HDR: necesita un vídeo guardado en el Mac (no en streaming)	HDR 分析：需要本地视频（不支持流媒体）
+Analisi HDR…	HDR analysis…	Análisis HDR…	HDR 分析中…
+Analisi audio fermata.	Audio analysis stopped.	Análisis de audio detenido.	音频分析已停止。
+Analisi audio non riuscita	Audio analysis failed	Error en el análisis de audio	音频分析失败
+Analisi audio non riuscita.	Audio analysis failed.	Error en el análisis de audio.	音频分析失败。
+Analisi audio pronta, apri Sincronizzazione audio	Audio analysis ready, open Audio sync	Análisis de audio listo, abre Sincronización de audio	音频分析完成，请打开音画同步
+Analisi audio: risultato incerto, apri Sincronizzazione audio	Audio analysis: uncertain result, open Audio sync	Análisis de audio: resultado dudoso, abre Sincronización de audio	音频分析结果不确定，请打开音画同步
+Analisi audio: velocità diversa, serve una copia convertita	Audio analysis: different speed, a converted copy is needed	Análisis de audio: velocidad distinta, se necesita una copia convertida	音频分析：速度不一致，需要转换后的副本
 Analisi automatica: solo per i file sul Mac. Il ritardo manuale funziona.	Automatic analysis: only for files on the Mac. Manual delay works.	Análisis automático: solo para archivos en el Mac. El retardo manual funciona.	
 Analisi completata in {s}. Premi Applica.	Analysis completed in {s}. Press Apply.	Análisis completado en {s}. Pulsa Aplicar.	
 Analisi del film {0}%	Analysing the film {0}%	Analizando la película {0}%	
@@ -742,7 +742,7 @@ Menu principale	Main menu	Menú principal
 Mescola un po’ i canali, come quando si ascolta dalle casse.	Mixes the channels a little, as you hear with speakers.	Mezcla un poco los canales, como se oye con altavoces.	
 Messaggio MQTT	MQTT message	Mensaje MQTT	
 Metadati	Metadata	Metadatos	
-Metti in coda	Add to queue	Poner en cola	
+Metti in coda	Add to queue	Poner en cola	添加到播放队列
 Migliora i dettagli	Enhance detail	Mejorar los detalles	
 Miglioramenti	Enhancements	Mejoras	
 Mista	Mixed	Mixta	
@@ -1487,7 +1487,7 @@ aprile	April	abril
 maggio	May	mayo	
 giugno	June	junio	
 luglio	July	julio	
-agosto	August	agosto	
+agosto	August	agosto	八月
 settembre	September	septiembre	
 ottobre	October	octubre	
 novembre	November	noviembre	
