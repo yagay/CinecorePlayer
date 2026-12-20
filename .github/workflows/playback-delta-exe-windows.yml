@@ -1,0 +1,100 @@
+name: CinecorePlayer EXE incremental installer
+on:
+  push:
+    branches: [build/windows-zh-cn]
+    paths:
+      - .github/workflows/playback-delta-exe-windows.yml
+      - Windows-Source/installer/Playback-Delta-Setup.iss
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  wrap:
+    runs-on: windows-2022
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: CinecorePlayer-Windows-x64-zh-CN-Playback-Delta
+          run-id: 50676681553
+          github-token: ${{ github.token }}
+          path: delta
+      - uses: actions/download-artifact@v4
+        with:
+          name: CinecorePlayer-Beta4.1-zh-CN-Playback-Windows-x64-Setup
+          run-id: 50672604561
+          github-token: ${{ github.token }}
+          path: base
+      - name: Compile the incremental EXE using the two verified DLLs
+        shell: pwsh
+        run: |
+          $manifest = Get-Content delta/delta.json -Raw | ConvertFrom-Json
+          if ($manifest.base -cne '02446e3e80e910bbfc379442281aac001e21a9a8' -or $manifest.target -cne '3dad2dbfe571abc6b6ecba6dd17061d2d858bc65') { throw 'Unexpected delta identity' }
+          $main = $manifest.files | Where-Object path -ceq 'CinecorePlayer2026.dll'
+          $hostDll = $manifest.files | Where-Object path -ceq 'VideoHost/VideoHost.dll'
+          foreach ($file in @($main,$hostDll)) {
+            if ($file.before -notmatch '^[0-9a-fA-F]{64}$' -or $file.after -notmatch '^[0-9a-fA-F]{64}$') { throw 'Invalid patch hash' }
+            if ((Get-FileHash (Join-Path 'delta/payload' $file.path)).Hash -ine $file.after) { throw "Delta payload checksum mismatch: $($file.path)" }
+          }
+          New-Item -ItemType Directory -Force staging,output | Out-Null
+          Copy-Item delta/payload/CinecorePlayer2026.dll staging/delta-main.dll
+          Copy-Item delta/payload/VideoHost/VideoHost.dll staging/delta-host.dll
+          choco upgrade innosetup --yes --no-progress
+          if ($LASTEXITCODE -ne 0) { throw 'Inno Setup install failed' }
+          $iscc = @(
+            (Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'),
+            (Join-Path $env:ProgramFiles 'Inno Setup 6\ISCC.exe'),
+            (Get-Command ISCC.exe -ErrorAction SilentlyContinue | ForEach-Object Source)
+          ) | Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
+          if (!$iscc) { throw 'ISCC not found' }
+          $payload = (Resolve-Path staging).Path
+          $output = (Resolve-Path output).Path
+          & $iscc "/DPayloadDir=$payload" "/DOutputDir=$output" "/DMainBefore=$($main.before)" "/DMainAfter=$($main.after)" "/DHostBefore=$($hostDll.before)" "/DHostAfter=$($hostDll.after)" Windows-Source/installer/Playback-Delta-Setup.iss
+          if ($LASTEXITCODE -ne 0) { throw 'Incremental installer compilation failed' }
+          $exe = Get-Item output/CinecorePlayer-Windows-x64-Playback-Delta-Setup.exe
+          if ($exe.Length -gt 25MB) { throw 'Installer must contain only the incremental payload' }
+          (Get-FileHash $exe.FullName).Hash + '  ' + $exe.Name | Set-Content output/SHA256.txt
+      - name: Test compatible install, idempotency and incompatible-install rejection
+        shell: pwsh
+        run: |
+          $base = Get-Item base/CinecorePlayer2026-Beta4.1-Windows-Setup.exe
+          $sum = ((Get-Content base/CinecorePlayer2026-Beta4.1-Windows-Setup.sha256.txt) -split '\s+')[0]
+          if ((Get-FileHash $base.FullName).Hash -ine $sum) { throw 'Base checksum mismatch' }
+          $root = Join-Path $env:RUNNER_TEMP 'cinecore-patch-exe'
+          $noTasks = '/MERGETASKS="!desktopicon,!lav,!mpcadec,!mpcaren,!madvr,!mpcvr,!xysub,!webview2"'
+          $silent = '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-'
+          $p = Start-Process -FilePath $base.FullName -ArgumentList "$silent /DIR=""$root"" $noTasks" -PassThru -Wait
+          if ($p.ExitCode -ne 0) { throw 'Base test install failed' }
+          $manifest = Get-Content delta/delta.json -Raw | ConvertFrom-Json
+          $patch = Get-Item output/CinecorePlayer-Windows-x64-Playback-Delta-Setup.exe
+          $baseExe = Get-FileHash (Join-Path $root 'CinecorePlayer2026.exe')
+          $wrong = Join-Path $env:RUNNER_TEMP 'cinecore-wrong-version'
+          New-Item -ItemType Directory -Path (Join-Path $wrong 'VideoHost') -Force | Out-Null
+          Copy-Item $baseExe.Path $wrong
+          Copy-Item (Join-Path $root 'CinecorePlayer2026.dll') $wrong
+          Set-Content (Join-Path $wrong 'VideoHost/VideoHost.dll') 'incompatible version'
+          $before = Get-FileHash (Join-Path $wrong 'CinecorePlayer2026.dll')
+          $p = Start-Process -FilePath $patch.FullName -ArgumentList "$silent /DIR=""$wrong""" -PassThru -Wait
+          if ($p.ExitCode -eq 0 -or (Get-FileHash $before.Path).Hash -ine $before.Hash) { throw 'The installer did not safely reject an incompatible installation' }
+          foreach ($attempt in 1,2) {
+            $p = Start-Process -FilePath $patch.FullName -ArgumentList "$silent /DIR=""$root""" -PassThru -Wait
+            if ($p.ExitCode -ne 0) { throw "Patch installer failed at attempt $attempt (exit $($p.ExitCode))" }
+            foreach ($file in $manifest.files) {
+              $installed = Get-FileHash (Join-Path $root $file.path)
+              $backup = Get-FileHash (Join-Path (Join-Path $root '.cinecore-playback-delta-backup') $file.path)
+              if ($installed.Hash -ine $file.after -or $backup.Hash -ine $file.before) { throw "Installed delta or backup mismatch: $($file.path)" }
+            }
+          }
+          if ((Get-FileHash $baseExe.Path).Hash -ine $baseExe.Hash) { throw 'The original launcher changed' }
+          Write-Host 'Verified incompatible version rejection, installation, idempotent reapply and both rollback backups.'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CinecorePlayer-Windows-x64-Playback-Delta-EXE
+          path: output/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
