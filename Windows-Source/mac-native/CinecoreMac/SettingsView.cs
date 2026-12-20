@@ -543,6 +543,14 @@ internal sealed partial class SettingsView : Control
         y += 12;
 
         Section("Metadati");
+        Toggle(Row("Scansione automatica della libreria video"), LibraryMediaScanner.Enabled, "libraryVideoAutoScan");
+        Toggle(Row("Includi cartelle video di rete"), LibraryMediaScanner.IncludeNetworkFolders, "libraryVideoScanNetwork");
+        var media = LibraryMediaScanner.Status;
+        string mediaInfo = media.Note != null ? L10n.T(media.Note)
+            : media.Running ? $"{L10n.T("Scansione in corso")} · {media.Checked} / {media.Total}"
+            : media.Total > 0 ? $"{L10n.T("Video con informazioni")} · {media.Read} / {media.Total}"
+            : L10n.T("Legge durata e risoluzione dei video indicizzati senza avviarli.");
+        DeviceButton(ctx, Row("Scansione dei video della libreria", mediaInfo), "Scansiona ora", "scan-library-video");
         bool customTmdb = CinecorePlayer2025.Utilities.MovieMetadataService.HasCustomTmdbApiKey;
         y += DrawCredentialCard(ctx, new Rect(body.X, y, width, 0), "tmdb", "TMDb",
             "Informazioni, locandine e cast di film e serie.", customTmdb ? "Configurato" : "Non configurato", customTmdb,
@@ -1061,6 +1069,14 @@ internal sealed partial class SettingsView : Control
             case "toggle" when hit.Key == "playbackQueueButton":
                 MacSettings.Set(hit.Key, !MacSettings.PlaybackQueueButton);
                 break;
+            case "toggle" when hit.Key == "libraryVideoAutoScan":
+                MacSettings.Set(hit.Key, !LibraryMediaScanner.Enabled);
+                LibraryMediaScanner.Start();
+                break;
+            case "toggle" when hit.Key == "libraryVideoScanNetwork":
+                MacSettings.Set(hit.Key, !LibraryMediaScanner.IncludeNetworkFolders);
+                LibraryMediaScanner.Start(indexChanged: true);
+                break;
             case "toggle" when hit.Key == "playbackQuietGestures":
                 MacSettings.Set(hit.Key, !MacSettings.PlaybackQuietGestures);
                 break;
@@ -1098,6 +1114,10 @@ internal sealed partial class SettingsView : Control
                 if (!MacBitstreamTest.Running) { _bitstreamTesting = hit.Key; BitstreamTestRequested?.Invoke(hit.Key); }
                 break;
             case "audio": ChooseAudio(hit); return;
+            case "device" when hit.Key == "scan-library-video":
+                LibraryMediaScanner.Start(force: true);
+                InvalidateVisual();
+                return;
             case "device": if (!DeviceAction(hit.Key, hit.Bounds)) DeviceServiceRequested?.Invoke(hit.Key); return;
             case "credential-toggle": ToggleCredentials(hit.Key); break;
             case "credential-save": SaveCredentials(hit.Key); return;

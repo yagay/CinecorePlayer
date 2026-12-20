@@ -1,0 +1,211 @@
+name: CinecorePlayer library video scan incremental EXE
+on:
+  push:
+    branches: [build/windows-zh-cn]
+    paths:
+      - .github/workflows/library-media-scan-exe-windows.yml
+      - Windows-Source/installer/Library-Media-Scan-Update.iss
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  playlist:
+    runs-on: windows-2022
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            9.0.x
+      - run: python tests/windows-flat-queue.py
+      - run: python tests/windows-quiet-gestures.py
+      - run: python tests/windows-library-media-scan.py
+      - run: dotnet run --project tests/queue-order/QueueOrder.csproj -c Release
+      - uses: actions/download-artifact@v4
+        with:
+          name: CinecorePlayer-Windows-x64-zh-CN-Playback-Delta
+          run-id: 50676681553
+          github-token: ${{ github.token }}
+          path: delta
+      - uses: actions/download-artifact@v4
+        with:
+          name: CinecorePlayer-Beta4.1-zh-CN-Playback-Windows-x64-Setup
+          run-id: 50672604561
+          github-token: ${{ github.token }}
+          path: base
+      - uses: actions/download-artifact@v4
+        with:
+          name: CinecorePlayer-Windows-x64-Flat-Playlist-Update
+          run-id: 50678047056
+          github-token: ${{ github.token }}
+          path: prior
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: 17387561694
+          run-id: 50679152030
+          github-token: ${{ github.token }}
+          merge-multiple: true
+          path: early-details
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: 17388820719
+          run-id: 50681281346
+          github-token: ${{ github.token }}
+          merge-multiple: true
+          path: latest-combined
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: 17389346546
+          run-id: 50682849388
+          github-token: ${{ github.token }}
+          merge-multiple: true
+          path: prior-cache
+      - name: Prepare compatible test installation
+        shell: pwsh
+        run: |
+          $manifest = Get-Content delta/delta.json -Raw | ConvertFrom-Json
+          if ($manifest.target -cne '3dad2dbfe571abc6b6ecba6dd17061d2d858bc65') { throw 'Wrong delta base' }
+          $base = Get-Item base/CinecorePlayer2026-Beta4.1-Windows-Setup.exe
+          $sum = ((Get-Content base/CinecorePlayer2026-Beta4.1-Windows-Setup.sha256.txt) -split '\s+')[0]
+          if ((Get-FileHash $base.FullName).Hash -ine $sum) { throw 'Base setup checksum mismatch' }
+          $root = Join-Path $env:RUNNER_TEMP 'cinecore-queue-base'
+          $noTasks = '/MERGETASKS="!desktopicon,!lav,!mpcadec,!mpcaren,!madvr,!mpcvr,!xysub,!webview2"'
+          $p = Start-Process -FilePath $base.FullName -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /DIR=""$root"" $noTasks" -PassThru -Wait
+          if ($p.ExitCode -ne 0) { throw 'Base install failed' }
+          pwsh -NoProfile -File delta/Apply-PlaybackDelta.ps1 -InstallDir $root
+          if ($LASTEXITCODE -ne 0) { throw 'Previous updates could not be applied' }
+          $prior = Get-Item prior/CinecorePlayer-Windows-x64-Playlist-Update.exe
+          $priorSum = ((Get-Content prior/SHA256.txt) -split '\s+')[0]
+          if ((Get-FileHash $prior.FullName).Hash -ine $priorSum) { throw 'Previous playlist setup checksum mismatch' }
+          $p = Start-Process -FilePath $prior.FullName -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /DIR=""$root""" -PassThru -Wait
+          if ($p.ExitCode -ne 0) { throw 'Previous playlist update could not be applied' }
+          $early = Get-Item early-details/CinecorePlayer-Windows-x64-Playlist-Details-Update.exe
+          $earlySum = ((Get-Content early-details/SHA256.txt) -split '\s+')[0]
+          if ((Get-FileHash $early.FullName).Hash -ine $earlySum) { throw 'Early details checksum mismatch' }
+          $p = Start-Process -FilePath $early.FullName -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /DIR=""$root""" -PassThru -Wait
+          if ($p.ExitCode -ne 0) { throw 'Cannot prepare the a4e8061 fixture' }
+          $earlyFixture = Join-Path $env:RUNNER_TEMP 'cinecore-media-early'
+          New-Item -ItemType Directory -Path (Join-Path $earlyFixture 'VideoHost') -Force | Out-Null
+          foreach ($file in @('CinecorePlayer2026.exe','CinecorePlayer2026.dll','VideoHost/VideoHost.dll')) {
+            Copy-Item (Join-Path $root $file) (Join-Path $earlyFixture $file)
+          }
+          $late = Get-Item latest-combined/CinecorePlayer-Windows-x64-Combined-Update.exe
+          $lateSum = ((Get-Content latest-combined/SHA256.txt) -split '\s+')[0]
+          if ((Get-FileHash $late.FullName).Hash -ine $lateSum) { throw 'Latest combined checksum mismatch' }
+          $p = Start-Process -FilePath $late.FullName -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /DIR=""$root""" -PassThru -Wait
+          if ($p.ExitCode -ne 0) { throw 'Cannot prepare the 1a11e70 fixture' }
+          $quietFixture = Join-Path $env:RUNNER_TEMP 'cinecore-media-quiet'
+          New-Item -ItemType Directory -Path (Join-Path $quietFixture 'VideoHost') -Force | Out-Null
+          foreach ($file in @('CinecorePlayer2026.exe','CinecorePlayer2026.dll','VideoHost/VideoHost.dll')) {
+            Copy-Item (Join-Path $root $file) (Join-Path $quietFixture $file)
+          }
+          $cache = Get-Item prior-cache/CinecorePlayer-Windows-x64-Media-Cache-Update.exe
+          $cacheSum = ((Get-Content prior-cache/SHA256.txt) -split '\s+')[0]
+          if ((Get-FileHash $cache.FullName).Hash -ine $cacheSum) { throw 'Previous media cache checksum mismatch' }
+          $p = Start-Process -FilePath $cache.FullName -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /DIR=""$root""" -PassThru -Wait
+          if ($p.ExitCode -ne 0) { throw 'Cannot prepare the media-cache fixture' }
+          "CINECORE_QUIET_BASE=$quietFixture" | Out-File $env:GITHUB_ENV -Append -Encoding utf8
+          "CINECORE_EARLY_BASE=$earlyFixture" | Out-File $env:GITHUB_ENV -Append -Encoding utf8
+          "CINECORE_QUEUE_BASE=$root" | Out-File $env:GITHUB_ENV -Append -Encoding utf8
+      - name: Verify local thumbnail and metadata with a synthetic video
+        shell: pwsh
+        run: |
+          $tools = Join-Path $env:CINECORE_QUEUE_BASE 'third-parties/ffmpeg/win-x64'
+          $ffmpeg = Join-Path $tools 'ffmpeg.exe'
+          $ffprobe = Join-Path $tools 'ffprobe.exe'
+          $sample = Join-Path $env:RUNNER_TEMP 'queue-test.mp4'
+          & $ffmpeg -v error -f lavfi -i 'testsrc2=size=320x180:rate=12' -t 4 -c:v mpeg4 -y $sample
+          if ($LASTEXITCODE -ne 0) { throw 'Synthetic clip generation failed' }
+          dotnet run --project tests/queue-order/QueueOrder.csproj -c Release --no-build -- $ffmpeg $ffprobe $sample
+          if ($LASTEXITCODE -ne 0) { throw 'Queue metadata or image regression failed' }
+      - name: Build app DLL and small incremental installer
+        shell: pwsh
+        run: |
+          dotnet publish Windows-Source/win-native/CinecoreWin/CinecoreWin.csproj -c Release -r win-x64 --self-contained true -p:PublishReadyToRun=true -o fresh
+          if ($LASTEXITCODE -ne 0) { throw 'Windows publish failed' }
+          $root = $env:CINECORE_QUEUE_BASE
+          foreach ($name in @('CinecorePlayer2026.deps.json','CinecorePlayer2026.runtimeconfig.json')) {
+            if ((Get-FileHash "fresh/$name").Hash -ine (Get-FileHash (Join-Path $root $name)).Hash) { throw "App runtime dependencies changed: $name" }
+          }
+          $lang = 'Windows-Source/mac-native/CinecoreMac/Lang/strings.tsv'
+          python -c "import pathlib,sys; p=pathlib.Path(sys.argv[1]).read_bytes(); rows=p.decode('utf-8-sig').splitlines()[1:]; assert len(rows)==1989 and all(len(f)==4 and f[3].strip() for f in (r.split(chr(9)) for r in rows)); assert p in pathlib.Path(sys.argv[2]).read_bytes()" $lang fresh/CinecorePlayer2026.dll
+          if ($LASTEXITCODE -ne 0) { throw 'Simplified Chinese resource verification failed' }
+          New-Item -ItemType Directory -Force staging,output | Out-Null
+          Copy-Item fresh/CinecorePlayer2026.dll staging/delta-main.dll
+          $before = (Get-FileHash (Join-Path $root 'CinecorePlayer2026.dll')).Hash
+          $earlyBefore = (Get-FileHash (Join-Path $env:CINECORE_EARLY_BASE 'CinecorePlayer2026.dll')).Hash
+          if ($before -ieq $earlyBefore) { throw 'Fixtures unexpectedly share a player DLL' }
+          $quietBefore = (Get-FileHash (Join-Path $env:CINECORE_QUIET_BASE 'CinecorePlayer2026.dll')).Hash
+          if ($quietBefore -ieq $before -or $quietBefore -ieq $earlyBefore) { throw 'Missing distinct quiet gestures baseline' }
+          $allowed = ";$before;$earlyBefore;$quietBefore;"
+
+          $after = (Get-FileHash staging/delta-main.dll).Hash
+          $hostHash = (Get-FileHash (Join-Path $root 'VideoHost/VideoHost.dll')).Hash
+          choco upgrade innosetup --yes --no-progress
+          if ($LASTEXITCODE -ne 0) { throw 'Inno Setup installation failed' }
+          $iscc = @(
+            (Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'),
+            (Join-Path $env:ProgramFiles 'Inno Setup 6\ISCC.exe'),
+            (Get-Command ISCC.exe -ErrorAction SilentlyContinue | ForEach-Object Source)
+          ) | Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
+          if (!$iscc) { throw 'ISCC not found' }
+          $payload = (Resolve-Path staging).Path
+          $out = (Resolve-Path output).Path
+          & $iscc "/DPayloadDir=$payload" "/DOutputDir=$out" "/DAllowedPlayerHashes=$allowed" "/DMainAfter=$after" "/DHostBefore=$hostHash" Windows-Source/installer/Library-Media-Scan-Update.iss
+          if ($LASTEXITCODE -ne 0) { throw 'Playlist update EXE compile failed' }
+          $patch = Get-Item output/CinecorePlayer-Windows-x64-Library-Media-Scan-Update.exe
+          if ($patch.Length -gt 22MB) { throw 'Patch contains more than intended' }
+          (Get-FileHash $patch.FullName).Hash + '  ' + $patch.Name | Set-Content output/SHA256.txt
+      - name: Test the incremental EXE against compatible and incompatible versions
+        shell: pwsh
+        run: |
+          $root = $env:CINECORE_QUEUE_BASE
+          $patch = Get-Item output/CinecorePlayer-Windows-x64-Library-Media-Scan-Update.exe
+          $baseApp = Get-FileHash (Join-Path $root 'CinecorePlayer2026.dll')
+          $baseHost = Get-FileHash (Join-Path $root 'VideoHost/VideoHost.dll')
+          $baseExe = Get-FileHash (Join-Path $root 'CinecorePlayer2026.exe')
+          $after = (Get-FileHash staging/delta-main.dll).Hash
+          $wrong = Join-Path $env:RUNNER_TEMP 'cinecore-wrong-queue-base'
+          New-Item -ItemType Directory -Force (Join-Path $wrong 'VideoHost') | Out-Null
+          Copy-Item $baseExe.Path $wrong
+          Copy-Item $baseHost.Path (Join-Path $wrong 'VideoHost')
+          Copy-Item (Join-Path $root '.cinecore-playback-delta-backup/CinecorePlayer2026.dll') $wrong
+          $wrongApp = Get-FileHash (Join-Path $wrong 'CinecorePlayer2026.dll')
+          $silent = '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-'
+          $p = Start-Process -FilePath $patch.FullName -ArgumentList "$silent /DIR=""$wrong""" -PassThru -Wait
+          if ($p.ExitCode -eq 0 -or (Get-FileHash $wrongApp.Path).Hash -ine $wrongApp.Hash) { throw 'Wrong base was not safely rejected' }
+          foreach ($attempt in 1,2) {
+            $p = Start-Process -FilePath $patch.FullName -ArgumentList "$silent /DIR=""$root""" -PassThru -Wait
+            if ($p.ExitCode -ne 0) { throw "Playlist update failed at attempt $attempt (exit $($p.ExitCode))" }
+            $installed = Get-FileHash $baseApp.Path
+            $backup = Get-FileHash (Join-Path $root '.cinecore-library-media-scan-backup/CinecorePlayer2026.dll')
+            if ($installed.Hash -ine $after -or $backup.Hash -ine $baseApp.Hash) { throw 'Install or backup checksum mismatch' }
+            if ((Get-FileHash $baseExe.Path).Hash -ine $baseExe.Hash -or (Get-FileHash $baseHost.Path).Hash -ine $baseHost.Hash) { throw 'Launcher or VideoHost was modified' }
+          }
+          $early = $env:CINECORE_EARLY_BASE
+          $earlyBefore = Get-FileHash (Join-Path $early 'CinecorePlayer2026.dll')
+          $earlyHost = Get-FileHash (Join-Path $early 'VideoHost/VideoHost.dll')
+          $p = Start-Process -FilePath $patch.FullName -ArgumentList "$silent /DIR=""$early""" -PassThru -Wait
+          if ($p.ExitCode -ne 0 -or (Get-FileHash $earlyBefore.Path).Hash -ine $after) { throw 'Direct update from a4e8061 failed' }
+          if ((Get-FileHash $earlyHost.Path).Hash -ine $earlyHost.Hash) { throw 'Updated a4e8061 VideoHost was changed unexpectedly' }
+          if ((Get-FileHash (Join-Path $early '.cinecore-library-media-scan-backup/CinecorePlayer2026.dll')).Hash -ine $earlyBefore.Hash) { throw 'a4e8061 backup checksum mismatch' }
+          $quiet = $env:CINECORE_QUIET_BASE
+          $quietBefore = Get-FileHash (Join-Path $quiet 'CinecorePlayer2026.dll')
+          $p = Start-Process -FilePath $patch.FullName -ArgumentList "$silent /DIR=""$quiet""" -PassThru -Wait
+          if ($p.ExitCode -ne 0 -or (Get-FileHash $quietBefore.Path).Hash -ine $after) { throw 'Direct update from 1a11e70 failed' }
+          if ((Get-FileHash (Join-Path $quiet '.cinecore-library-media-scan-backup/CinecorePlayer2026.dll')).Hash -ine $quietBefore.Hash) { throw '1a11e70 backup checksum mismatch' }
+          Write-Host 'Verified direct library media scan update from a4e8061, 1a11e70 and the previous media-cache update.'
+
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CinecorePlayer-Windows-x64-Library-Media-Scan-Update
+          path: output/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30

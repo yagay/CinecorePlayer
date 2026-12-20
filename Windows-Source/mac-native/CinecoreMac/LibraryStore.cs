@@ -281,6 +281,7 @@ internal static partial class LibraryStore
             index.Categories[category] = indexedFiles;
             Save(IndexPath, index);
             indexUpdated?.Invoke();
+            if (category is "Movies" or "TV Series" or "Videos") LibraryMediaScanner.Start(indexChanged: true);
             if (category == "TV Series")
                 QueueIntroOutroScans(indexedFiles.Where(p => !unavailable.Any(dir => WithinFolder(p, dir))), ct);
         }
@@ -316,6 +317,34 @@ internal static partial class LibraryStore
     {
         var index = Load<IndexModel>(IndexPath);
         return index != null && index.Categories.TryGetValue(category, out var paths) ? paths : new();
+    }
+
+    public static string[] LocalVideoPathsForMediaScan()
+    {
+        var index = Load<IndexModel>(IndexPath);
+        if (index == null) return Array.Empty<string>();
+        return new[] { "Movies", "TV Series", "Videos" }
+            .SelectMany(category => index.Categories.TryGetValue(category, out var paths) ? paths : new List<string>())
+            .Where(path => Path.IsPathFullyQualified(path) && VideoExtensions.Contains(Path.GetExtension(path).ToLowerInvariant()))
+            .Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
+    }
+
+    internal static void RefreshScannedMediaInfo()
+    {
+        if (_prewarm is { IsCompleted: false }) return;
+        foreach (var item in Cache.Values) ApplyScannedMediaInfo(item);
+    }
+
+    private static void ApplyScannedMediaInfo(LibraryItem item)
+    {
+        if (item.Category is "Music" or "Photos" || item.IsNetwork ||
+            PlaybackQueueThumbnail.CachedDetails(item.Path, item.SortDateUtc) is not { } info) return;
+        if (info.Duration > 0) item.DurationMinutes = info.Duration / 60;
+        if (info.Height > 0)
+        {
+            item.VideoHeight = info.Height;
+            item.ResolutionLabel = info.Width > 0 ? $"{info.Width}×{info.Height}" : $"{info.Height}p";
+        }
     }
 
     public static List<string> IndexedFiles(string category)
@@ -423,6 +452,7 @@ internal static partial class LibraryStore
         {
             if (category == "Music") { result.Add(MusicItem(path)); continue; }
             if (!Cache.TryGetValue(path, out var item)) Cache[path] = item = Build(path, category);
+            ApplyScannedMediaInfo(item);
             result.Add(item);
         }
         return result;

@@ -1977,3 +1977,14 @@ Ordine decrescente	Descending	Descendente	降序
 Ordine crescente	Ascending	Ascendente	升序
 Non mostrare i controlli durante i gesti	Keep hidden controls hidden during gestures	Mantener ocultos los controles durante los gestos	控件隐藏时仅显示操作提示
 Scansione automatica video	Scan video information	Escanear información de vídeo	自动扫描视频信息
+Scansione automatica della libreria video	Scan the video library automatically	Escanear la biblioteca de vídeo automáticamente	自动扫描本地媒体库
+Includi cartelle video di rete	Include network video folders	Incluir carpetas de vídeo de red	扫描网络视频文件夹
+Scansione dei video della libreria	Library video scan	Escaneo de vídeos de la biblioteca	视频媒体信息扫描
+Scansiona ora	Scan now	Escanear ahora	立即扫描
+Scansione in corso	Scanning	Escaneando	正在扫描
+Video con informazioni	Videos with metadata	Vídeos con metadatos	已读取信息的视频
+Legge durata e risoluzione dei video indicizzati senza avviarli.	Read indexed video duration and resolution without playing.	Lee duración y resolución sin reproducir los vídeos indexados.	读取已索引视频的时长和分辨率，无需播放。
+FFprobe non disponibile	FFprobe is not available	FFprobe no está disponible	未找到 FFprobe
+Nessun video indicizzato nella libreria locale	No videos indexed in the local library	No hay vídeos indexados en la biblioteca local	本地媒体库还没有索引视频
+Scansione sospesa	Scan paused	Escaneo en pausa	扫描已暂停
+Scansione interrotta	Scan interrupted	Escaneo interrumpido	扫描已中断

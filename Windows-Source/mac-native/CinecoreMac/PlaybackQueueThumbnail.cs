@@ -19,8 +19,11 @@ internal static class PlaybackQueueThumbnail
     private static readonly Dictionary<string, QueueMediaDetails> DetailsCache = new(StringComparer.OrdinalIgnoreCase);
     private static readonly Queue<string> DetailsOrder = new();
 
-    private static bool IsLocalVideo(string? path) => !string.IsNullOrWhiteSpace(path) && Path.IsPathFullyQualified(path)
-        && !path.StartsWith(@"\", StringComparison.Ordinal) && !string.Equals(Path.GetExtension(path), ".iso", StringComparison.OrdinalIgnoreCase);
+    private static bool IsMediaFile(string? path, bool allowSlowStorage) =>
+        !string.IsNullOrWhiteSpace(path) && Path.IsPathFullyQualified(path)
+        && !path.Contains("://", StringComparison.Ordinal) && !path.StartsWith(@"\\.\", StringComparison.Ordinal)
+        && (allowSlowStorage || !path.StartsWith(@"\\", StringComparison.Ordinal))
+        && !string.Equals(Path.GetExtension(path), ".iso", StringComparison.OrdinalIgnoreCase);
     private static string CacheKey(string path, DateTime modified) => path + "|" + modified.Ticks;
 
     public static QueueMediaDetails? CachedDetails(string? path, DateTime modified)
@@ -42,16 +45,16 @@ internal static class PlaybackQueueThumbnail
         }
     }
 
-    internal static bool CanScan(string? path) => IsLocalVideo(path);
+    internal static bool CanScan(string? path, bool allowSlowStorage = false) => IsMediaFile(path, allowSlowStorage) && (allowSlowStorage || !MacStorage.IsSlowMount(path));
 
-    public static async Task<QueueMediaDetails?> GetDetailsAsync(string? path, DateTime modified, CancellationToken cancel)
+    public static async Task<QueueMediaDetails?> GetDetailsAsync(string? path, DateTime modified, CancellationToken cancel, bool allowSlowStorage = false)
     {
-        if (!IsLocalVideo(path) || path == null) return null;
+        if (!IsMediaFile(path, allowSlowStorage) || path == null) return null;
         await Task.Delay(1, cancel).ConfigureAwait(false);
         await Gate.WaitAsync(cancel).ConfigureAwait(false);
         try
         {
-            if (MacStorage.IsSlowMount(path) || QueueMediaCache.ReadFingerprint(path) is not { } stamp) return null;
+            if ((MacStorage.IsSlowMount(path) && !allowSlowStorage) || QueueMediaCache.ReadFingerprint(path) is not { } stamp) return null;
             if (MediaInfoCache.Get(path, stamp) is { } hit)
             {
                 CacheForView(path, modified, hit);
@@ -104,7 +107,7 @@ internal static class PlaybackQueueThumbnail
 
     public static async Task<byte[]?> GetAsync(string? path, DateTime modified, double duration, CancellationToken cancel)
     {
-        if (!IsLocalVideo(path) || path == null || MacTools.Ffmpeg is not { } exe) return null;
+        if (!IsMediaFile(path, false) || path == null || MacTools.Ffmpeg is not { } exe) return null;
         await Task.Delay(180, cancel).ConfigureAwait(false);
         await Gate.WaitAsync(cancel).ConfigureAwait(false);
         try

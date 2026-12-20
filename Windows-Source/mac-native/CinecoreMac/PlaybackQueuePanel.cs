@@ -241,7 +241,7 @@ internal sealed class PlaybackQueuePanel : Grid
             {
                 if (details == null && (row.Duration <= 0 || row.Width <= 0 || row.Height <= 0))
                 {
-                    details = await PlaybackQueueThumbnail.GetDetailsAsync(row.Path, row.Modified, request.Token);
+                    details = await PlaybackQueueThumbnail.GetDetailsAsync(row.Path, row.Modified, request.Token, LibraryMediaScanner.IncludeNetworkFolders);
                     if (!request.IsCancellationRequested) UpdateText();
                 }
                 if (!showPreview || request.IsCancellationRequested) return;
@@ -291,7 +291,7 @@ internal sealed class PlaybackQueuePanel : Grid
         _scanRequest = null;
         _scanStatus.Text = "";
         if (!IsVisible || _autoScan.IsChecked != true) return;
-        var files = _rows.Where(row => PlaybackQueueThumbnail.CanScan(row.Path) &&
+        var files = _rows.Where(row => PlaybackQueueThumbnail.CanScan(row.Path, LibraryMediaScanner.IncludeNetworkFolders) &&
             (row.Duration <= 0 || row.Height <= 0 || row.Width <= 0))
             .DistinctBy(row => row.Path, StringComparer.OrdinalIgnoreCase).ToArray();
         if (files.Length == 0) return;
@@ -308,7 +308,7 @@ internal sealed class PlaybackQueuePanel : Grid
                     request.Token.ThrowIfCancellationRequested();
                     try
                     {
-                        if (await PlaybackQueueThumbnail.GetDetailsAsync(row.Path, row.Modified, request.Token).ConfigureAwait(false) != null)
+                        if (await PlaybackQueueThumbnail.GetDetailsAsync(row.Path, row.Modified, request.Token, LibraryMediaScanner.IncludeNetworkFolders).ConfigureAwait(false) != null)
                             found++;
                     }
                     catch (OperationCanceledException) when (request.IsCancellationRequested) { break; }

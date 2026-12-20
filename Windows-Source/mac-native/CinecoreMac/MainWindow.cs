@@ -396,6 +396,15 @@ public sealed partial class MainWindow : Window
             return picked.FirstOrDefault()?.TryGetLocalPath();
         };
         _settings.InterfaceChanged += () => _library.InvalidateVisual();
+        void RefreshLibraryMediaInfo()
+        {
+            LibraryStore.RefreshScannedMediaInfo();
+            _library.InvalidateVisual();
+            if (_settings.IsVisible) _settings.InvalidateVisual();
+        }
+        LibraryMediaScanner.Changed += RefreshLibraryMediaInfo;
+        Opened += (_, _) => LibraryMediaScanner.Start();
+        Closed += (_, _) => LibraryMediaScanner.Changed -= RefreshLibraryMediaInfo;
         _settings.CredentialsSaved += () => { LibraryStore.RefreshMetadataRequests(); _library.Reload(); };
         _settings.KeychainAuthorizationRequested += () => _ = AuthorizeSavedCredentialsAsync();
         _settings.LibrarySourceChanged += () => _library.SourceChangedFromSettings();
