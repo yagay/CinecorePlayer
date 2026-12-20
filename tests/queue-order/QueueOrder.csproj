@@ -8,5 +8,6 @@
   <ItemGroup>
     <Compile Include="../../Windows-Source/mac-native/CinecoreMac/PlaybackQueueOrder.cs" />
     <Compile Include="../../Windows-Source/mac-native/CinecoreMac/PlaybackQueueThumbnail.cs" />
+    <Compile Include="../../Windows-Source/mac-native/CinecoreMac/QueueMediaCache.cs" />
   </ItemGroup>
 </Project>

@@ -15,30 +15,51 @@ internal static class PlaybackQueueThumbnail
     private static readonly SemaphoreSlim Gate = new(1, 1);
     private static readonly Dictionary<string, byte[]> Cache = new(StringComparer.OrdinalIgnoreCase);
     private static readonly Queue<string> CacheOrder = new();
-    internal sealed record Details(double Duration, int Width, int Height);
-    private static readonly Dictionary<string, Details> DetailsCache = new(StringComparer.OrdinalIgnoreCase);
+    private static readonly QueueMediaCache MediaInfoCache = new(Path.Combine(PlatformPaths.CinecoreCaches, "queue-media-info-v1.json"));
+    private static readonly Dictionary<string, QueueMediaDetails> DetailsCache = new(StringComparer.OrdinalIgnoreCase);
     private static readonly Queue<string> DetailsOrder = new();
 
     private static bool IsLocalVideo(string? path) => !string.IsNullOrWhiteSpace(path) && Path.IsPathFullyQualified(path)
         && !path.StartsWith(@"\", StringComparison.Ordinal) && !string.Equals(Path.GetExtension(path), ".iso", StringComparison.OrdinalIgnoreCase);
     private static string CacheKey(string path, DateTime modified) => path + "|" + modified.Ticks;
 
-    public static Details? CachedDetails(string? path, DateTime modified)
+    public static QueueMediaDetails? CachedDetails(string? path, DateTime modified)
     {
         if (path == null) return null;
         lock (DetailsCache) return DetailsCache.GetValueOrDefault(CacheKey(path, modified));
     }
 
-    public static async Task<Details?> GetDetailsAsync(string? path, DateTime modified, CancellationToken cancel)
+    internal static void FlushMediaInfo() => MediaInfoCache.Flush();
+
+    private static void CacheForView(string path, DateTime modified, QueueMediaDetails details)
     {
-        if (!IsLocalVideo(path) || path == null || MacTools.Ffprobe is not { } exe) return null;
-        if (CachedDetails(path, modified) is { } available) return available;
-        await Task.Delay(150, cancel).ConfigureAwait(false);
+        string key = CacheKey(path, modified);
+        lock (DetailsCache)
+        {
+            if (DetailsCache.TryAdd(key, details)) DetailsOrder.Enqueue(key);
+            else DetailsCache[key] = details;
+            while (DetailsOrder.Count > 16000) DetailsCache.Remove(DetailsOrder.Dequeue());
+        }
+    }
+
+    internal static bool CanScan(string? path) => IsLocalVideo(path);
+
+    public static async Task<QueueMediaDetails?> GetDetailsAsync(string? path, DateTime modified, CancellationToken cancel)
+    {
+        if (!IsLocalVideo(path) || path == null) return null;
+        await Task.Delay(1, cancel).ConfigureAwait(false);
         await Gate.WaitAsync(cancel).ConfigureAwait(false);
         try
         {
-            if (CachedDetails(path, modified) is { } hit) return hit;
-            if (MacStorage.IsSlowMount(path) || !File.Exists(path)) return null;
+            if (MacStorage.IsSlowMount(path) || QueueMediaCache.ReadFingerprint(path) is not { } stamp) return null;
+            if (MediaInfoCache.Get(path, stamp) is { } hit)
+            {
+                CacheForView(path, modified, hit);
+                return hit;
+            }
+            lock (DetailsCache) DetailsCache.Remove(CacheKey(path, modified));
+            if (MacTools.Ffprobe is not { } exe) return null;
+            await Task.Delay(160, cancel).ConfigureAwait(false);
             var psi = new ProcessStartInfo(exe) { UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true };
             foreach (var arg in new[] { "-v", "quiet", "-protocol_whitelist", "file,pipe", "-select_streams", "V:0",
                 "-show_entries", "format=duration:stream=width,height", "-of", "json", "-i", path }) psi.ArgumentList.Add(arg);
@@ -65,14 +86,11 @@ internal static class PlaybackQueueThumbnail
                     if (stream.TryGetProperty("width", out var vw)) vw.TryGetInt32(out w);
                     if (stream.TryGetProperty("height", out var vh)) vh.TryGetInt32(out h);
                 }
-                var details = new Details(duration, w, h);
-                var key = CacheKey(path, modified);
-                lock (DetailsCache)
-                {
-                    DetailsCache[key] = details;
-                    DetailsOrder.Enqueue(key);
-                    while (DetailsOrder.Count > 512) DetailsCache.Remove(DetailsOrder.Dequeue());
-                }
+                if (QueueMediaCache.ReadFingerprint(path) != stamp || !double.IsFinite(duration) ||
+                    (duration <= 0 && (w <= 0 || h <= 0))) return null;
+                var details = new QueueMediaDetails(duration, w, h);
+                MediaInfoCache.Put(path, stamp, details);
+                CacheForView(path, modified, details);
                 return details;
             }
             catch (OperationCanceledException)

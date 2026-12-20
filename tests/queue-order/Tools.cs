@@ -10,3 +10,8 @@ internal static class MacStorage
 {
     public static bool IsSlowMount(string path) => false;
 }
+
+internal static class PlatformPaths
+{
+    public static string CinecoreCaches { get; } = Path.Combine(Path.GetTempPath(), "cinecore-queue-test-" + Guid.NewGuid().ToString("N"));
+}

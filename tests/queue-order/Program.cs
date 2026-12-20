@@ -20,6 +20,8 @@ Check("date",false,"Gamma,alpha,Beta,Zeta");
 Check("date",true,"Beta,alpha,Gamma,Zeta");
 Console.WriteLine("Playback queue sort order, tie stability and unknown-last passed.");
 
+MediaCacheTests.Run();
+
 if (args.Length == 3)
 {
     MacTools.Ffmpeg = args[0];

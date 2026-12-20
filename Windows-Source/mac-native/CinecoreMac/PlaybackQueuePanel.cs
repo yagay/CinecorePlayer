@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.IO;
 using System.Threading;
+using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
@@ -29,6 +30,9 @@ internal sealed class PlaybackQueuePanel : Grid
     private readonly ComboBox _sort;
     private readonly Button _direction;
     private readonly CheckBox _preview;
+    private readonly CheckBox _autoScan;
+    private TextBlock _scanStatus = new();
+    private CancellationTokenSource? _scanRequest;
     private bool _descending = MacSettings.Get("playbackQueueDescending", false);
     public event Action? Dismissed;
 
@@ -54,7 +58,7 @@ internal sealed class PlaybackQueuePanel : Grid
             Width = 360, Padding = new Thickness(12),
             Background = PanelFill, BorderBrush = Edge, BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(12)
         };
-        var body = new Grid { RowDefinitions = new RowDefinitions("Auto,Auto,Auto,Auto,*") };
+        var body = new Grid { RowDefinitions = new RowDefinitions("Auto,Auto,Auto,Auto,Auto,*") };
         _panel.Child = body;
         Children.Add(_panel);
         var bar = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), Margin = new Thickness(4, 0, 2, 8) };
@@ -95,8 +99,18 @@ internal sealed class PlaybackQueuePanel : Grid
         Grid.SetRow(tools, 2);
         body.Children.Add(tools);
 
+        var scanBar = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*"), Margin = new Thickness(0, 0, 0, 5) };
+        _autoScan = new CheckBox { Content = L10n.T("Scansione automatica video"), IsChecked = MacSettings.Get("playbackQueueAutoScan", true) };
+        _scanStatus = new TextBlock { Foreground = Secondary, FontSize = 11, VerticalAlignment = VerticalAlignment.Center,
+            Margin = new Thickness(5, 0, 0, 0), HorizontalAlignment = HorizontalAlignment.Right };
+        Grid.SetColumn(_scanStatus, 1);
+        scanBar.Children.Add(_autoScan);
+        scanBar.Children.Add(_scanStatus);
+        Grid.SetRow(scanBar, 3);
+        body.Children.Add(scanBar);
+
         _count = new TextBlock { Foreground = Secondary, Margin = new Thickness(4, 0, 0, 4), FontSize = 11 };
-        Grid.SetRow(_count, 3);
+        Grid.SetRow(_count, 4);
         body.Children.Add(_count);
         _list = new ListBox { Background = Brushes.Transparent, BorderThickness = new Thickness(0), Padding = new Thickness(0) };
         _list.SetValue(ScrollViewer.HorizontalScrollBarVisibilityProperty, ScrollBarVisibility.Disabled);
@@ -126,7 +140,7 @@ internal sealed class PlaybackQueuePanel : Grid
             };
             return button;
         });
-        Grid.SetRow(_list, 4);
+        Grid.SetRow(_list, 5);
         body.Children.Add(_list);
         _search.TextChanged += (_, _) => Refresh(false);
         _sort.SelectionChanged += (_, _) =>
@@ -141,6 +155,11 @@ internal sealed class PlaybackQueuePanel : Grid
             MacSettings.Set("playbackQueueDescending", _descending);
             SetDirectionLabel();
             Refresh(true);
+        };
+        _autoScan.Click += (_, _) =>
+        {
+            MacSettings.Set("playbackQueueAutoScan", _autoScan.IsChecked == true);
+            StartAutoScan();
         };
         _preview.Click += (_, _) =>
         {
@@ -187,7 +206,7 @@ internal sealed class PlaybackQueuePanel : Grid
             ClipToBounds = true, Child = image
         };
         if (showPreview) line.Children.Add(holder);
-        PlaybackQueueThumbnail.Details? details = PlaybackQueueThumbnail.CachedDetails(row.Path, row.Modified);
+        QueueMediaDetails? details = PlaybackQueueThumbnail.CachedDetails(row.Path, row.Modified);
         void UpdateText()
         {
             var live = row.Live?.Invoke();
@@ -205,10 +224,14 @@ internal sealed class PlaybackQueuePanel : Grid
         CancellationTokenSource? pending = null;
         line.AttachedToVisualTree += async (_, _) =>
         {
-            if (row.Live != null)
+            if (row.Live != null || row.Path != null)
             {
                 UpdateText();
-                timer ??= new DispatcherTimer(TimeSpan.FromMilliseconds(800), DispatcherPriority.Background, (_, _) => UpdateText());
+                timer ??= new DispatcherTimer(TimeSpan.FromMilliseconds(800), DispatcherPriority.Background, (_, _) =>
+                {
+                    details = PlaybackQueueThumbnail.CachedDetails(row.Path, row.Modified) ?? details;
+                    UpdateText();
+                });
                 timer.Start();
             }
             if (pending != null || row.Path == null) return;
@@ -259,12 +282,76 @@ internal sealed class PlaybackQueuePanel : Grid
         IsVisible = true;
         Refresh(true);
         _list.Focus();
+        StartAutoScan();
+    }
+
+    private void StartAutoScan()
+    {
+        _scanRequest?.Cancel();
+        _scanRequest = null;
+        _scanStatus.Text = "";
+        if (!IsVisible || _autoScan.IsChecked != true) return;
+        var files = _rows.Where(row => PlaybackQueueThumbnail.CanScan(row.Path) &&
+            (row.Duration <= 0 || row.Height <= 0 || row.Width <= 0))
+            .DistinctBy(row => row.Path, StringComparer.OrdinalIgnoreCase).ToArray();
+        if (files.Length == 0) return;
+        var request = new CancellationTokenSource();
+        _scanRequest = request;
+        _scanStatus.Text = $"0 / {files.Length}";
+        _ = Task.Run(async () =>
+        {
+            int inspected = 0, found = 0;
+            try
+            {
+                foreach (var row in files)
+                {
+                    request.Token.ThrowIfCancellationRequested();
+                    try
+                    {
+                        if (await PlaybackQueueThumbnail.GetDetailsAsync(row.Path, row.Modified, request.Token).ConfigureAwait(false) != null)
+                            found++;
+                    }
+                    catch (OperationCanceledException) when (request.IsCancellationRequested) { break; }
+                    catch (Exception ex) { Console.Error.WriteLine("[queue scan] " + ex.GetType().Name); }
+                    inspected++;
+                    if (inspected % 4 == 0 || inspected == files.Length)
+                    {
+                        int checkedCount = inspected;
+                        Dispatcher.UIThread.Post(() =>
+                        {
+                            if (ReferenceEquals(_scanRequest, request))
+                                _scanStatus.Text = $"{checkedCount} / {files.Length}";
+                        }, DispatcherPriority.Background);
+                    }
+                }
+            }
+            catch (OperationCanceledException) when (request.IsCancellationRequested) { }
+            finally
+            {
+                PlaybackQueueThumbnail.FlushMediaInfo();
+                Console.Error.WriteLine($"[queue scan] read={inspected} cached_or_read={found} total={files.Length}");
+                Dispatcher.UIThread.Post(() =>
+                {
+                    if (ReferenceEquals(_scanRequest, request))
+                    {
+                        _scanStatus.Text = $"{found} / {files.Length}";
+                        _scanRequest = null;
+                        string mode = SortModes[Math.Max(0, _sort.SelectedIndex)].Key;
+                        if (found > 0 && mode is ("duration" or "resolution")) Refresh(false);
+                    }
+                    request.Dispose();
+                }, DispatcherPriority.Background);
+            }
+        });
     }
 
     public void Dismiss()
     {
         if (!IsVisible) return;
         IsVisible = false;
+        _scanRequest?.Cancel();
+        _scanRequest = null;
+        _ = Task.Run(PlaybackQueueThumbnail.FlushMediaInfo);
         _rows = Array.Empty<Row>();
         _list.ItemsSource = _rows;
         Dismissed?.Invoke();
