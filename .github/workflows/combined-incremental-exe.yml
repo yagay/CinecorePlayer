@@ -1,0 +1,172 @@
+name: CinecorePlayer multi-base incremental EXE
+on:
+  push:
+    branches: [build/windows-zh-cn]
+    paths:
+      - .github/workflows/combined-incremental-exe.yml
+      - Windows-Source/installer/Combined-Incremental-Setup.iss
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  wrap:
+    runs-on: windows-2022
+    timeout-minutes: 22
+    env:
+      SILENT: /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: 17382441581
+          run-id: 50665759394
+          github-token: ${{ github.token }}
+          merge-multiple: true
+          path: original
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: 17384679945
+          run-id: 50672604561
+          github-token: ${{ github.token }}
+          merge-multiple: true
+          path: compact
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: 17386362311
+          run-id: 50676681553
+          github-token: ${{ github.token }}
+          merge-multiple: true
+          path: speed
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: 17387490982
+          run-id: 50678047056
+          github-token: ${{ github.token }}
+          merge-multiple: true
+          path: playlist
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: 17388220540
+          run-id: 50679487132
+          github-token: ${{ github.token }}
+          merge-multiple: true
+          path: latest
+      - name: Verify prior packages and record exact compatible DLL pairs
+        shell: pwsh
+        run: |
+          function Invoke-Setup($exe, $dir, $extra, $log) {
+            $p = Start-Process -FilePath $exe -ArgumentList "$env:SILENT /DIR=""$dir"" /LOG=""$log"" $extra" -PassThru -Wait
+            if ($p.ExitCode -ne 0) {
+              if (Test-Path $log) { Get-Content $log -Tail 35 }
+              throw "Baseline setup failed ($($p.ExitCode)): $exe"
+            }
+          }
+          function Verified-Exe($dir, $name, $checksums) {
+            $exe = (Get-Item (Join-Path $dir $name)).FullName
+            $hash = ((Get-Content (Join-Path $dir $checksums)) -split '\s+')[0]
+            if ($hash -notmatch '^[0-9a-fA-F]{64}$' -or (Get-FileHash $exe).Hash -ine $hash) { throw "Artifact checksum mismatch in $dir" }
+            return $exe
+          }
+          function Capture-Base($label, $path) {
+            $snap = Join-Path $env:RUNNER_TEMP ("cine-combo-" + $label)
+            New-Item -ItemType Directory -Force (Join-Path $snap 'VideoHost') | Out-Null
+            foreach ($part in @('CinecorePlayer2026.exe','CinecorePlayer2026.dll','VideoHost/VideoHost.dll')) {
+              Copy-Item (Join-Path $path $part) (Join-Path $snap $part)
+            }
+            @{
+              version=$label
+              root=$snap
+              player=(Get-FileHash (Join-Path $snap 'CinecorePlayer2026.dll')).Hash
+              engine=(Get-FileHash (Join-Path $snap 'VideoHost/VideoHost.dll')).Hash
+              launcher=(Get-FileHash (Join-Path $snap 'CinecorePlayer2026.exe')).Hash
+            }
+          }
+          $rootA = Join-Path $env:RUNNER_TEMP 'cine-combo-fixture-original'
+          $rootB = Join-Path $env:RUNNER_TEMP 'cine-combo-fixture-latest'
+          $disable = '/MERGETASKS="!desktopicon,!lav,!mpcadec,!mpcaren,!madvr,!mpcvr,!xysub,!webview2"'
+          $name = 'CinecorePlayer2026-Beta4.1-Windows-Setup'
+          $baseA = Verified-Exe original "$name.exe" "$name.sha256.txt"
+          $baseB = Verified-Exe compact "$name.exe" "$name.sha256.txt"
+          if ((Get-Content original/SOURCE.txt -Raw).Trim() -cne 'Source: de0f1485727f88064cd339f67eec1d7165017567') { throw 'Wrong Simplified Chinese baseline' }
+          if ((Get-Content compact/SOURCE.txt -Raw).Trim() -cne 'Source: 02446e3e80e910bbfc379442281aac001e21a9a8') { throw 'Wrong compact controls baseline' }
+          Invoke-Setup $baseA $rootA $disable (Join-Path $env:RUNNER_TEMP 'cine-combo-original.log')
+          Invoke-Setup $baseB $rootB $disable (Join-Path $env:RUNNER_TEMP 'cine-combo-compact.log')
+          $bases = @((Capture-Base 'de0f148' $rootA), (Capture-Base '02446e3' $rootB))
+          $speed = Get-Content speed/delta.json -Raw | ConvertFrom-Json
+          if ($speed.target -cne '3dad2dbfe571abc6b6ecba6dd17061d2d858bc65') { throw 'Wrong 2x baseline' }
+          pwsh -NoProfile -File speed/Apply-PlaybackDelta.ps1 -InstallDir $rootB
+          if ($LASTEXITCODE -ne 0) { throw '2x delta did not apply to the test fixture' }
+          $bases += Capture-Base '3dad2db' $rootB
+          $listExe = Verified-Exe playlist 'CinecorePlayer-Windows-x64-Playlist-Update.exe' 'SHA256.txt'
+          Invoke-Setup $listExe $rootB '' (Join-Path $env:RUNNER_TEMP 'cine-combo-queue.log')
+          $bases += Capture-Base '50a22eb' $rootB
+          $latestExe = Verified-Exe latest 'CinecorePlayer-Windows-x64-Playlist-Details-Update.exe' 'SHA256.txt'
+          Invoke-Setup $latestExe $rootB '' (Join-Path $env:RUNNER_TEMP 'cine-combo-details.log')
+          New-Item -ItemType Directory -Force staging,output | Out-Null
+          Copy-Item (Join-Path $rootB 'CinecorePlayer2026.dll') staging/delta-main.dll
+          Copy-Item (Join-Path $rootB 'VideoHost/VideoHost.dll') staging/delta-host.dll
+          $bases | ConvertTo-Json -Depth 3 | Set-Content staging/bases.json -Encoding utf8
+      - name: Compile small GUI update, without recompiling or bundling the full app
+        shell: pwsh
+        run: |
+          choco upgrade innosetup --yes --no-progress
+          if ($LASTEXITCODE -ne 0) { throw 'Inno Setup installation failed' }
+          $iscc = @(
+            (Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'),
+            (Join-Path $env:ProgramFiles 'Inno Setup 6\ISCC.exe'),
+            (Get-Command ISCC.exe -ErrorAction SilentlyContinue | ForEach-Object Source)
+          ) | Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
+          if (!$iscc) { throw 'ISCC not found' }
+          $bases = @(Get-Content staging/bases.json -Raw | ConvertFrom-Json)
+          if ($bases.Count -ne 4) { throw 'Expected four recognized baselines' }
+          foreach ($b in $bases) {
+            if ($b.player -notmatch '^[0-9A-F]{64}$' -or $b.engine -notmatch '^[0-9A-F]{64}$') { throw 'Unexpected baseline hash' }
+          }
+          $pairs = ';' + (($bases | ForEach-Object { $_.player + '/' + $_.engine }) -join ';') + ';'
+          $main = (Get-FileHash staging/delta-main.dll).Hash
+          $hostHash = (Get-FileHash staging/delta-host.dll).Hash
+          $out = (Resolve-Path output).Path
+          $payload = (Resolve-Path staging).Path
+          & $iscc "/DPayloadDir=$payload" "/DOutputDir=$out" "/DAllowedPairs=$pairs" "/DMainAfter=$main" "/DHostAfter=$hostHash" Windows-Source/installer/Combined-Incremental-Setup.iss
+          if ($LASTEXITCODE -ne 0) { throw 'Combined installer compilation failed' }
+          $patch = Get-Item output/CinecorePlayer-Windows-x64-Combined-Update.exe
+          if ($patch.Length -gt 25MB) { throw 'Installer includes more than the two DLLs' }
+          (Get-FileHash $patch.FullName).Hash + '  ' + $patch.Name | Set-Content output/SHA256.txt
+      - name: Verify direct update from all four builds, idempotency, and rejecting unknown files
+        shell: pwsh
+        run: |
+          $patch = (Get-Item output/CinecorePlayer-Windows-x64-Combined-Update.exe).FullName
+          $bases = @(Get-Content staging/bases.json -Raw | ConvertFrom-Json)
+          $main = (Get-FileHash staging/delta-main.dll).Hash
+          $hostHash = (Get-FileHash staging/delta-host.dll).Hash
+          $wrong = Join-Path $env:RUNNER_TEMP 'cine-combo-incompatible'
+          New-Item -ItemType Directory -Force (Join-Path $wrong 'VideoHost') | Out-Null
+          Copy-Item (Join-Path $bases[0].root 'CinecorePlayer2026.exe') $wrong
+          Copy-Item (Join-Path $bases[0].root 'CinecorePlayer2026.dll') $wrong
+          Set-Content (Join-Path $wrong 'VideoHost/VideoHost.dll') 'unknown binary'
+          $p = Start-Process -FilePath $patch -ArgumentList "$env:SILENT /DIR=""$wrong""" -PassThru -Wait
+          if ($p.ExitCode -eq 0 -or (Get-FileHash (Join-Path $wrong 'CinecorePlayer2026.dll')).Hash -ine $bases[0].player) { throw 'Unknown base was not safely rejected' }
+          foreach ($b in $bases) {
+            $dir = $b.root
+            $log = Join-Path $env:RUNNER_TEMP ("cine-combo-test-" + $b.version + '.log')
+            foreach ($attempt in 1,2) {
+              $p = Start-Process -FilePath $patch -ArgumentList "$env:SILENT /DIR=""$dir"" /LOG=""$log""" -PassThru -Wait
+              if ($p.ExitCode -ne 0) { Get-Content $log -Tail 35; throw "Combined delta failed for $($b.version) ($($p.ExitCode))" }
+              if ((Get-FileHash (Join-Path $dir 'CinecorePlayer2026.dll')).Hash -ine $main -or (Get-FileHash (Join-Path $dir 'VideoHost/VideoHost.dll')).Hash -ine $hostHash) { throw "Updated DLL mismatch for $($b.version)" }
+              if ((Get-FileHash (Join-Path $dir 'CinecorePlayer2026.exe')).Hash -ine $b.launcher) { throw 'Launcher was modified' }
+            }
+            $backup = Join-Path $dir '.cinecore-combined-delta-backup'
+            if ((Get-FileHash (Join-Path $backup 'CinecorePlayer2026.dll')).Hash -ine $b.player) { throw "Player backup mismatch for $($b.version)" }
+            if ($b.engine -ine $hostHash -and (Get-FileHash (Join-Path $backup 'VideoHost/VideoHost.dll')).Hash -ine $b.engine) { throw "Engine backup mismatch for $($b.version)" }
+            Write-Host "Verified direct update from $($b.version), repeat installation and binary backups."
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CinecorePlayer-Windows-x64-Combined-Incremental-EXE
+          path: output/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
