@@ -43,6 +43,7 @@ def main():
     args = parser.parse_args()
     if args.limit < 1000:
         parser.error("--limit must be at least 1000")
+    # Every workflow invocation processes at least 1000 pending entries when available.
     rows = TSV.read_text(encoding="utf-8-sig").splitlines(keepends=True)
     pending = []
     for i, row in enumerate(rows):
@@ -52,6 +53,9 @@ def main():
     total_missing = len(pending)
     pending = pending[:args.limit]
     print(f"Missing translations: {total_missing}; translating this batch: {len(pending)}", flush=True)
+    if not pending:
+        print("All Simplified Chinese cells are already populated.", flush=True)
+        return
     failures = []
     completed = 0
     for number, (idx, fields) in enumerate(pending, 1):
