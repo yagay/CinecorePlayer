@@ -54,6 +54,13 @@ jobs:
           github-token: ${{ github.token }}
           merge-multiple: true
           path: latest
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: 17387561694
+          run-id: 50679152030
+          github-token: ${{ github.token }}
+          merge-multiple: true
+          path: details-before-quiet
       - name: Verify prior packages and record exact compatible DLL pairs
         shell: pwsh
         run: |
@@ -103,6 +110,11 @@ jobs:
           $listExe = Verified-Exe playlist 'CinecorePlayer-Windows-x64-Playlist-Update.exe' 'SHA256.txt'
           Invoke-Setup $listExe $rootB '' (Join-Path $env:RUNNER_TEMP 'cine-combo-queue.log')
           $bases += Capture-Base '50a22eb' $rootB
+          $interim = Verified-Exe details-before-quiet 'CinecorePlayer-Windows-x64-Playlist-Details-Update.exe' 'SHA256.txt'
+          Invoke-Setup $interim $rootB '' (Join-Path $env:RUNNER_TEMP 'cine-combo-details-before-quiet.log')
+          $bases += Capture-Base 'a4e8061' $rootB
+          $flat = $bases | Where-Object { $_.version -eq '50a22eb' }
+          Copy-Item (Join-Path $flat.root 'CinecorePlayer2026.dll') (Join-Path $rootB 'CinecorePlayer2026.dll') -Force
           $latestExe = Verified-Exe latest 'CinecorePlayer-Windows-x64-Playlist-Details-Update.exe' 'SHA256.txt'
           Invoke-Setup $latestExe $rootB '' (Join-Path $env:RUNNER_TEMP 'cine-combo-details.log')
           New-Item -ItemType Directory -Force staging,output | Out-Null
@@ -121,7 +133,7 @@ jobs:
           ) | Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
           if (!$iscc) { throw 'ISCC not found' }
           $bases = @(Get-Content staging/bases.json -Raw | ConvertFrom-Json)
-          if ($bases.Count -ne 4) { throw 'Expected four recognized baselines' }
+          if ($bases.Count -ne 5 -or 'a4e8061' -notin $bases.version) { throw 'Expected five recognized baselines, including a4e8061' }
           foreach ($b in $bases) {
             if ($b.player -notmatch '^[0-9A-F]{64}$' -or $b.engine -notmatch '^[0-9A-F]{64}$') { throw 'Unexpected baseline hash' }
           }
@@ -135,7 +147,7 @@ jobs:
           $patch = Get-Item output/CinecorePlayer-Windows-x64-Combined-Update.exe
           if ($patch.Length -gt 25MB) { throw 'Installer includes more than the two DLLs' }
           (Get-FileHash $patch.FullName).Hash + '  ' + $patch.Name | Set-Content output/SHA256.txt
-      - name: Verify direct update from all four builds, idempotency, and rejecting unknown files
+      - name: Verify direct update from all five builds, idempotency, and rejecting unknown files
         shell: pwsh
         run: |
           $patch = (Get-Item output/CinecorePlayer-Windows-x64-Combined-Update.exe).FullName
