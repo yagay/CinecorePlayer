@@ -21,7 +21,7 @@ internal static class L10n
     public static string Language { get; private set; } = Normalize(MacSettings.Get("language", ""));
     public static event Action? Changed;
 
-    public static string Normalize(string? code) => code is "it" or "en" or "es" ? code : SystemLanguage();
+    public static string Normalize(string? code) => code is "it" or "en" or "es" or "zh-CN" ? code : SystemLanguage();
 
     /// <summary>Prima lingua preferita di macOS ([NSLocale preferredLanguages]); l'app gira senza culture .NET.</summary>
     private static string SystemLanguage()
@@ -31,6 +31,7 @@ internal static class L10n
         try
         {
             int primary = GetUserDefaultUILanguage() & 0x3FF;
+            if (primary == 0x04) return "zh-CN";
             return primary == 0x09 ? "en" : primary == 0x0A ? "es" : "it";
         }
         catch { return "it"; }
@@ -56,7 +57,7 @@ internal static class L10n
     [System.Runtime.InteropServices.DllImport("/usr/lib/libobjc.A.dylib")] private static extern IntPtr sel_registerName(string name);
     [System.Runtime.InteropServices.DllImport("/usr/lib/libobjc.A.dylib", EntryPoint = "objc_msgSend")] private static extern IntPtr Send(IntPtr target, IntPtr sel);
 
-    public static readonly (string Code, string Name)[] Languages = { ("it", "Italiano"), ("en", "English"), ("es", "Español") };
+    public static readonly (string Code, string Name)[] Languages = { ("it", "Italiano"), ("en", "English"), ("es", "Español"), ("zh-CN", "简体中文") };
 
     public static void Set(string code)
     {
@@ -69,7 +70,7 @@ internal static class L10n
         Changed?.Invoke();
     }
 
-    private sealed record Entry(string En, string Es);
+    private sealed record Entry(string En, string Es, string Zh);
     private static Dictionary<string, Entry>? _exact;
     private static List<(Regex Pattern, string It, Entry Entry)>? _templates;
     private static List<(string Prefix, Entry Entry)>? _prefixes;
@@ -95,8 +96,8 @@ internal static class L10n
                 if (line.Length == 0 || line.StartsWith('#')) continue;
                 var parts = line.Split('\t');
                 if (parts.Length < 2) continue;
-                string it = Decode(parts[0]), en = Decode(parts[1]), es = parts.Length > 2 ? Decode(parts[2]) : "";
-                var entry = new Entry(en, es);
+                string it = Decode(parts[0]), en = Decode(parts[1]), es = parts.Length > 2 ? Decode(parts[2]) : "", zh = parts.Length > 3 ? Decode(parts[3]) : "";
+                var entry = new Entry(en, es, zh);
                 exact[it] = entry;
                 if (it.Contains("{s}") || it.Contains("{0}"))
                 {
@@ -123,6 +124,7 @@ internal static class L10n
     private static string? Pick(Entry e)
     {
         if (Language == "en") return e.En.Length > 0 ? e.En : null;
+        if (Language == "zh-CN") return e.Zh.Length > 0 ? e.Zh : e.En.Length > 0 ? e.En : null;
         if (e.Es.Length > 0) return e.Es;
         if (e.En.Length == 0) return null;
         try { return CinecorePlayer2025.Utilities.SpanishTexts.Get(e.En); } catch { return e.En; }
@@ -204,6 +206,7 @@ internal static class L10n
     {
         if (!Array.Exists(WindowsTriggers, w => text.Contains(w, StringComparison.Ordinal)) && !text.Contains("macOS", StringComparison.Ordinal)) return text;
         if (text == "Mac") return "PC";
+        if (Language == "zh-CN") return text.Replace("Finder", "文件资源管理器", StringComparison.Ordinal).Replace("macOS", "Windows", StringComparison.Ordinal).Replace("Mac", "PC", StringComparison.Ordinal);
         foreach (var (mac, win) in Language == "es" ? SpanishWindowsTerms : EnglishWindowsTerms) text = text.Replace(mac, win, StringComparison.Ordinal);
         return text;
     }
