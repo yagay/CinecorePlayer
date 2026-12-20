@@ -39,8 +39,10 @@ def protected_translate(source: str) -> str:
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--limit", type=int, default=1000, help="Maximum missing entries to translate in this batch")
+    parser.add_argument("--limit", type=int, default=1000, help="Batch size (minimum 1000; final batch may be smaller if fewer entries remain)")
     args = parser.parse_args()
+    if args.limit < 1000:
+        parser.error("--limit must be at least 1000")
     rows = TSV.read_text(encoding="utf-8-sig").splitlines(keepends=True)
     pending = []
     for i, row in enumerate(rows):
