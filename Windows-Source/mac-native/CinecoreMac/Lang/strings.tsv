@@ -175,7 +175,7 @@ Arabo	Arabic	Árabe
 Area attiva	Active area	Área activa	
 Area costante	Constant area	Área constante	
 Artefatti	Artefacts	Artefactos	
-Artista sconosciuto	Unknown artist	Artista desconocido	
+Artista sconosciuto	Unknown artist	Artista desconocido	未知艺术家
 Artisti	Artists	Artistas	
 Artisti vari	Various artists	Varios artistas	
 Ascendente	Rise	Ascendente	
@@ -228,16 +228,16 @@ Avvio di CinecorePlayer	Starting CinecorePlayer	Iniciando CinecorePlayer
 Bande nere	Black bars	Bandas negras	
 Bande nere nel fotogramma	Black bars in the frame	Bandas negras en el fotograma	
 Barra in alto	Top bar	Barra superior	
-Bassa	Low	Baja	
-Bassi	Bass	Graves	
+Bassa	Low	Baja	低
+Bassi	Bass	Graves	低音
 Bassi a metà	Bass swap, middle	Graves a la mitad	
 Bassi alla fine	Bass swap, end	Graves al final	
-Basso	Low	Bajo	
+Basso	Low	Bajo	低
 Benvenuto in Cinecore	Welcome to Cinecore	Bienvenido a Cinecore	
 Bianco	White	Blanco	
 Bianco e nero	Black and white	Blanco y negro	
-Bilanciamento	Balance	Balance	
-Bilanciata	Balanced	Equilibrada	
+Bilanciamento	Balance	Balance	声道平衡
+Bilanciata	Balanced	Equilibrada	平衡
 Bitrate basso per la risoluzione	Low bitrate for the resolution	Bitrate bajo para la resolución	
 Bitrate complessivo	Overall bitrate	Bitrate total	
 Bitrate medio	Average bitrate	Bitrate medio	
@@ -259,7 +259,7 @@ Cambia a ogni fotogramma	Changes every frame	Cambia en cada fotograma
 Campana	Bell	Campana	
 Campionamento	Sampling	Muestreo	
 Campioni	Samples	Muestras	
-Canali	Channels	Canales	
+Canali	Channels	Canales	声道
 Canali in uscita	Output channels	Canales de salida	
 Capitoli	Chapters	Capítulos	章节
 Capitolo 	Chapter 	Capítulo 	
@@ -286,7 +286,7 @@ Cerca server	Find servers	Buscar servidores
 Cerca su TMDb	Search TMDb	Buscar en TMDb	
 Cerca su YouTube	Search YouTube	Buscar en YouTube	
 Cerca titolo o genere	Search title or genre	Buscar título o género	
-Cerco aggiornamenti…	Checking for updates…	Buscando actualizaciones…	
+Cerco aggiornamenti…	Checking for updates…	Buscando actualizaciones…	正在检查更新…
 Cerco i ricevitori nella rete…	Looking for receivers on the network…	Buscando receptores en la red…	
 Cerco i server nella tua rete…	Looking for servers on your network…	Buscando servidores en tu red…	
 Cerco i sottotitoli in 	Searching subtitles in 	Buscando subtítulos en 	
@@ -310,7 +310,7 @@ Chiudi Spotlight	Close Spotlight	Cerrar Spotlight
 Chiudi file	Close file	Cerrar archivo	
 Chiudi senza salvare (Esc)	Close without saving (Esc)	Cerrar sin guardar (Esc)	
 Cinecore Player per Mac	Cinecore Player for Mac	Cinecore Player para Mac	
-Cinese	Chinese	Chino	
+Cinese	Chinese	Chino	中文
 Classifica	Ranking	Clasificación	
 Clic in un punto qualsiasi per tornare al mix	Click anywhere to go back to the mix	Haz clic en cualquier punto para volver a la mezcla	
 Clic per scegliere un'immagine	Click to choose an image	Haz clic para elegir una imagen	
@@ -349,7 +349,7 @@ Componenti avanzati	Advanced components	Componentes avanzados
 Componenti di terze parti	Third-party components	Componentes de terceros	
 Componenti esterni	External components	Componentes externos	
 Componenti esterni…	External components…	Componentes externos…	
-Compressione dinamica	Dynamic range compression	Compresión dinámica	
+Compressione dinamica	Dynamic range compression	Compresión dinámica	动态范围压缩
 Compressione e rumore	Compression and noise	Compresión y ruido	
 Con i menu	With menus	Con menús	
 Con il risparmio energetico attivo madVR può andare a scatti. Vuoi usare un altro motore finché resta attivo?	With Low Power Mode on, madVR may stutter. Use another engine while it stays on?	Con el modo de bajo consumo activo madVR puede ir a saltos. ¿Quieres usar otro motor mientras siga activo?	
@@ -361,7 +361,7 @@ Configurato	Configured	Configurado
 Connessione in corso…	Connecting…	Conectando…	
 Consigli basati su quello che hai visto	Recommendations based on what you watched	Recomendaciones según lo que has visto	
 Consigli non disponibili	Recommendations unavailable	Recomendaciones no disponibles	
-Consigliati	Recommended	Recomendados	
+Consigliati	Recommended	Recomendados	推荐
 Consigliati per te (Trakt)…	Recommended for you (Trakt)…	Recomendados para ti (Trakt)…	
 Contenitore	Container	Contenedor	
 Contenuti HDR	HDR content	Contenido HDR	
@@ -414,7 +414,7 @@ Dal menu	From the menu	Desde el menú
 Danese	Danish	Danés	
 Deband e dither	Deband and dither	Deband y dither	
 Decodifica	Decoding	Decodificación	
-Deinterlacciamento	Deinterlacing	Desentrelazado	
+Deinterlacciamento	Deinterlacing	Desentrelazado	反交错
 Delicata	Gentle	Suave	
 Delicata, bilanciata o da DJ (scambio dei bassi, filtri, eco).	Gentle, balanced or DJ (bass swap, filters, echo).	Suave, equilibrada o de DJ (intercambio de graves, filtros, eco).	
 Demo prima del film	Demo before the film	Demo antes de la película	
@@ -472,7 +472,7 @@ Elimina playlist	Delete playlist	Eliminar lista
 Ellisse	Ellipse	Elipse	
 Episodio 	Episode 	Episodio 	
 Episodio dalla tua libreria. Aggiorna i metadati TMDb per mostrare una sinossi completa.	Episode from your library. Update the TMDb metadata to show a full synopsis.	Episodio de tu biblioteca. Actualiza los metadatos de TMDb para mostrar una sinopsis completa.	
-Equalizzatore	Equaliser	Ecualizador	
+Equalizzatore	Equaliser	Ecualizador	均衡器
 Eri arrivato a {s}. Riprendi da lì o guarda il disco dal menu.	You had reached {s}. Resume from there or watch the disc from the menu.	Llegaste a {s}. Reanuda desde ahí o mira el disco desde el menú.	
 Esci	Exit	Salir	退出
 Esci da schermo intero	Exit full screen	Salir de pantalla completa	
@@ -530,7 +530,7 @@ Foto degli artisti dal catalogo TIDAL (solo metadati, niente streaming).	Artist 
 Foto degli artisti e sfondi degli album.	Artist photos and album backdrops.	Fotos de artistas y fondos de álbumes.	
 Foto spostata nel Cestino	Photo moved to the Trash	Foto movida a la Papelera	
 Fotografia	Cinematography	Fotografía	
-Fotogrammi persi	Dropped frames	Fotogramas perdidos	
+Fotogrammi persi	Dropped frames	Fotogramas perdidos	丢帧
 Fotogrammi pre-renderizzati	Pre-rendered frames	Fotogramas prerrenderizados	
 Fra brani consecutivi dello stesso album, solo se il primo sfuma o finisce nel silenzio.	Between consecutive tracks of the same album only if the track fades out or ends in silence.	Entre pistas seguidas del mismo álbum solo si la pista se desvanece o termina en silencio.	
 Francese	French	Francés	
@@ -538,10 +538,10 @@ Freccia	Arrow	Flecha
 Freddo	Cool	Frío	
 Frequenza	Frequency	Frecuencia	
 Frequenza dello schermo	Screen refresh rate	Frecuencia de la pantalla	
-Frequenza fotogrammi	Frame rate	Velocidad de fotogramas	
+Frequenza fotogrammi	Frame rate	Velocidad de fotogramas	帧率
 Fusione	Blend	Fusión	
 Gamma RGB in uscita	RGB output range	Rango RGB de salida	
-Gamma dinamica	Dynamic range	Rango dinámico	
+Gamma dinamica	Dynamic range	Rango dinámico	动态范围
 Gamut massimo	Maximum gamut	Gama máxima	
 Gamut non misurato per questo formato	Gamut not measured for this format	Gama no medida para este formato	
 Generali	General	General	常规
@@ -560,7 +560,7 @@ Grassetto	Bold	Negrita
 Gratuita: themoviedb.org › Impostazioni › API. Senza, niente locandine né trame.	Free: themoviedb.org › Settings › API. Without it, no posters or plots.	Gratuita: themoviedb.org › Ajustes › API. Sin ella, ni carteles ni sinopsis.	
 Greco	Greek	Griego	
 Grigio chiaro	Light grey	Gris claro	
-Guadagno	Gain	Ganancia	
+Guadagno	Gain	Ganancia	增益
 Guarda l'episodio 	Watch episode 	Ver el episodio 	
 Guida rapida	Quick guide	Guía rápida	
 HDR con metadati di luminosità da controllare	HDR with brightness metadata to check	HDR con metadatos de luminosidad a revisar	
@@ -686,7 +686,7 @@ Leggi tutto	Read more	Leer más
 Leggo i titoli…	Reading titles…	Leyendo los títulos…	
 Leggo le versioni…	Reading versions…	Leyendo las versiones…	
 Leggo {0} file…	Reading {0} files…	Leyendo {0} archivos…	
-Lenta	Slow	Lenta	
+Lenta	Slow	Lenta	慢速
 Lettore di sistema	System player	Reproductor del sistema	
 Lettura dei DVD	DVD playback	Lectura de DVD	
 Lettura delle informazioni…	Reading information…	Leyendo la información…	
@@ -726,15 +726,15 @@ Maiusc+F	Shift+F	Mayús+F
 Marcata	Strong	Marcada	
 Margine	Headroom	Margen	
 Marzo	March	Marzo	
-Massima	Maximum	Máxima	
-Massimo	Maximum	Máximo	
+Massima	Maximum	Máxima	最大
+Massimo	Maximum	Máximo	最大
 Massimo assoluto	Absolute maximum	Máximo absoluto	
 MaxCLL dichiarato (nit)	Declared MaxCLL (nits)	MaxCLL declarado (nits)	
 Media	Average	Media	
 Media dell'intero film	Average of the whole film	Media de toda la película	
 Media più alta di un fotogramma	Highest frame average	Media más alta de un fotograma	
 Mediana / 90° / 99° percentile	Median / 90th / 99th percentile	Mediana / percentil 90 / 99	
-Medio	Medium	Medio	
+Medio	Medium	Medio	中
 Meno recenti	Oldest	Menos recientes	
 Menu dei titoli	Title menu	Menú de títulos	
 Menu del DVD	DVD menu	Menú del DVD	
@@ -833,7 +833,7 @@ Non sono riuscito a leggere i fotogrammi di questo file.	I couldn't read this fi
 Non sono riuscito a salvare il file: 	I couldn't save the file: 	No he podido guardar el archivo: 	
 Non è stato possibile eliminarla	It couldn't be deleted	No se ha podido eliminar	
 Non è un indirizzo web	It's not a web address	No es una dirección web	
-Normale	Normal	Normal	
+Normale	Normal	Normal	正常
 Norvegese	Norwegian	Noruego	
 Novembre	November	Noviembre	
 Novità complete	Full release notes	Novedades completas	
@@ -883,14 +883,14 @@ Più bassi e alti a volume basso, come i vecchi amplificatori.	More bass and tre
 Più recenti	Newest	Más recientes	
 Più tardi	Later	Más tarde	
 Polacco	Polish	Polaco	
-Porta	Port	Puerto	
+Porta	Port	Puerto	端口
 Portachiavi	Keychain	Llavero	
 Portoghese	Portuguese	Portugués	
 Portoghese (Brasile)	Portuguese (Brazil)	Portugués (Brasil)	
 Posizione	Position	Posición	
 Posizione personalizzata	Custom position	Posición personalizada	
 Potrebbe piacerti	You might like	Te puede gustar	
-Preamplificazione	Preamp	Preamplificación	
+Preamplificazione	Preamp	Preamplificación	前级放大
 Preferenza uscita audio	Audio output preference	Preferencia de salida de audio	
 Preferisci Dolby Vision	Prefer Dolby Vision	Preferir Dolby Vision	
 Preferiti	Favourites	Favoritos	
@@ -901,7 +901,7 @@ Preparo i titoli della libreria…	Preparing the library's titles…	Preparando 
 Preparo il passaggio…	Preparing the transition…	Preparando la transición…	
 Preparo la riproduzione…	Preparing playback…	Preparando la reproducción…	
 Presentazione	Slideshow	Presentación	
-Prestazioni	Performance	Rendimiento	
+Prestazioni	Performance	Rendimiento	性能
 Prima	Before	Antes	
 Prima del film	Before the film	Antes de la película	
 Prima dello scaling	Before scaling	Antes del escalado	
@@ -909,8 +909,8 @@ Prima scegli un ricevitore o scrivi il suo indirizzo.	First choose a receiver or
 Primarie del display	Display primaries	Primarios de la pantalla	
 Profilo	Profile	Perfil	配置文件
 Profilo leggero	Light profile	Perfil ligero	
-Profondità colore	Colour depth	Profundidad de color	
-Pronto	Ready	Listo	
+Profondità colore	Colour depth	Profundidad de color	色彩深度
+Pronto	Ready	Listo	就绪
 Pronto da installare	Ready to install	Listo para instalar	
 Prossimo episodio	Next episode	Siguiente episodio	下一集
 Protezione dalla saturazione	Clipping protection	Protección contra la saturación	
@@ -994,7 +994,7 @@ Rimetti tutti in libreria	Put all back in the library	Devolver todo a la bibliot
 Rimuovi	Remove	Quitar	移除
 Rimuovi aloni (dering)	Remove halos (dering)	Quitar halos (dering)	
 Rimuovi da questa riga	Remove from this row	Quitar de esta fila	
-Rimuovi dai preferiti	Remove from favourites	Quitar de favoritos	
+Rimuovi dai preferiti	Remove from favourites	Quitar de favoritos	取消收藏
 Rimuovi dal diario	Remove from diary	Quitar del diario	
 Riprendi	Resume	Reanudar	继续播放
 Riprendi il film	Resume the film	Reanudar la película	
@@ -1003,7 +1003,7 @@ Ripristina	Reset	Restablecer	重置
 Ripristina (⇧⌘Z)	Redo (⇧⌘Z)	Rehacer (⇧⌘Z)	
 Ripristino non riuscito	Restore failed	Error al restaurar	
 Riproduci	Play	Reproducir	播放
-Riproduci da qui	Play from here	Reproducir desde aquí	
+Riproduci da qui	Play from here	Reproducir desde aquí	从此处播放
 Riproduci dall’inizio	Play from the beginning	Reproducir desde el principio	
 Riproduzione	Playback	Reproducción	播放
 Riprova	Try again	Reintentar	重试
@@ -1022,7 +1022,7 @@ Ritaglia bande nere	Crop black bars	Recortar bandas negras
 Ritaglio	Crop	Recorte	裁剪
 Ritaglio 	Crop 	Recorte 	
 Ritaglio disattivato	Crop off	Recorte desactivado	
-Ritardo audio	Audio delay	Retardo de audio	
+Ritardo audio	Audio delay	Retardo de audio	音频延迟
 Ritardo audio: 0 ms (originale)	Audio delay: 0 ms (original)	Retardo de audio: 0 ms (original)	
 Ritardo audio: {s} ms	Audio delay: {s} ms	Retardo de audio: {s} ms	
 Riverbero	Reverb	Reverberación	
@@ -1041,7 +1041,7 @@ Salvataggio non riuscito.	Save failed.	Error al guardar.
 Salvataggio non riuscito. Riprova.	Save failed. Try again.	Error al guardar. Inténtalo de nuevo.	
 Salvataggio non riuscito: 	Save failed: 	Error al guardar: 	
 Salvato in 	Saved in 	Guardado en 	
-Salvo…	Saving…	Guardando…	
+Salvo…	Saving…	Guardando…	正在保存…
 Saturazione	Saturation	Saturación	饱和度
 Scalatura e HDR del motore mpv.	Scaling and HDR of the mpv engine.	Escalado y HDR del motor mpv.	
 Scaling in luce lineare	Linear-light scaling	Escalado en luz lineal	
@@ -1113,7 +1113,7 @@ Shelf bassi	Low shelf	Shelf de graves
 Si apre e si chiude	Opens and closes	Se abre y se cierra	
 Si spengono quando parte il film e tornano com’erano in pausa e alla fine.	They switch off when the film starts and go back as they were on pause and at the end.	Se apagan al empezar la película y vuelven como estaban en pausa y al final.	
 Sincronizzazione	Sync	Sincronización	
-Sincronizzazione audio	Audio sync	Sincronización de audio	
+Sincronizzazione audio	Audio sync	Sincronización de audio	音画同步
 Sincronizzazione originale del file.	The file's original sync.	Sincronización original del archivo.	
 Sincronizzazione tempo	Tempo sync	Sincronización de tempo	
 Sinistra {s}	Left {s}	Izquierda {s}	
@@ -1189,7 +1189,7 @@ Titolo	Title	Título	标题
 Titolo 	Title 	Título 	
 Titolo {s}	Title {s}	Título {s}	
 Tocca la stella su un film, una serie o un album per ritrovarlo qui.	Tap the star on a film, series or album to find it here.	Toca la estrella en una película, serie o álbum para encontrarlo aquí.	
-Togli dai preferiti	Remove from favourites	Quitar de favoritos	
+Togli dai preferiti	Remove from favourites	Quitar de favoritos	取消收藏
 Togli il voto	Remove rating	Quitar la nota	
 Token del profilo ListenBrainz	ListenBrainz profile token	Token del perfil de ListenBrainz	
 Token non valido.	Invalid token.	Token no válido.	
@@ -1270,7 +1270,7 @@ Velocità diversa: {s}%{s}. Premi “Converti la traccia”.	Different speed: {s
 Verifica TIDAL non riuscita.	TIDAL check failed.	Error en la verificación de TIDAL.	
 Verifica connessione	Check connection	Comprobar conexión	
 Verifica in corso…	Checking…	Comprobando…	
-Già aggiornato	Up to date	Ya actualizado	
+Già aggiornato	Up to date	Ya actualizado	已是最新版本
 Componente	Component	Componente	
 Versione	Version	Versión	
 Stato	Status	Estado	状态
@@ -1283,7 +1283,7 @@ Video di rete	Network video	Vídeo de red
 Video interrotto	Video stopped	Vídeo interrumpido	
 Video non disponibile	Video unavailable	Vídeo no disponible	
 Vietnamita	Vietnamese	Vietnamita	
-Visti	Watched	Vistos	
+Visti	Watched	Vistos	已观看
 Visualizzazione	View	Visualización	
 Vivido	Vivid	Vívido	
 Voce	Voice	Voz	
@@ -1431,7 +1431,7 @@ Ridimensionamento fine	Fine resizing	Redimensionado fino
 Risultati per «	Results for «	Resultados para «	
 Scegli demo	Choose demo	Elegir demo	
 Scegli un server	Choose a server	Elige un servidor	
-Server non trovato	Server not found	Servidor no encontrado	
+Server non trovato	Server not found	Servidor no encontrado	未找到服务器
 Sfondo del film (TMDb)	Film backdrop (TMDb)	Fondo de la película (TMDb)	
 Statistiche madVR	madVR statistics	Estadísticas de madVR	
 Statistiche mpv	mpv statistics	Estadísticas de mpv	
@@ -1515,7 +1515,7 @@ Apri playlist (.wpl)…	Open playlist (.wpl)…	Abrir lista (.wpl)…
 Attivi	On	Activados	开启
 Disattivati	Off	Desactivados	关闭
 Attivi solo nella copia installata con il setup.	Only active in the copy installed with the setup.	Activos solo en la copia instalada con el instalador.	
-Aggiornato	Up to date	Actualizado	
+Aggiornato	Up to date	Actualizado	已是最新版本
 Aggiornamenti automatici	Automatic updates	Actualizaciones automáticas	
 Tonalità	Key	Tonalidad	
 Ingresso	Input	Entrada	输入
@@ -1615,9 +1615,9 @@ Il film parte quando madVR ha già pronti i fotogrammi: niente fotogrammi persi 
 Anche dopo un salto	After seeking too	También después de un salto	
 Sposta il player	Move the player	Mover el reproductor	
 Adesso, su un altro schermo (anche a schermo intero).	Now, to another screen (full screen too).	Ahora, a otra pantalla (también a pantalla completa).	
-Output video	Video output	Salida de vídeo	
+Output video	Video output	Salida de vídeo	视频输出
 principale	main	principal	
-Scegli	Choose	Elegir	
+Scegli	Choose	Elegir	选择
 Nuovo preset	New preset	Nuevo preset	
 Qualsiasi	Any	Cualquiera	
 SD (DVD)	SD (DVD)	SD (DVD)	
@@ -1941,7 +1941,7 @@ Controlla che il server sia acceso, oppure torna alla tua libreria.	Check that t
 Aggiungi una cartella di film o serie nella libreria e comparirà qui.	Add a folder of films or series to the library and it will appear here.	Añade una carpeta de películas o series a la biblioteca y aparecerá aquí.	
 Apri la libreria	Open the library	Abrir la biblioteca	
 Segna la serie come già vista	Mark the series as watched	Marcar la serie como vista	
-Segna come già visto	Mark as watched	Marcar como visto	
+Segna come già visto	Mark as watched	Marcar como visto	标记为已观看
 Trakt non consiglierà più “{s}”	Trakt won't recommend “{s}” any more	Trakt ya no recomendará «{s}»	
 {s} è scaricato e verificato. Cinecore si chiude, si aggiorna e si riapre.	{s} is downloaded and verified. Cinecore closes, updates and reopens.	{s} está descargado y verificado. Cinecore se cierra, se actualiza y se vuelve a abrir.	
 yt-dlp non disponibile: controlla la connessione a internet	yt-dlp not available: check the internet connection	yt-dlp no disponible: comprueba la conexión a internet	
