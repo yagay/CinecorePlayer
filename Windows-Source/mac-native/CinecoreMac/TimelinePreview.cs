@@ -28,7 +28,7 @@ internal sealed class TimelinePreview
     /// Windows, scheda video e rclone: un riquadro solo (banda del film) ma a passi di 2 s e con l'attesa breve. A passi
     /// di 10 s, trascinando piano, usciva un fotogramma al secondo; dal decoder sempre aperto uno costa ~100 ms.
     /// </summary>
-    private bool _fastSingle;
+    private bool _fastSingle, _localSingle, _exactSingle;
     private const int CacheCapacity = 240;
     private readonly Action<Bitmap?[]?, double> _show;
     private readonly Dictionary<long, Bitmap> _cache = new();
@@ -49,13 +49,15 @@ internal sealed class TimelinePreview
 
     public void SetSource(string? file, ProbeData? probe, double duration)
     {
-        if (!string.Equals(file, _file, StringComparison.Ordinal))
+        bool exact = MacSettings.TimelineHoverMode == "single";
+        if (!string.Equals(file, _file, StringComparison.Ordinal) || _exactSingle != exact)
         {
             Dismiss();
             foreach (var b in _cache.Values) b.Dispose();
             _cache.Clear(); _lru.Clear(); _failed.Clear(); _shown.Clear();
         }
         _file = file; _probe = probe; _duration = duration;
+        _exactSingle = exact;
         Single = MacStorage.IsSlowMount(file);
 #if CINECORE_WINDOWS
         // Con la scheda video il film resta aperto in un solo decoder e ogni salto legge solo il fotogramma chiave: anche
@@ -64,7 +66,9 @@ internal sealed class TimelinePreview
             && !MacStorage.IsRcloneMount(file)) Single = false;
         _fastSingle = Single && GpuFramePreview.Shared.Usable && file != null && !file.Contains("://", StringComparison.Ordinal);
 #endif
-        Quantum = Single && !_fastSingle ? 10.0 : 2.0;
+        _localSingle = exact && !Single;
+        Single |= exact;
+        Quantum = _localSingle ? 1.0 : Single && !_fastSingle ? 10.0 : 2.0;
     }
 
     private double SlotTime(double center, int index)
@@ -105,11 +109,12 @@ internal sealed class TimelinePreview
         var tiles = new Bitmap?[5];
         bool any = false;
         _shown.Clear();
-        for (int i = 0; i < 5; i++)
+        for (int i = Single ? 2 : 0; i < (Single ? 3 : 5); i++)
         {
             long key = Key(SlotTime(slot, i));
             if (!_cache.TryGetValue(key, out var b))
             {
+                if (_exactSingle) continue;
                 // Mentre arriva il fotogramma del punto nuovo resta il piu' vicino gia' pronto (entro 6 s): prima il
                 // riquadro restava vuoto ~0,2 s e poi tornava spesso lo stesso fotogramma chiave ("si ricarica").
                 long near = -1;
@@ -173,7 +178,7 @@ internal sealed class TimelinePreview
                 // Aspetta che il puntatore si fermi, evitando cinque letture di rete a ogni passaggio sulla timeline.
                 // Con la scheda video (Windows) un fotogramma costa poco: basta una pausa breve.
 #if CINECORE_WINDOWS
-                await Task.Delay(GpuFramePreview.Shared.Usable && (!Single || _fastSingle) ? 60 : 180);
+                await Task.Delay(GpuFramePreview.Shared.Usable && (!Single || _fastSingle || _localSingle) ? 60 : 180);
 #else
                 await Task.Delay(180);
 #endif

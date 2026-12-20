@@ -55,6 +55,16 @@ internal static class MacSettings
     }
 
     // Scelte usate dal player.
+    public static string TimelineHoverMode => Get("timelineHoverMode", OperatingSystem.IsWindows() ? "single" : "strip");
+    public static int TimelineHoverWidth => Get("timelineHoverSize", "small") switch { "tiny" => 128, "medium" => 208, _ => 160 };
+    public static string PlaybackHudSize => Get("playbackHudSize", OperatingSystem.IsWindows() ? "compact" : "normal");
+    public static bool PlaybackQueueButton => Get("playbackQueueButton", OperatingSystem.IsWindows());
+    public static bool PlaybackTouchGestures => OperatingSystem.IsWindows() && Get("playbackTouchGestures", true);
+    public static bool PlaybackMouseGestures => OperatingSystem.IsWindows() && Get("playbackMouseGestures", false);
+    public static string PlaybackHorizontalGesture => Get("playbackHorizontalGesture", "seek");
+    public static string PlaybackVerticalGesture => Get("playbackVerticalGesture", "volume");
+    public static string PlaybackDoubleClick => Get("playbackDoubleClick", "fullscreen");
+
     public static string Renderer { get => Get("renderer", "Auto"); set => Set("renderer", value); }
     /// <summary>Uscita audio "Auto (bitstream se conviene)": Dolby e DTS passano originali al ricevitore. Sul Mac spento
     /// di serie, perche' tiene l'uscita in esclusiva durante il film (gli altri suoni del Mac tacciono). Su Windows acceso di serie.</summary>

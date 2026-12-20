@@ -12,13 +12,13 @@ jobs:
     runs-on: windows-2022
     timeout-minutes: 35
     env:
-      SOURCE_REV: de0f1485727f88064cd339f67eec1d7165017567
+      SOURCE_REV: ${{ github.sha }}
       UPSTREAM_SETUP: https://github.com/CinecorePlayer/CinecorePlayer/releases/download/beta-v0.4.1-Avalonia-Windows/CinecorePlayer2026-Beta4.1-Windows-Setup.exe
       UPSTREAM_SHA256: 4961ade496418fdc39bec7172ca20d7f83f9db86152b12bfb360b4bfd25a3ec9
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: de0f1485727f88064cd339f67eec1d7165017567
+          ref: ${{ github.sha }}
           persist-credentials: false
       - uses: actions/setup-dotnet@v4
         with:
@@ -69,11 +69,11 @@ jobs:
           }
           $lang = Join-Path $pwd 'Windows-Source\mac-native\CinecoreMac\Lang\strings.tsv'
           $assembly = Join-Path $dest 'CinecorePlayer2026.dll'
-          python -c "import pathlib,sys; p=pathlib.Path(sys.argv[1]).read_bytes(); rows=p.decode('utf-8-sig').splitlines()[1:]; assert len(rows)==1949 and all(len(f)==4 and f[3].strip() for f in (r.split(chr(9)) for r in rows)); assert p in pathlib.Path(sys.argv[2]).read_bytes(), 'Exact TSV not found in installed Avalonia assembly'; print('Installed: 1949 translated entries; zero missing')" $lang $assembly
+          python -c "import pathlib,sys; p=pathlib.Path(sys.argv[1]).read_bytes(); rows=p.decode('utf-8-sig').splitlines()[1:]; assert len(rows)==1967 and all(len(f)==4 and f[3].strip() for f in (r.split(chr(9)) for r in rows)); assert p in pathlib.Path(sys.argv[2]).read_bytes(), 'Exact TSV not found in installed Avalonia assembly'; print('Installed: 1967 translated entries; zero missing')" $lang $assembly
           if ($LASTEXITCODE -ne 0) { throw 'Simplified Chinese compiled resource check failed' }
       - uses: actions/upload-artifact@v4
         with:
-          name: CinecorePlayer-Beta4.1-zh-CN-Windows-x64-Setup
+          name: CinecorePlayer-Beta4.1-zh-CN-Playback-Windows-x64-Setup
           path: |
             Windows-Source/artifacts/installer/*.exe
             Windows-Source/artifacts/installer/*.sha256.txt

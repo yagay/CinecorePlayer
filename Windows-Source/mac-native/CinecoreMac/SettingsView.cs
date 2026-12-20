@@ -404,6 +404,29 @@ internal sealed partial class SettingsView : Control
         y += 12;
 
         Section("Riproduzione");
+        Choice(Row("Anteprima della barra"), MacSettings.TimelineHoverMode switch
+        {
+            "off" => "Disattivato", "strip" => "Striscia di fotogrammi", _ => "Un fotogramma"
+        }, "timelineHoverMode");
+        Choice(Row("Dimensioni anteprima"), MacSettings.Get("timelineHoverSize", "small") switch
+        {
+            "tiny" => "Molto piccola", "medium" => "Media", _ => "Piccola"
+        }, "timelineHoverSize");
+        Choice(Row("Dimensioni dei controlli"), MacSettings.PlaybackHudSize switch
+        {
+            "small" => "Minima", "compact" => "Compatta", _ => "Normale"
+        }, "playbackHudSize");
+        Toggle(Row("Pulsante coda durante la riproduzione"), MacSettings.PlaybackQueueButton, "playbackQueueButton");
+#if CINECORE_WINDOWS
+        Toggle(Row("Gesti sullo schermo tattile"), MacSettings.PlaybackTouchGestures, "playbackTouchGestures");
+        Toggle(Row("Gesti trascinando con il mouse"), MacSettings.PlaybackMouseGestures, "playbackMouseGestures");
+        Choice(Row("Gesto orizzontale"), MacSettings.PlaybackHorizontalGesture == "seek" ? "Sposta la riproduzione" : "Disattivato", "playbackHorizontalGesture");
+        Choice(Row("Gesto verticale"), MacSettings.PlaybackVerticalGesture == "volume" ? "Regola il volume" : "Disattivato", "playbackVerticalGesture");
+        Choice(Row("Doppio clic sul video"), MacSettings.PlaybackDoubleClick switch
+        {
+            "play" => "Riproduci / pausa", "off" => "Disattivato", _ => "Schermo intero"
+        }, "playbackDoubleClick");
+#endif
         string renderer = MacSettings.Renderer;
         Toggle(Row("Uscita audio", "Audio originale al dispositivo collegato, con tutti i motori. Tiene l’uscita in esclusiva durante il film."), MacSettings.Bitstream, "bitstream", "Bitstream / passthrough", "PCM");
         // Uscita HDMI che dichiara solo PCM (adattatori USB-C/HDMI che riscrivono l'EDID del ricevitore): il bitstream
@@ -1033,6 +1056,12 @@ internal sealed partial class SettingsView : Control
                 MacDisplayRate.Enabled = !MacDisplayRate.Enabled;
                 if (!MacDisplayRate.Enabled) System.Threading.Tasks.Task.Run(MacDisplayRate.Restore);
                 break;
+            case "toggle" when hit.Key == "playbackQueueButton":
+                MacSettings.Set(hit.Key, !MacSettings.PlaybackQueueButton);
+                break;
+            case "toggle" when hit.Key == "playbackTouchGestures":
+                MacSettings.Set(hit.Key, !MacSettings.PlaybackTouchGestures);
+                break;
             case "toggle":
                 bool now = !MacSettings.Get(hit.Key, false);
                 MacSettings.Set(hit.Key, now);
@@ -1237,6 +1266,30 @@ internal sealed partial class SettingsView : Control
                 ShowChoices(hit.Bounds, TranscodeChoices.Select(b => (TranscodeLabel(b), b == JellyfinBitrate,
                     (Action)(() => CinecorePlayer2025.Utilities.JellyfinClient.TranscodeBitrate = b))));
                 break;
+            case "timelineHoverMode":
+                PlaybackChoice(hit.Bounds, hit.Key, MacSettings.TimelineHoverMode,
+                    ("off", "Disattivato"), ("single", "Un fotogramma"), ("strip", "Striscia di fotogrammi"));
+                return;
+            case "timelineHoverSize":
+                PlaybackChoice(hit.Bounds, hit.Key, MacSettings.Get(hit.Key, "small"),
+                    ("tiny", "Molto piccola"), ("small", "Piccola"), ("medium", "Media"));
+                return;
+            case "playbackHudSize":
+                PlaybackChoice(hit.Bounds, hit.Key, MacSettings.PlaybackHudSize,
+                    ("small", "Minima"), ("compact", "Compatta"), ("normal", "Normale"));
+                return;
+            case "playbackHorizontalGesture":
+                PlaybackChoice(hit.Bounds, hit.Key, MacSettings.PlaybackHorizontalGesture,
+                    ("off", "Disattivato"), ("seek", "Sposta la riproduzione"));
+                return;
+            case "playbackVerticalGesture":
+                PlaybackChoice(hit.Bounds, hit.Key, MacSettings.PlaybackVerticalGesture,
+                    ("off", "Disattivato"), ("volume", "Regola il volume"));
+                return;
+            case "playbackDoubleClick":
+                PlaybackChoice(hit.Bounds, hit.Key, MacSettings.PlaybackDoubleClick,
+                    ("off", "Disattivato"), ("play", "Riproduci / pausa"), ("fullscreen", "Schermo intero"));
+                return;
             case "language":
                 // I nomi delle lingue restano nella loro lingua (non si traducono).
                 ShowChoices(hit.Bounds, L10n.Languages.Select(l => (l.Name, l.Code == L10n.Language, (Action)(() => L10n.Set(l.Code)))));
@@ -1251,6 +1304,9 @@ internal sealed partial class SettingsView : Control
     }
 
     /// <summary>SetUiThemeMode: "Come macOS" segue il sistema; chiaro e scuro rimettono i colori pronti.</summary>
+    private void PlaybackChoice(Rect bounds, string key, string current, params (string Code, string Label)[] values) =>
+        ShowChoices(bounds, values.Select(v => (v.Label, v.Code == current, (Action)(() => MacSettings.Set(key, v.Code)))));
+
     private void SetThemeMode(string mode)
     {
         _themeFade.Begin();

@@ -423,7 +423,7 @@ public sealed partial class MainWindow : Window
         _timelinePreview = new TimelinePreview((tiles, sec) => _hud.SetPreview(tiles, sec));
         _hud.PreviewRequested += sec =>
         {
-            _timelinePreview.FrameWidth = (int)Math.Round(256 * Math.Min(2, RenderScaling));
+            _timelinePreview.FrameWidth = (int)Math.Round((MacSettings.TimelineHoverMode == "single" ? MacSettings.TimelineHoverWidth : 256) * Math.Min(2, RenderScaling));
             _timelinePreview.SetSource(MediaPath(_file), _probe, _hud.Duration);
             _timelinePreview.Request(sec, _hud.Duration);
         };
@@ -494,6 +494,7 @@ public sealed partial class MainWindow : Window
         _hud.VolumeChanged += v => { if (TryAmplifierVolume(value: v)) return; _volume = v; _muted = false; ApplyVolume(); RememberFilmVolume(); };
         _hud.DragWindowRequested += e => { if (!IsFullscreen) BeginMoveDrag(e); };
         // Scheda Info: il pulsante "i" la apre e la chiude, la freccia, Esc e su la chiudono.
+        _hud.QueueClicked += ShowPlaybackQueue;
         _hud.InfoClicked += () => { if (_hud.InfoOpen) _hud.CloseInfo(); else _hud.OpenInfo(); };
         _hud.InfoCloseRequested += () => _hud.CloseInfo();
         // Cast e qualita' nella fascia in alto, come su Windows (TopCast, TopQuality).
@@ -737,6 +738,52 @@ public sealed partial class MainWindow : Window
     }
 
     /// <summary>Impostazioni sopra il player (ShowSettingsHudPage): l'HUD si nasconde, il film continua sotto.</summary>
+    private void ShowPlaybackQueue(Point at)
+    {
+        if (_menu.IsOpen || _file == null) return;
+        var entries = new System.Collections.Generic.List<MenuEntry>
+        {
+            new MenuEntry("In riproduzione") { Enabled = false },
+            new MenuEntry(_hud.Title, "play") { Enabled = false, Checked = true },
+            MenuEntry.Sep()
+        };
+        if (_videoQueue.Count == 0 && _nextDlnaEpisode == null)
+            entries.Add(new MenuEntry("Coda vuota") { Enabled = false });
+        var queued = _videoQueue.ToArray();
+        System.Collections.Generic.List<MenuEntry> QueueRows(int first, int count)
+        {
+            var rows = new System.Collections.Generic.List<MenuEntry>();
+            if (count <= 10)
+            {
+                for (int i = first; i < first + count; i++)
+                {
+                    var item = queued[i];
+                    rows.Add(new MenuEntry(item.Title, "play", () =>
+                    {
+                        if (!_videoQueue.Remove(item)) return;
+                        SaveResumePoint();
+                        StartVideo(item.Path, item.Title);
+                    }));
+                }
+                return rows;
+            }
+            int page = Math.Max(10, (count + 9) / 10);
+            for (int i = first; i < first + count; i += page)
+            {
+                int n = Math.Min(page, first + count - i);
+                rows.Add(new MenuEntry($"{i + 1}–{i + n}", "queue") { Children = QueueRows(i, n) });
+            }
+            return rows;
+        }
+        entries.AddRange(QueueRows(0, queued.Length));
+        if (_nextDlnaEpisode is { } episode)
+            entries.Add(new MenuEntry(episode.Title, "play", OpenNextEpisodeFromPrompt));
+        _hud.ResetPanels();
+        _hud.FadeOutNow();
+        _menu.Open(entries, new Point(Math.Max(8, at.X - 220), at.Y), null);
+        if (!_menu.IsOpen) _hud.MenuClosed(at);
+    }
+
     private void OpenSettings() => OpenSettings("Generali");
 
     private void OpenSettings(string tab)

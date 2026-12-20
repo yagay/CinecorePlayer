@@ -20,7 +20,7 @@ public sealed partial class HudView : Control
 {
     // --- costanti di HudOverlay.cs
     private const int TopBarHeight = 60, BtnSize = 34, PlayBtnSize = 58, GapDesired = 68, ExtraBtnVsVolPad = 2, TimelineHeight = 6;
-    private const int VolBtnSize = 34, VolTrackThickness = 4, VolKnobRadius = 5;
+    private const int VolTrackThickness = 4, VolKnobRadius = 5;
     private const int IdleHideDelayMs = 2000, HideGraceMs = 900, FadeInMs = 280, FadeOutMs = 240;
 
     public static readonly Color Accent = Color.FromRgb(50, 128, 235);          // Theme.DefaultAccent
@@ -93,9 +93,19 @@ public sealed partial class HudView : Control
     // --- disposizione (unita' di base, prima della scala)
     private Rect _rcTopBar, _rcBottomPanel, _rcTimeline, _rcTimelineHit;
     private Rect _rcRemove, _rcOpen, _rcPlay, _rcBack, _rcFwd, _rcPrev, _rcNext, _rcFull, _rcVolIcon, _rcVolTrack, _rcVolPanelHit;
-    private Rect _rcTopInfo, _rcTopSettings, _rcTopCast, _rcTopQuality;
+    private Rect _rcTopInfo, _rcTopSettings, _rcTopCast, _rcTopQuality, _rcTopQueue;
     private bool _showBackFwd, _showPrevNext;
     private double _scale = 1;
+    public event Action<Point>? QueueClicked;
+    private IPointer? _gesturePointer;
+    private Point _gestureStart;
+    private bool _gestureVideo;
+    private int _gestureAxis;
+    private double _gestureStartPosition, _gestureValue;
+    private float _gestureStartVolume;
+    private string? _gestureLabel;
+    private bool CompactHud => MacSettings.PlaybackHudSize != "normal";
+    private int HudVariant => MacSettings.PlaybackHudSize switch { "compact" => 1, "small" => 2, _ => 0 };
 
     // --- interazione
     private Rect? _hot;
@@ -206,7 +216,7 @@ public sealed partial class HudView : Control
         // HUD nascosto (libreria, impostazioni): il timer si ferma (prima 66 risvegli al secondo anche a riposo);
         // CursorTick qui sopra ha gia' rimesso il puntatore. Riparte quando l'HUD torna visibile.
         if (!IsVisible) { _timer.Stop(); return; }
-        bool pointerBusy = _dragTimeline || _dragVol;
+        bool pointerBusy = _dragTimeline || _dragVol || _gesturePointer != null;
         bool keep = !_forcedHide && (AlwaysVisible || !IsPlaying || pointerBusy || _infoOpen || _castOpen || (DateTime.UtcNow - _lastMove).TotalMilliseconds < Math.Max(IdleHideDelayMs, HideGraceMs));
         // Menu del disco: l'HUD si chiude subito e resta chiuso finche' il puntatore non va sul bordo basso.
         if (keep && !pointerBusy && !_infoOpen && !_castOpen && InDiscMenu) keep = false;
@@ -248,40 +258,45 @@ public sealed partial class HudView : Control
         double w = Math.Round(size.Width / _scale), h = Math.Round(size.Height / _scale);
         int topPanelH = Math.Min(50, Math.Max(42, TopBarHeight - 12));
         _rcTopBar = new Rect(12, 8 + Math.Round(TopChromeInset / _scale), Math.Max(1, w - 24), topPanelH);
-        double panelH = Math.Min(86, Math.Max(70, Math.Floor(h / 9)));
-        _rcBottomPanel = new Rect(12, Math.Max(_rcTopBar.Bottom + 12, h - panelH - 14), Math.Max(1, w - 24), panelH);
+        int variant = HudVariant;
+        int btn = variant == 2 ? 24 : variant == 1 ? 28 : BtnSize;
+        int play = variant == 2 ? 34 : variant == 1 ? 42 : PlayBtnSize;
+        int sidePad = variant == 2 ? 12 : variant == 1 ? 18 : 26;
+        int edge = variant == 2 ? 4 : variant == 1 ? 8 : 14;
+        double panelH = variant == 2 ? 38 : variant == 1 ? 49 : Math.Min(86, Math.Max(70, Math.Floor(h / 9)));
+        _rcBottomPanel = new Rect(12, Math.Max(_rcTopBar.Bottom + 12, h - panelH - edge), Math.Max(1, w - 24), panelH);
 
-        double timelineY = Math.Max(_rcTopBar.Bottom + 18, _rcBottomPanel.Top - 24);
+        double timelineY = Math.Max(_rcTopBar.Bottom + 18, _rcBottomPanel.Top - (variant == 2 ? 8 : variant == 1 ? 12 : 24));
         double timeReserve = Math.Max(64, Math.Max(MeasureText(FormatTime(Duration), TimeFont), MeasureText(FormatTime(Position), TimeFont)) + 36);
-        _rcTimeline = new Rect(timeReserve, timelineY, Math.Max(40, w - timeReserve * 2), TimelineHeight);
-        _rcTimelineHit = _rcTimeline.Inflate(new Thickness(16, 32));
+        _rcTimeline = new Rect(timeReserve, timelineY, Math.Max(40, w - timeReserve * 2), variant == 2 ? 3 : variant == 1 ? 4 : TimelineHeight);
+        _rcTimelineHit = _rcTimeline.Inflate(new Thickness(16, variant == 2 ? 6 : variant == 1 ? 9 : 16));
 
-        double btnTop = _rcBottomPanel.Top + Math.Floor((_rcBottomPanel.Height - BtnSize) / 2);
-        double playTop = _rcBottomPanel.Top + Math.Floor((_rcBottomPanel.Height - PlayBtnSize) / 2);
-        const int sidePad = 26;
-        _rcFull = new Rect(_rcBottomPanel.Right - sidePad - BtnSize, btnTop, BtnSize, BtnSize);
+        double btnTop = _rcBottomPanel.Top + Math.Floor((_rcBottomPanel.Height - btn) / 2);
+        double playTop = _rcBottomPanel.Top + Math.Floor((_rcBottomPanel.Height - play) / 2);
+        _rcFull = new Rect(_rcBottomPanel.Right - sidePad - btn, btnTop, btn, btn);
 
-        double inlineTrackW = Math.Min(164, Math.Max(104, Math.Floor(w / 10)));
+        double inlineTrackW = Math.Min(variant == 0 ? 164 : 106, Math.Max(variant == 0 ? 104 : 56, Math.Floor(w / 10)));
         double inlineTrackX = _rcFull.Left - 26 - inlineTrackW;
-        double inlineTrackY = btnTop + BtnSize / 2 - VolTrackThickness / 2;
+        double inlineTrackY = btnTop + btn / 2 - VolTrackThickness / 2;
         _rcVolTrack = new Rect(inlineTrackX, inlineTrackY, inlineTrackW, VolTrackThickness);
-        _rcVolIcon = new Rect(_rcVolTrack.Left - 12 - VolBtnSize, btnTop, VolBtnSize, VolBtnSize);
+        _rcVolIcon = new Rect(_rcVolTrack.Left - 12 - btn, btnTop, btn, btn);
         _rcVolPanelHit = _rcVolIcon.Union(_rcVolTrack.Inflate(new Thickness(0, 12))).Inflate(new Thickness(8, 10));
 
-        _rcRemove = new Rect(_rcBottomPanel.Left + sidePad, btnTop, BtnSize, BtnSize);
-        _rcOpen = new Rect(_rcRemove.Right + 22, btnTop, BtnSize, BtnSize);
+        _rcRemove = new Rect(_rcBottomPanel.Left + sidePad, btnTop, btn, btn);
+        _rcOpen = new Rect(_rcRemove.Right + (variant == 0 ? 22 : 10), btnTop, btn, btn);
 
         double leftBound = _rcOpen.Right + 36;
         double rightBound = _rcVolIcon.X - 28 - ExtraBtnVsVolPad;
         double usable = Math.Max(0, rightBound - leftBound);
-        double gap = Math.Clamp(GapDesired, 44, Math.Max(44, Math.Floor(usable / 5)));
+        double minGap = variant == 0 ? 44 : 32;
+        double gap = Math.Clamp(variant == 0 ? GapDesired : 48, minGap, Math.Max(minGap, Math.Floor(usable / 5)));
         double centerX = Math.Floor(w / 2);
-        centerX = Math.Max(leftBound + PlayBtnSize / 2, Math.Min(centerX, rightBound - PlayBtnSize / 2));
-        _rcPlay = new Rect(centerX - PlayBtnSize / 2, playTop, PlayBtnSize, PlayBtnSize);
-        _rcBack = new Rect(centerX - gap - BtnSize / 2, btnTop, BtnSize, BtnSize);
-        _rcFwd = new Rect(centerX + gap - BtnSize / 2, btnTop, BtnSize, BtnSize);
-        _rcPrev = new Rect(centerX - gap * 2 - BtnSize / 2, btnTop, BtnSize, BtnSize);
-        _rcNext = new Rect(centerX + gap * 2 - BtnSize / 2, btnTop, BtnSize, BtnSize);
+        centerX = Math.Max(leftBound + play / 2, Math.Min(centerX, rightBound - play / 2));
+        _rcPlay = new Rect(centerX - play / 2, playTop, play, play);
+        _rcBack = new Rect(centerX - gap - btn / 2, btnTop, btn, btn);
+        _rcFwd = new Rect(centerX + gap - btn / 2, btnTop, btn, btn);
+        _rcPrev = new Rect(centerX - gap * 2 - btn / 2, btnTop, btn, btn);
+        _rcNext = new Rect(centerX + gap * 2 - btn / 2, btnTop, btn, btn);
         _showBackFwd = _rcBack.X >= leftBound && _rcFwd.Right <= rightBound;
         _showPrevNext = ShowChapters && _rcPrev.X >= leftBound && _rcNext.Right <= rightBound;
 
@@ -291,12 +306,16 @@ public sealed partial class HudView : Control
         // Cast: a sinistra delle impostazioni, solo quando c'e' qualcosa da mostrare; qualita' ancora a sinistra.
         _rcTopCast = CastAvailable ? new Rect(Math.Max(_rcTopBar.Left + 16, _rcTopSettings.Left - 8 - BtnSize), topBtnTop, BtnSize, BtnSize) : default;
         Rect qualityAnchor = _rcTopCast.Width <= 0 ? _rcTopSettings : _rcTopCast;
+        _rcTopQueue = MacSettings.PlaybackQueueButton
+            ? new Rect(Math.Max(_rcTopBar.Left + 16, qualityAnchor.Left - 8 - BtnSize), topBtnTop, BtnSize, BtnSize)
+            : default;
+        if (_rcTopQueue.Width > 0) qualityAnchor = _rcTopQueue;
         double qualityWidth = Math.Max(46, MeasureText(QualityLabel, TimeFont) + 24);
         _rcTopQuality = QualityAvailable ? new Rect(Math.Max(_rcTopBar.Left + 16, qualityAnchor.Left - 8 - qualityWidth), topBtnTop, qualityWidth, BtnSize) : default;
     }
 
     /// <summary>Il tasto piu' a sinistra della fascia in alto (titolo e scritta si fermano prima).</summary>
-    private Rect LeftmostTop => _rcTopQuality.Width > 0 ? _rcTopQuality : _rcTopCast.Width > 0 ? _rcTopCast : _rcTopSettings;
+    private Rect LeftmostTop => _rcTopQuality.Width > 0 ? _rcTopQuality : _rcTopQueue.Width > 0 ? _rcTopQueue : _rcTopCast.Width > 0 ? _rcTopCast : _rcTopSettings;
 
     // ------------------------------------------------------------------ disegno (PaintHud)
     public override void Render(DrawingContext ctx)
@@ -326,6 +345,12 @@ public sealed partial class HudView : Control
         if (CastVisible) { DrawCastSheet(ctx, Math.Round(size.Width / _scale), Math.Round(size.Height / _scale)); return; }
         DrawTimeline(ctx, op);
         DrawTimelinePreview(ctx, op, size);
+        if (_gestureLabel is { } gesture)
+        {
+            var badge = new Rect(size.Width / _scale / 2 - 66, _rcTopBar.Bottom + 10, 132, 32);
+            ctx.DrawRectangle(new SolidColorBrush(Color.FromArgb(150, 5, 7, 10)), null, badge, 7, 7);
+            ShadowText(ctx, gesture, TimeFont, badge, Colors.White, TextAlignment.Center);
+        }
 
         DrawButton(ctx, _rcRemove, "close", op);
         DrawButton(ctx, _rcOpen, "library", op);
@@ -362,7 +387,7 @@ public sealed partial class HudView : Control
                      ?? (kind != Vignette.Kind.Normal ? Vignette.Get(Vignette.Kind.Normal, px, InvalidateVisual) : null);
         if (bitmap == null) return;
         if (_qaVignette && (kind, bitmap) != _qaLastVignette) { _qaLastVignette = (kind, bitmap); Console.Error.WriteLine($"[qa] vignette {kind} bmp={bitmap.GetHashCode()} px={px} op={op:0.00}"); }
-        using (ctx.PushOpacity(op))
+        using (ctx.PushOpacity(CompactHud && !CastVisible && !InfoVisible ? op * .55 : op))
             ctx.DrawImage(bitmap, new Rect(size));
     }
 
@@ -400,6 +425,7 @@ public sealed partial class HudView : Control
         DrawIcon(ctx, _rcTopSettings, "settings", _hot == _rcTopSettings ? Color.FromRgb(255, 255, 255) : Color.FromRgb(200, 210, 220), op, 18);
         DrawIcon(ctx, _rcTopInfo, "info", _hot == _rcTopInfo ? Color.FromRgb(255, 255, 255) : Color.FromRgb(200, 210, 220), op, 18);
         if (_rcTopCast.Width > 0) DrawIcon(ctx, _rcTopCast, "person", _hot == _rcTopCast || _castOpen ? Color.FromRgb(255, 255, 255) : Color.FromRgb(200, 210, 220), op, 18);
+        if (_rcTopQueue.Width > 0) DrawIcon(ctx, _rcTopQueue, "queue-play", _hot == _rcTopQueue ? Colors.White : Color.FromRgb(200, 210, 220), op, 18);
         if (_rcTopQuality.Width > 0)
         {
             Color ink = _hot == _rcTopQuality ? Accent : Color.FromRgb(230, 236, 244);
@@ -429,7 +455,7 @@ public sealed partial class HudView : Control
             if (active)
             {
                 double knobX = _rcTimeline.X + _rcTimeline.Width * Math.Clamp(pos / dur, 0, 1);
-                double d = dragging ? 16 : 14;
+                double d = CompactHud ? (dragging ? 11 : 9) : dragging ? 16 : 14;
                 ctx.DrawEllipse(new SolidColorBrush(Color.FromArgb((byte)(90 * op), 4, 6, 8)), null, new Point(knobX, cy + 1), d / 2, d / 2);
                 ctx.DrawEllipse(new SolidColorBrush(Color.FromArgb((byte)(255 * op), 250, 251, 252)), null, new Point(knobX, cy), d / 2, d / 2);
             }
@@ -505,7 +531,7 @@ public sealed partial class HudView : Control
     private Rect[] Buttons => _infoOpen ? TopExtras.Concat(ButtonsAll).Where(r => r != _rcTopSettings && r != _rcTopInfo && r.Width > 0).ToArray()
         : _castOpen ? new[] { _rcTopSettings, _rcTopInfo, _rcTopCast, _rcTopQuality }.Where(r => r.Width > 0).ToArray()
         : TopExtras.Concat(ButtonsAll).ToArray();
-    private Rect[] TopExtras => new[] { _rcTopCast, _rcTopQuality }.Where(r => r.Width > 0).ToArray();
+    private Rect[] TopExtras => new[] { _rcTopCast, _rcTopQuality, _rcTopQueue }.Where(r => r.Width > 0).ToArray();
     private Rect[] ButtonsAll => _showPrevNext
         ? new[] { _rcRemove, _rcOpen, _rcPlay, _rcBack, _rcFwd, _rcPrev, _rcNext, _rcFull, _rcTopSettings, _rcTopInfo }
         : _showBackFwd ? new[] { _rcRemove, _rcOpen, _rcPlay, _rcBack, _rcFwd, _rcFull, _rcTopSettings, _rcTopInfo }
@@ -515,6 +541,7 @@ public sealed partial class HudView : Control
     {
         base.OnPointerMoved(e);
 
+        if (UpdatePlaybackGesture(e)) return;
         VideoHover?.Invoke(e.GetPosition(this));
         if (!PointerActivity(e.GetPosition(this))) return;
         if (PromptActive) PromptMouseMove(Base(e));
@@ -535,6 +562,7 @@ public sealed partial class HudView : Control
 
     private void RequestPreview(double seconds)
     {
+        if (MacSettings.TimelineHoverMode == "off") { DismissPreview(); return; }
         _previewing = true;
         _hoverSec = seconds;
         PreviewRequested?.Invoke(seconds);
@@ -561,9 +589,11 @@ public sealed partial class HudView : Control
         if (_previewTiles == null || Duration <= 0 || _rcTimeline.Width <= 0) return default;
         double width = Bounds.Width / _scale;
         double stripW = _previewTiles.Length == 1 ? TileW + TileGap * 2 : StripW;
-        double imageW = Math.Min(stripW, width - 24), imageH = Math.Max(1, Math.Round(TileH * imageW / stripW));
+        double imageW = Math.Min(_previewTiles.Length == 1 ? MacSettings.TimelineHoverWidth : stripW, Math.Max(1, width - 24));
+        double imageH = Math.Max(1, Math.Round(TileH * imageW / stripW));
         double cardH = imageH + 28;
-        double x = Math.Clamp(_rcTimeline.X + _rcTimeline.Width / 2 - imageW / 2, 8, Math.Max(8, width - imageW - 8));
+        double anchor = _previewTiles.Length == 1 ? Math.Clamp(_hoverSec / Duration, 0, 1) : .5;
+        double x = Math.Clamp(_rcTimeline.X + _rcTimeline.Width * anchor - imageW / 2, 8, Math.Max(8, width - imageW - 8));
         double y = Math.Max(_rcTopBar.Bottom + 8, _rcTimeline.Y - cardH - 16);
         return new Rect(x, y, imageW, cardH);
     }
@@ -637,17 +667,32 @@ public sealed partial class HudView : Control
         // MainWindow intercetta il clic secondario a livello della finestra.
         if (props.IsRightButtonPressed || e.KeyModifiers.HasFlag(KeyModifiers.Control)) return;
         _lastMove = DateTime.UtcNow;
-        if (!props.IsLeftButtonPressed) return;
+        if (!props.IsLeftButtonPressed && e.Pointer.Type != PointerType.Touch) return;
         bool wasHidden = _opacity <= 0.01f;
         var p = Base(e);
         if (!_infoOpen && !_castOpen && PromptMouseDown(p)) return;
         if (_infoOpen && InfoSheetBounds.Contains(p)) { if (_infoCloseRect.Contains(p)) InfoCloseRequested?.Invoke(); return; }
         if (!_infoOpen && _rcTopCast.Width > 0 && _rcTopCast.Contains(p)) { CastClicked?.Invoke(); return; }
+        if (!_infoOpen && !_castOpen && !wasHidden && _rcTopQueue.Width > 0 && _rcTopQueue.Contains(p))
+        {
+            QueueClicked?.Invoke(new Point(_rcTopQueue.Right * _scale, _rcTopQueue.Bottom * _scale + 8)); e.Handled = true; return;
+        }
         if (!_infoOpen && _rcTopQuality.Width > 0 && _rcTopQuality.Contains(p)) { QualityClicked?.Invoke(new Point(_rcTopQuality.Right * _scale, _rcTopQuality.Bottom * _scale + 8)); return; }
         if (CastMouseDown(p)) return;
         if (_castOpen) { if (_rcTopSettings.Contains(p)) SettingsClicked?.Invoke(); else if (_rcTopInfo.Contains(p)) InfoClicked?.Invoke(); return; }
         if (VideoClick != null && !OnControl(p, wasHidden) && VideoClick(e.GetPosition(this))) return;
-        if (e.ClickCount == 2 && !_rcBottomPanel.Contains(p) && !_rcTopBar.Contains(p)) { FullscreenClicked?.Invoke(); return; }
+        bool videoSurface = !_infoOpen && !_castOpen && !InDiscMenu && !_forcedHide &&
+            !_rcBottomPanel.Contains(p) && !_rcTopBar.Contains(p) && !_rcTimelineHit.Contains(p);
+        if (e.ClickCount == 2 && videoSurface)
+        {
+            switch (MacSettings.PlaybackDoubleClick)
+            {
+                case "fullscreen": FullscreenClicked?.Invoke(); break;
+                case "play": if (VideoVisible) PlayPauseClicked?.Invoke(); break;
+            }
+            e.Handled = true; return;
+        }
+        if (videoSurface && VideoVisible && StartPlaybackGesture(e)) return;
         if (wasHidden) return; // il primo clic sull'HUD nascosto lo fa solo ricomparire
         if (_rcTimelineHit.Contains(p) && Duration > 0)
         {
@@ -698,7 +743,8 @@ public sealed partial class HudView : Control
     protected override void OnPointerReleased(PointerReleasedEventArgs e)
     {
         base.OnPointerReleased(e);
-        if (e.InitialPressMouseButton != MouseButton.Left) return;
+        if (FinishPlaybackGesture(e)) return;
+        if (e.InitialPressMouseButton != MouseButton.Left && e.Pointer.Type != PointerType.Touch) return;
         if (_scanHoldDir != 0)
         {
             _scanHold?.Stop();
@@ -720,15 +766,83 @@ public sealed partial class HudView : Control
     protected override void OnPointerCaptureLost(PointerCaptureLostEventArgs e)
     {
         base.OnPointerCaptureLost(e);
-        if (_dragTimeline || _dragVol) CancelPointerInteraction();
+        if (_dragTimeline || _dragVol || e.Pointer == _gesturePointer) CancelPointerInteraction();
     }
 
     public void CancelPointerInteraction()
     {
+        ClearPlaybackGesture();
         _dragTimeline = _dragVol = _timelineHover = _volHot = false;
         _hot = null;
         DismissPreview();
         InvalidateVisual();
+    }
+
+    private bool StartPlaybackGesture(PointerPressedEventArgs e)
+    {
+        if (_gesturePointer != null || (e.Pointer.Type == PointerType.Touch ? !MacSettings.PlaybackTouchGestures
+            : e.Pointer.Type != PointerType.Mouse || !MacSettings.PlaybackMouseGestures)) return false;
+        if (MacSettings.PlaybackHorizontalGesture != "seek" && MacSettings.PlaybackVerticalGesture != "volume") return false;
+        _gesturePointer = e.Pointer;
+        _gestureStart = e.GetPosition(this);
+        _gestureStartPosition = ShownPosition;
+        _gestureStartVolume = Volume;
+        _gestureVideo = Duration > 0;
+        _gestureAxis = 0;
+        DismissPreview();
+        e.Pointer.Capture(this);
+        e.Handled = true;
+        return true;
+    }
+
+    private bool UpdatePlaybackGesture(PointerEventArgs e)
+    {
+        if (e.Pointer != _gesturePointer) return false;
+        var current = e.GetPosition(this);
+        double dx = current.X - _gestureStart.X, dy = current.Y - _gestureStart.Y;
+        if (_gestureAxis == 0 && Math.Max(Math.Abs(dx), Math.Abs(dy)) >= 18)
+        {
+            if (Math.Abs(dx) > Math.Abs(dy) * 1.25 && _gestureVideo && MacSettings.PlaybackHorizontalGesture == "seek") _gestureAxis = 1;
+            else if (Math.Abs(dy) > Math.Abs(dx) * 1.25 && MacSettings.PlaybackVerticalGesture == "volume") _gestureAxis = 2;
+        }
+        if (_gestureAxis == 1)
+        {
+            _gestureValue = Math.Clamp(_gestureStartPosition + dx / Math.Max(320, Bounds.Width) * 120, 0, Duration);
+            _gestureLabel = FormatTime(_gestureValue);
+        }
+        else if (_gestureAxis == 2)
+        {
+            _gestureValue = Math.Clamp(_gestureStartVolume - dy / Math.Max(220, Bounds.Height * .75), 0, 1);
+            _gestureLabel = $"{_gestureValue:P0}";
+        }
+        _lastMove = DateTime.UtcNow;
+        e.Handled = true;
+        InvalidateVisual();
+        return true;
+    }
+
+    private bool FinishPlaybackGesture(PointerReleasedEventArgs e)
+    {
+        if (e.Pointer != _gesturePointer) return false;
+        UpdatePlaybackGesture(e);
+        int axis = _gestureAxis;
+        double value = _gestureValue;
+        ClearPlaybackGesture();
+        e.Pointer.Capture(null);
+        if (axis == 1) { Position = value; SeekRequested?.Invoke(value); }
+        if (axis == 2) { Volume = (float)value; VolumeChanged?.Invoke((float)value); }
+        e.Handled = true;
+        InvalidateVisual();
+        return true;
+    }
+
+    private void ClearPlaybackGesture()
+    {
+        var pointer = _gesturePointer;
+        _gesturePointer = null;
+        _gestureAxis = 0;
+        _gestureLabel = null;
+        if (pointer?.Captured == this) pointer.Capture(null);
     }
 
     private double TimelineSeconds(double x) =>
