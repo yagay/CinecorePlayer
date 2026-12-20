@@ -2,7 +2,7 @@
 Film	Movies	Películas	电影
 Serie TV	TV Shows	Series	电视剧
 Leggo il file…	Reading the file…	Leyendo el archivo…	正在读取文件…
-(DLNA)	(DLNA)	(DLNA)	
+(DLNA)	(DLNA)	(DLNA)	（DLNA）
 ·  attiva a schermo intero	·  active in full screen	·  activo en pantalla completa	· 全屏模式下启用
 ·  non con madVR (usa MPC-VR o MPV)	·  not with madVR (use MPC-VR or MPV)	·  no con madVR (usa MPC-VR o MPV)	· madVR 不支持（请使用 MPC-VR 或 MPV）
 (condivisione Windows)	(Windows sharing)	(uso compartido de Windows)	（Windows 共享）
@@ -45,8 +45,8 @@ ascolti in attesa di invio	plays waiting to be sent	escuchas pendientes de enví
 3D: nativo	3D: native	3D: nativo	3D：原生
 60 s fa	60 s ago	hace 60 s	60 秒前
 720p e meno	720p and lower	720p o menos	720p 及以下
-14 dB  dinamico	14 dB  dynamic	14 dB  dinámico	
-8 dB  compresso	8 dB  compressed	8 dB  comprimido	
+14 dB  dinamico	14 dB  dynamic	14 dB  dinámico	14 dB 动态范围
+8 dB  compresso	8 dB  compressed	8 dB  comprimido	8 dB 压缩
 A questo indirizzo non risponde un server Jellyfin o Emby	No Jellyfin or Emby server answers at this address	Ningún servidor Jellyfin o Emby responde en esta dirección	此地址没有响应的 Jellyfin 或 Emby 服务器
 Abbassa il segnale prima dell’equalizzatore, per lasciare spazio alle frequenze alzate.	Lowers the signal before the equaliser, to leave room for the boosted frequencies.	Baja la señal antes del ecualizador, para dejar espacio a las frecuencias realzadas.	在均衡器处理前降低信号电平，为增强的频段保留余量。
 Abbina il telefono	Pair a phone	Vincular el teléfono	配对手机
@@ -128,43 +128,43 @@ Analisi audio non riuscita.	Audio analysis failed.	Error en el análisis de audi
 Analisi audio pronta, apri Sincronizzazione audio	Audio analysis ready, open Audio sync	Análisis de audio listo, abre Sincronización de audio	音频分析完成，请打开音画同步
 Analisi audio: risultato incerto, apri Sincronizzazione audio	Audio analysis: uncertain result, open Audio sync	Análisis de audio: resultado dudoso, abre Sincronización de audio	音频分析结果不确定，请打开音画同步
 Analisi audio: velocità diversa, serve una copia convertita	Audio analysis: different speed, a converted copy is needed	Análisis de audio: velocidad distinta, se necesita una copia convertida	音频分析：速度不一致，需要转换后的副本
-Analisi automatica: solo per i file sul Mac. Il ritardo manuale funziona.	Automatic analysis: only for files on the Mac. Manual delay works.	Análisis automático: solo para archivos en el Mac. El retardo manual funciona.	
-Analisi completata in {s}. Premi Applica.	Analysis completed in {s}. Press Apply.	Análisis completado en {s}. Pulsa Aplicar.	
-Analisi del film {0}%	Analysing the film {0}%	Analizando la película {0}%	
-Analisi fermata.	Analysis stopped.	Análisis detenido.	
-Analisi in corso…	Analysing…	Analizando…	
-Analisi non riuscita: 	Analysis failed: 	Error en el análisis: 	
-Analizzo il film…	Analysing the film…	Analizando la película…	
-Anche in	Also in	También en	
-Ancora nessun brano	No tracks yet	Aún no hay pistas	
-Ancora nessun film	No films yet	Aún no hay películas	
-Ancora nessun preferito	No favourites yet	Aún no hay favoritos	
-Ancora nessun video	No videos yet	Aún no hay vídeos	
-Ancora nessuna foto	No photos yet	Aún no hay fotos	
-Ancora nessuna playlist	No playlists yet	Aún no hay listas	
-Ancora nessuna serie TV	No TV shows yet	Aún no hay series	
-Ancora nessuna visione	Nothing watched yet	Aún no has visto nada	
-Anni 	The 	Años 	
+Analisi automatica: solo per i file sul Mac. Il ritardo manuale funziona.	Automatic analysis: only for files on the Mac. Manual delay works.	Análisis automático: solo para archivos en el Mac. El retardo manual funciona.	自动分析仅适用于 Mac 上的文件。手动延迟仍可使用。
+Analisi completata in {s}. Premi Applica.	Analysis completed in {s}. Press Apply.	Análisis completado en {s}. Pulsa Aplicar.	分析在 {s} 内完成。请点击“应用”。
+Analisi del film {0}%	Analysing the film {0}%	Analizando la película {0}%	正在分析影片 {0}%
+Analisi fermata.	Analysis stopped.	Análisis detenido.	分析已停止。
+Analisi in corso…	Analysing…	Analizando…	正在分析…
+Analisi non riuscita: 	Analysis failed: 	Error en el análisis: 	分析失败：
+Analizzo il film…	Analysing the film…	Analizando la película…	正在分析影片…
+Anche in	Also in	También en	也位于
+Ancora nessun brano	No tracks yet	Aún no hay pistas	暂无音轨
+Ancora nessun film	No films yet	Aún no hay películas	暂无电影
+Ancora nessun preferito	No favourites yet	Aún no hay favoritos	暂无收藏
+Ancora nessun video	No videos yet	Aún no hay vídeos	暂无视频
+Ancora nessuna foto	No photos yet	Aún no hay fotos	暂无照片
+Ancora nessuna playlist	No playlists yet	Aún no hay listas	暂无播放列表
+Ancora nessuna serie TV	No TV shows yet	Aún no hay series	暂无电视剧
+Ancora nessuna visione	Nothing watched yet	Aún no has visto nada	暂无观看记录
+Anni 	The 	Años 	该 
 Anno	Year	Año	年份
 Annulla	Cancel	Cancelar	取消
-Annulla ultimo (⌘Z)	Undo last (⌘Z)	Deshacer último (⌘Z)	
-Anonimo	Anonymous	Anónimo	
-Anteprima non disponibile: 	Preview unavailable: 	Vista previa no disponible: 	
+Annulla ultimo (⌘Z)	Undo last (⌘Z)	Deshacer último (⌘Z)	撤销上一步（⌘Z）
+Anonimo	Anonymous	Anónimo	匿名
+Anteprima non disponibile: 	Preview unavailable: 	Vista previa no disponible: 	无法预览：
 Applica	Apply	Aplicar	应用
 Apri	Open	Abrir	打开
-Apri Cinecore all’avvio del Mac	Open Cinecore when the Mac starts	Abrir Cinecore al iniciar el Mac	
-Apri cartella demo…	Open demo folder…	Abrir carpeta de demos…	
+Apri Cinecore all’avvio del Mac	Open Cinecore when the Mac starts	Abrir Cinecore al iniciar el Mac	Mac 启动时打开 Cinecore
+Apri cartella demo…	Open demo folder…	Abrir carpeta de demos…	打开演示文件夹…
 Apri con	Open with	Abrir con	打开方式
-Apri disco	Open disc	Abrir disco	
-Apri file di sottotitoli…	Open subtitle file…	Abrir archivo de subtítulos…	
-Apri file…	Open file…	Abrir archivo…	
-Apri la cartella delle schermate pre-film…	Open the pre-film screens folder…	Abrir la carpeta de pantallas previas…	
-Apri la pagina	Open the page	Abrir la página	
-Apri la scheda	Open details	Abrir la ficha	
-Apri le impostazioni	Open settings	Abrir ajustes	
-Apri link	Open link	Abrir enlace	
-Apri sottotitoli	Open subtitles	Abrir subtítulos	
-Apri su Trakt	Open on Trakt	Abrir en Trakt	
+Apri disco	Open disc	Abrir disco	打开光盘
+Apri file di sottotitoli…	Open subtitle file…	Abrir archivo de subtítulos…	打开字幕文件…
+Apri file…	Open file…	Abrir archivo…	打开文件…
+Apri la cartella delle schermate pre-film…	Open the pre-film screens folder…	Abrir la carpeta de pantallas previas…	打开映前画面文件夹…
+Apri la pagina	Open the page	Abrir la página	打开页面
+Apri la scheda	Open details	Abrir la ficha	打开详情
+Apri le impostazioni	Open settings	Abrir ajustes	打开设置
+Apri link	Open link	Abrir enlace	打开链接
+Apri sottotitoli	Open subtitles	Abrir subtítulos	打开字幕
+Apri su Trakt	Open on Trakt	Abrir en Trakt	在 Trakt 上打开
 Apri trakt.tv/activate e inserisci questo codice	Open trakt.tv/activate and enter this code	Abre trakt.tv/activate e introduce este código	
 Apri video	Open video	Abrir vídeo	
 Aprile	April	Abril	
