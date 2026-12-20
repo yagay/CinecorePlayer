@@ -753,6 +753,8 @@ internal sealed class MpvEngine : IDisposable
         if (!_work.IsAddingCompleted) try { _work.Add(() => Execute(command)); } catch (InvalidOperationException) { }
     }
 
+    private double? _speedBeforeHold;
+
     private void Execute(string command)
     {
         if (_ctx == IntPtr.Zero || _stopping) return;
@@ -776,6 +778,21 @@ internal sealed class MpvEngine : IDisposable
                 case "pause": _holdStart = false; SetProperty("pause", "yes"); break;
                 case "seek": Command("seek", arg, "absolute+exact"); break;
                 case "volume": SetProperty("volume", arg); break;
+                case "hold-speed":
+                    if (arg == "on")
+                    {
+                        double speed = Double("speed");
+                        int result = mpv_set_property_string(_ctx, U("speed"), U("2"));
+                        if (result < 0) _line("hold-speed-failed " + result);
+                        else _speedBeforeHold ??= speed > 0 ? speed : 1;
+                    }
+                    else if (_speedBeforeHold is double oldSpeed)
+                    {
+                        _speedBeforeHold = null;
+                        int result = mpv_set_property_string(_ctx, U("speed"), U(oldSpeed.ToString(CultureInfo.InvariantCulture)));
+                        if (result < 0) _line("hold-speed-failed " + result);
+                    }
+                    break;
                 case "audio-offset":
                     if (double.TryParse(arg, NumberStyles.Float, CultureInfo.InvariantCulture, out double ms))
                         SetProperty("audio-delay", (ms / 1000).ToString("0.###", CultureInfo.InvariantCulture));

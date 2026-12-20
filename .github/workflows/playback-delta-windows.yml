@@ -1,0 +1,87 @@
+name: CinecorePlayer Windows playback delta
+on:
+  push:
+    branches: [build/windows-zh-cn]
+    paths:
+      - .github/workflows/playback-delta-windows.yml
+      - Windows-Source/installer/Apply-PlaybackDelta.ps1
+      - Windows-Source/mac-native/CinecoreMac/HudView.cs
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  delta:
+    runs-on: windows-2022
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            9.0.x
+      - name: Verify playback wiring
+        run: python tests/windows-playback-delta.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: CinecorePlayer-Beta4.1-zh-CN-Playback-Windows-x64-Setup
+          run-id: 50672604561
+          github-token: ${{ github.token }}
+          path: base
+      - name: Verify and install exact previous build for patch testing
+        shell: pwsh
+        run: |
+          $base = Get-Item base/CinecorePlayer2026-Beta4.1-Windows-Setup.exe
+          $source = Get-Content base/SOURCE.txt -Raw
+          if ($source.Trim() -cne 'Source: 02446e3e80e910bbfc379442281aac001e21a9a8') { throw 'Wrong patch base' }
+          $sum = ((Get-Content base/CinecorePlayer2026-Beta4.1-Windows-Setup.sha256.txt) -split '\s+')[0]
+          if ((Get-FileHash $base.FullName -Algorithm SHA256).Hash -ine $sum) { throw 'Patch base setup checksum mismatch' }
+          $old = Join-Path $env:RUNNER_TEMP 'cinecore-delta-base'
+          $tasks = '/MERGETASKS="!desktopicon,!lav,!mpcadec,!mpcaren,!madvr,!mpcvr,!xysub,!webview2"'
+          $process = Start-Process -FilePath $base.FullName -ArgumentList ("/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /DIR=""$old"" $tasks") -Wait -PassThru
+          if ($process.ExitCode -ne 0) { throw "Base install failed ($($process.ExitCode))" }
+          "CINECORE_DELTA_BASE=$old" | Out-File $env:GITHUB_ENV -Append -Encoding utf8
+      - name: Build updated playback DLLs
+        shell: pwsh
+        run: |
+          dotnet publish Windows-Source/win-native/CinecoreWin/CinecoreWin.csproj -c Release -r win-x64 --self-contained true -p:PublishReadyToRun=true -o fresh
+          if ($LASTEXITCODE -ne 0) { throw 'Windows publish failed' }
+          foreach ($file in @('CinecorePlayer2026.deps.json','VideoHost/VideoHost.deps.json','CinecorePlayer2026.runtimeconfig.json','VideoHost/VideoHost.runtimeconfig.json')) {
+            $old = Join-Path $env:CINECORE_DELTA_BASE $file
+            if ((Get-FileHash $old).Hash -ine (Get-FileHash "fresh/$file").Hash) { throw "Cannot ship DLL-only patch: dependency or runtime configuration changed in $file" }
+          }
+      - name: Generate two-file update and verify apply and rollback
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force delta/payload/VideoHost | Out-Null
+          $files = foreach ($name in @('CinecorePlayer2026.dll','VideoHost/VideoHost.dll')) {
+            $replacement = "delta/payload/$name"
+            Copy-Item "fresh/$name" $replacement
+            @{path=$name;before=(Get-FileHash (Join-Path $env:CINECORE_DELTA_BASE $name)).Hash;after=(Get-FileHash $replacement).Hash}
+          }
+          @{base='02446e3e80e910bbfc379442281aac001e21a9a8';target=$env:GITHUB_SHA;files=@($files)} | ConvertTo-Json -Depth 4 | Set-Content delta/delta.json -Encoding utf8
+          Copy-Item Windows-Source/installer/Apply-PlaybackDelta.ps1,Windows-Source/installer/PLAYBACK-DELTA-zh-CN.txt delta
+          $exe = Get-FileHash (Join-Path $env:CINECORE_DELTA_BASE 'CinecorePlayer2026.exe')
+          foreach ($mode in @('apply','rollback','apply')) {
+            $arguments = if ($mode -eq 'rollback') { @('-Rollback') } else { @() }
+            pwsh -NoProfile -File delta/Apply-PlaybackDelta.ps1 -InstallDir $env:CINECORE_DELTA_BASE @arguments
+            if ($LASTEXITCODE -ne 0) { throw "Delta test failed: $mode" }
+            foreach ($file in $files) {
+              $hash = (Get-FileHash (Join-Path $env:CINECORE_DELTA_BASE $file.path)).Hash
+              $want = if ($mode -eq 'rollback') { $file.before } else { $file.after }
+              if ($hash -ine $want) { throw "Wrong output in ${mode}: $($file.path)" }
+            }
+          }
+          if ((Get-FileHash $exe.Path).Hash -ine $exe.Hash) { throw 'Unexpected launcher change' }
+          $lang = 'Windows-Source/mac-native/CinecoreMac/Lang/strings.tsv'
+          python -c "import pathlib,sys; p=pathlib.Path(sys.argv[1]).read_bytes(); rows=p.decode('utf-8-sig').splitlines()[1:]; assert len(rows)==1969 and all(len(f)==4 and f[3].strip() for f in (r.split(chr(9)) for r in rows)); assert p in pathlib.Path(sys.argv[2]).read_bytes()" $lang delta/payload/CinecorePlayer2026.dll
+          if ($LASTEXITCODE -ne 0) { throw 'Patched simplified Chinese resources failed verification' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CinecorePlayer-Windows-x64-zh-CN-Playback-Delta
+          path: delta/
+          if-no-files-found: error
+          retention-days: 30

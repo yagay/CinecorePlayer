@@ -93,10 +93,13 @@ public sealed partial class HudView : Control
     // --- disposizione (unita' di base, prima della scala)
     private Rect _rcTopBar, _rcBottomPanel, _rcTimeline, _rcTimelineHit;
     private Rect _rcRemove, _rcOpen, _rcPlay, _rcBack, _rcFwd, _rcPrev, _rcNext, _rcFull, _rcVolIcon, _rcVolTrack, _rcVolPanelHit;
-    private Rect _rcTopInfo, _rcTopSettings, _rcTopCast, _rcTopQuality, _rcTopQueue;
+    private Rect _rcTopInfo, _rcTopSettings, _rcTopCast, _rcTopQuality, _rcQueue;
     private bool _showBackFwd, _showPrevNext;
     private double _scale = 1;
     public event Action<Point>? QueueClicked;
+    public Func<bool, bool>? HoldSpeedChanged;
+    private DispatcherTimer? _holdSpeedTimer;
+    private bool _holdSpeedActive, _gestureAllowDrag;
     private IPointer? _gesturePointer;
     private Point _gestureStart;
     private bool _gestureVideo;
@@ -152,7 +155,11 @@ public sealed partial class HudView : Control
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
     {
         base.OnPropertyChanged(change);
-        if (change.Property == IsVisibleProperty && IsVisible && !_timer.IsEnabled) { _fadeLast = DateTime.UtcNow; _timer.Start(); }
+        if (change.Property == IsVisibleProperty)
+        {
+            if (!IsVisible) CancelPointerInteraction();
+            else if (!_timer.IsEnabled) { _fadeLast = DateTime.UtcNow; _timer.Start(); }
+        }
     }
 
     /// <summary>Mostra l'HUD subito (nuovo file, tasto premuto).</summary>
@@ -171,7 +178,7 @@ public sealed partial class HudView : Control
     private const double WakeAfterHidePx = 18;
 
     /// <summary>Si apre il menu: l'HUD si chiude con la sua dissolvenza.</summary>
-    public void FadeOutNow() { _forcedHide = true; _menuBlock = true; _wakeAnchor = null; _hot = null; InvalidateVisual(); }
+    public void FadeOutNow() { CancelPointerInteraction(); _forcedHide = true; _menuBlock = true; _wakeAnchor = null; _hot = null; InvalidateVisual(); }
 
     /// <summary>Il menu si e' chiuso nel punto <paramref name="anchor"/>: l'HUD aspetta un movimento voluto.</summary>
     public void MenuClosed(Point anchor) { _menuBlock = false; _wakeAnchor = anchor; }
@@ -273,7 +280,10 @@ public sealed partial class HudView : Control
 
         double btnTop = _rcBottomPanel.Top + Math.Floor((_rcBottomPanel.Height - btn) / 2);
         double playTop = _rcBottomPanel.Top + Math.Floor((_rcBottomPanel.Height - play) / 2);
-        _rcFull = new Rect(_rcBottomPanel.Right - sidePad - btn, btnTop, btn, btn);
+        bool queueButton = MacSettings.PlaybackQueueButton;
+        int buttonGap = variant == 0 ? 10 : 6;
+        _rcFull = new Rect(_rcBottomPanel.Right - sidePad - btn - (queueButton ? btn + buttonGap : 0), btnTop, btn, btn);
+        _rcQueue = new Rect(_rcFull.Right + buttonGap, btnTop, queueButton ? btn : 0, btn);
 
         double inlineTrackW = Math.Min(variant == 0 ? 164 : 106, Math.Max(variant == 0 ? 104 : 56, Math.Floor(w / 10)));
         double inlineTrackX = _rcFull.Left - 26 - inlineTrackW;
@@ -306,16 +316,12 @@ public sealed partial class HudView : Control
         // Cast: a sinistra delle impostazioni, solo quando c'e' qualcosa da mostrare; qualita' ancora a sinistra.
         _rcTopCast = CastAvailable ? new Rect(Math.Max(_rcTopBar.Left + 16, _rcTopSettings.Left - 8 - BtnSize), topBtnTop, BtnSize, BtnSize) : default;
         Rect qualityAnchor = _rcTopCast.Width <= 0 ? _rcTopSettings : _rcTopCast;
-        _rcTopQueue = MacSettings.PlaybackQueueButton
-            ? new Rect(Math.Max(_rcTopBar.Left + 16, qualityAnchor.Left - 8 - BtnSize), topBtnTop, BtnSize, BtnSize)
-            : default;
-        if (_rcTopQueue.Width > 0) qualityAnchor = _rcTopQueue;
         double qualityWidth = Math.Max(46, MeasureText(QualityLabel, TimeFont) + 24);
         _rcTopQuality = QualityAvailable ? new Rect(Math.Max(_rcTopBar.Left + 16, qualityAnchor.Left - 8 - qualityWidth), topBtnTop, qualityWidth, BtnSize) : default;
     }
 
     /// <summary>Il tasto piu' a sinistra della fascia in alto (titolo e scritta si fermano prima).</summary>
-    private Rect LeftmostTop => _rcTopQuality.Width > 0 ? _rcTopQuality : _rcTopQueue.Width > 0 ? _rcTopQueue : _rcTopCast.Width > 0 ? _rcTopCast : _rcTopSettings;
+    private Rect LeftmostTop => _rcTopQuality.Width > 0 ? _rcTopQuality : _rcTopCast.Width > 0 ? _rcTopCast : _rcTopSettings;
 
     // ------------------------------------------------------------------ disegno (PaintHud)
     public override void Render(DrawingContext ctx)
@@ -366,6 +372,7 @@ public sealed partial class HudView : Control
             }
         }
         if (_showPrevNext) { DrawButton(ctx, _rcPrev, "previous", op); DrawButton(ctx, _rcNext, "next", op); }
+        if (_rcQueue.Width > 0) DrawButton(ctx, _rcQueue, "queue-play", op);
         DrawButton(ctx, _rcFull, IsFullscreen ? "minimize" : "maximize", op);
         DrawVolume(ctx, op);
         if (!_infoOpen) DrawPrompts(ctx);
@@ -425,7 +432,6 @@ public sealed partial class HudView : Control
         DrawIcon(ctx, _rcTopSettings, "settings", _hot == _rcTopSettings ? Color.FromRgb(255, 255, 255) : Color.FromRgb(200, 210, 220), op, 18);
         DrawIcon(ctx, _rcTopInfo, "info", _hot == _rcTopInfo ? Color.FromRgb(255, 255, 255) : Color.FromRgb(200, 210, 220), op, 18);
         if (_rcTopCast.Width > 0) DrawIcon(ctx, _rcTopCast, "person", _hot == _rcTopCast || _castOpen ? Color.FromRgb(255, 255, 255) : Color.FromRgb(200, 210, 220), op, 18);
-        if (_rcTopQueue.Width > 0) DrawIcon(ctx, _rcTopQueue, "queue-play", _hot == _rcTopQueue ? Colors.White : Color.FromRgb(200, 210, 220), op, 18);
         if (_rcTopQuality.Width > 0)
         {
             Color ink = _hot == _rcTopQuality ? Accent : Color.FromRgb(230, 236, 244);
@@ -531,7 +537,7 @@ public sealed partial class HudView : Control
     private Rect[] Buttons => _infoOpen ? TopExtras.Concat(ButtonsAll).Where(r => r != _rcTopSettings && r != _rcTopInfo && r.Width > 0).ToArray()
         : _castOpen ? new[] { _rcTopSettings, _rcTopInfo, _rcTopCast, _rcTopQuality }.Where(r => r.Width > 0).ToArray()
         : TopExtras.Concat(ButtonsAll).ToArray();
-    private Rect[] TopExtras => new[] { _rcTopCast, _rcTopQuality, _rcTopQueue }.Where(r => r.Width > 0).ToArray();
+    private Rect[] TopExtras => new[] { _rcTopCast, _rcTopQuality, _rcQueue }.Where(r => r.Width > 0).ToArray();
     private Rect[] ButtonsAll => _showPrevNext
         ? new[] { _rcRemove, _rcOpen, _rcPlay, _rcBack, _rcFwd, _rcPrev, _rcNext, _rcFull, _rcTopSettings, _rcTopInfo }
         : _showBackFwd ? new[] { _rcRemove, _rcOpen, _rcPlay, _rcBack, _rcFwd, _rcFull, _rcTopSettings, _rcTopInfo }
@@ -673,10 +679,6 @@ public sealed partial class HudView : Control
         if (!_infoOpen && !_castOpen && PromptMouseDown(p)) return;
         if (_infoOpen && InfoSheetBounds.Contains(p)) { if (_infoCloseRect.Contains(p)) InfoCloseRequested?.Invoke(); return; }
         if (!_infoOpen && _rcTopCast.Width > 0 && _rcTopCast.Contains(p)) { CastClicked?.Invoke(); return; }
-        if (!_infoOpen && !_castOpen && !wasHidden && _rcTopQueue.Width > 0 && _rcTopQueue.Contains(p))
-        {
-            QueueClicked?.Invoke(new Point(_rcTopQueue.Right * _scale, _rcTopQueue.Bottom * _scale + 8)); e.Handled = true; return;
-        }
         if (!_infoOpen && _rcTopQuality.Width > 0 && _rcTopQuality.Contains(p)) { QualityClicked?.Invoke(new Point(_rcTopQuality.Right * _scale, _rcTopQuality.Bottom * _scale + 8)); return; }
         if (CastMouseDown(p)) return;
         if (_castOpen) { if (_rcTopSettings.Contains(p)) SettingsClicked?.Invoke(); else if (_rcTopInfo.Contains(p)) InfoClicked?.Invoke(); return; }
@@ -708,6 +710,11 @@ public sealed partial class HudView : Control
         else if (_rcRemove.Contains(p)) CloseClicked?.Invoke();
         else if (_rcOpen.Contains(p)) OpenClicked?.Invoke();
         else if (_rcFull.Contains(p)) FullscreenClicked?.Invoke();
+        else if (_rcQueue.Width > 0 && _rcQueue.Contains(p))
+        {
+            QueueClicked?.Invoke(new Point(_rcQueue.Right * _scale, Math.Max(0, _rcQueue.Top * _scale - 8)));
+            e.Handled = true;
+        }
         else if (_showBackFwd && (_rcBack.Contains(p) || _rcFwd.Contains(p)))
         {
             // Il salto parte al rilascio; tenendo premuto 420 ms parte invece lo scan.
@@ -780,11 +787,26 @@ public sealed partial class HudView : Control
 
     private bool StartPlaybackGesture(PointerPressedEventArgs e)
     {
-        if (_gesturePointer != null || (e.Pointer.Type == PointerType.Touch ? !MacSettings.PlaybackTouchGestures
-            : e.Pointer.Type != PointerType.Mouse || !MacSettings.PlaybackMouseGestures)) return false;
-        if (MacSettings.PlaybackHorizontalGesture != "seek" && MacSettings.PlaybackVerticalGesture != "volume") return false;
-        _gesturePointer = e.Pointer;
+        if (_gesturePointer != null || e.Pointer.Type is not (PointerType.Touch or PointerType.Mouse)) return false;
+        _gestureAllowDrag = (e.Pointer.Type == PointerType.Touch ? MacSettings.PlaybackTouchGestures : MacSettings.PlaybackMouseGestures)
+            && (MacSettings.PlaybackHorizontalGesture == "seek" || MacSettings.PlaybackVerticalGesture == "volume");
         _gestureStart = e.GetPosition(this);
+        double x = _gestureStart.X / Math.Max(1, Bounds.Width);
+        bool hold = MacSettings.PlaybackHoldSpeed && IsPlaying && (x <= .33 || x >= .67);
+        if (!_gestureAllowDrag && !hold) return false;
+        _gesturePointer = e.Pointer;
+        if (hold)
+        {
+            _holdSpeedTimer ??= new DispatcherTimer(TimeSpan.FromMilliseconds(400), DispatcherPriority.Input, (_, _) =>
+            {
+                _holdSpeedTimer!.Stop();
+                if (_gesturePointer == null || _gestureAxis != 0 || !IsPlaying || !IsVisible) return;
+                _holdSpeedActive = HoldSpeedChanged?.Invoke(true) == true;
+                if (_holdSpeedActive) { _gestureLabel = "2×"; InvalidateVisual(); }
+            });
+            _holdSpeedTimer.Stop();
+            _holdSpeedTimer.Start();
+        }
         _gestureStartPosition = ShownPosition;
         _gestureStartVolume = Volume;
         _gestureVideo = Duration > 0;
@@ -800,7 +822,10 @@ public sealed partial class HudView : Control
         if (e.Pointer != _gesturePointer) return false;
         var current = e.GetPosition(this);
         double dx = current.X - _gestureStart.X, dy = current.Y - _gestureStart.Y;
-        if (_gestureAxis == 0 && Math.Max(Math.Abs(dx), Math.Abs(dy)) >= 18)
+        double travel = Math.Max(Math.Abs(dx), Math.Abs(dy));
+        if (travel >= 12) _holdSpeedTimer?.Stop();
+        if (_holdSpeedActive) { _lastMove = DateTime.UtcNow; e.Handled = true; return true; }
+        if (_gestureAllowDrag && _gestureAxis == 0 && travel >= 18)
         {
             if (Math.Abs(dx) > Math.Abs(dy) * 1.25 && _gestureVideo && MacSettings.PlaybackHorizontalGesture == "seek") _gestureAxis = 1;
             else if (Math.Abs(dy) > Math.Abs(dx) * 1.25 && MacSettings.PlaybackVerticalGesture == "volume") _gestureAxis = 2;
@@ -836,8 +861,19 @@ public sealed partial class HudView : Control
         return true;
     }
 
+    internal void EndHoldSpeed()
+    {
+        _holdSpeedTimer?.Stop();
+        if (!_holdSpeedActive) return;
+        _holdSpeedActive = false;
+        _gestureLabel = null;
+        HoldSpeedChanged?.Invoke(false);
+        InvalidateVisual();
+    }
+
     private void ClearPlaybackGesture()
     {
+        EndHoldSpeed();
         var pointer = _gesturePointer;
         _gesturePointer = null;
         _gestureAxis = 0;

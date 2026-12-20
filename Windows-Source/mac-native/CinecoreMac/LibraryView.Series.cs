@@ -266,7 +266,14 @@ internal sealed partial class LibraryView
         {
             case "series-close": case "series-outside": CloseSeries(); return true;
             case "series-play": case "series-episode":
-                if (hit.Item is { } e) { CloseSeries(); PlayRequested?.Invoke(e, ResumeOf(e)?.Position); }
+                if (hit.Item is { } e)
+                {
+                    var season = SeasonEpisodes().ToList();
+                    int index = season.FindIndex(item => string.Equals(item.Path, e.Path, StringComparison.OrdinalIgnoreCase));
+                    CloseSeries();
+                    if (index >= 0) VideoQueueRequested?.Invoke(season, index, ResumeOf(e)?.Position);
+                    else PlayRequested?.Invoke(e, ResumeOf(e)?.Position);
+                }
                 return true;
             case "series-prev": _seriesPointerLive = false; ScrollSeriesTo(Math.Max(0, _seriesFirst - 1)); return true;
             case "series-next": _seriesPointerLive = false; ScrollSeriesTo(_seriesFirst + 1); return true;

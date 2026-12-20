@@ -420,6 +420,7 @@ internal sealed partial class SettingsView : Control
 #if CINECORE_WINDOWS
         Toggle(Row("Gesti sullo schermo tattile"), MacSettings.PlaybackTouchGestures, "playbackTouchGestures");
         Toggle(Row("Gesti trascinando con il mouse"), MacSettings.PlaybackMouseGestures, "playbackMouseGestures");
+        Toggle(Row("Velocità 2× tenendo premuto ai lati"), MacSettings.PlaybackHoldSpeed, "playbackHoldSpeed");
         Choice(Row("Gesto orizzontale"), MacSettings.PlaybackHorizontalGesture == "seek" ? "Sposta la riproduzione" : "Disattivato", "playbackHorizontalGesture");
         Choice(Row("Gesto verticale"), MacSettings.PlaybackVerticalGesture == "volume" ? "Regola il volume" : "Disattivato", "playbackVerticalGesture");
         Choice(Row("Doppio clic sul video"), MacSettings.PlaybackDoubleClick switch
@@ -1058,6 +1059,9 @@ internal sealed partial class SettingsView : Control
                 break;
             case "toggle" when hit.Key == "playbackQueueButton":
                 MacSettings.Set(hit.Key, !MacSettings.PlaybackQueueButton);
+                break;
+            case "toggle" when hit.Key == "playbackHoldSpeed":
+                MacSettings.Set(hit.Key, !MacSettings.PlaybackHoldSpeed);
                 break;
             case "toggle" when hit.Key == "playbackTouchGestures":
                 MacSettings.Set(hit.Key, !MacSettings.PlaybackTouchGestures);

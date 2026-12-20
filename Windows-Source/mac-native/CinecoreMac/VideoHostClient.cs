@@ -783,6 +783,11 @@ public sealed class VideoHostClient : IDisposable
 #if CINECORE_WINDOWS
         else if (line.StartsWith("dvd ", StringComparison.Ordinal)) WinDvd?.Update(line);
 #endif
+        else if (line.StartsWith("hold-speed-failed ", StringComparison.Ordinal))
+        {
+            Console.Error.WriteLine("[speed] " + line);
+            HoldSpeedFailed?.Invoke();
+        }
         else if (line.StartsWith("error ", StringComparison.Ordinal)) Error?.Invoke(line[6..]);
         else if (line == "ended" && DvdFeatureOn != null) DvdFeatureEnded?.Invoke();
         else if (line == "ended" && DvdStreaming && DvdNav is { } nav && nav.CurrentGeneration != _navGen && _mpv != null)
@@ -813,6 +818,15 @@ public sealed class VideoHostClient : IDisposable
                 if (int.TryParse(line.AsSpan(at + 7, end - at - 7), out int dropped)) Dropped?.Invoke(dropped);
             }
         }
+    }
+
+    public event Action? HoldSpeedFailed;
+    public bool SetHoldSpeed(bool active)
+    {
+        if (!IsRunning || DvdStreaming) return false;
+        if (active && (BitstreamActive || NativeAudio)) return false;
+        Send(active ? "hold-speed on" : "hold-speed off");
+        return true;
     }
 
     public void Send(string command)

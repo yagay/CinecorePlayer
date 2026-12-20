@@ -181,6 +181,8 @@ public sealed partial class MainWindow : Window
     private bool _pauseOnAudioReady;
     private double _initialPosition;
     private System.Collections.Generic.List<LibraryItem> _videoQueue = new();
+    private System.Collections.Generic.List<LibraryItem> _playbackList = new();
+    private long? _holdSpeedSession;
     private bool _menuTestDone;
 
     public MainWindow(string? file)
@@ -354,7 +356,7 @@ public sealed partial class MainWindow : Window
         _metadata.Saved += _library.MetadataSaved;
         _metadata.Closed += () => { if (_library.IsVisible) _library.Focus(); else _hud.Focus(); };
         _metadata.MenuRequested += (entries, at) => ShowTextMenu(_metadata, entries, at);
-        _library.VideoQueueRequested += items => { _videoQueue = items.Skip(1).ToList(); if (items.Count > 0) { _library.PauseMusic(); ShowLibrary(false); StartVideo(items[0].Path, items[0].Title); } };
+        _library.VideoQueueRequested += PlayPlaybackListAt;
         // "Metti in coda" dalla scheda (Windows): con un film in corso va in fondo alla coda, altrimenti parte subito.
         _library.Toast += text => _osd.Show(text, 2200);
         _library.QueueAddRequested += item =>
@@ -362,7 +364,7 @@ public sealed partial class MainWindow : Window
             if (_video.IsRunning && _file != null) { _videoQueue.Add(item); _osd.Show("Aggiunto alla coda: " + item.Title, 2200); }
             else { _library.PauseMusic(); ShowLibrary(false); StartVideo(item.Path, item.Title); }
         };
-        _library.PlayRequested += (item, resumeAt) => { _videoQueue.Clear(); _library.PauseMusic(); ShowLibrary(false); StartVideo(item.Path, item.Title); _resumeOnReady = resumeAt > 1 ? resumeAt : null; };
+        _library.PlayRequested += (item, resumeAt) => { _videoQueue.Clear(); _playbackList.Clear(); _library.PauseMusic(); ShowLibrary(false); StartVideo(item.Path, item.Title); _resumeOnReady = resumeAt > 1 ? resumeAt : null; };
         _library.SettingsRequested += OpenSettings;
         _library.PairingRequested += RequestPairing;
         // Tasto destro su un punto vuoto della libreria: il menu del player, come su Windows.
@@ -495,6 +497,12 @@ public sealed partial class MainWindow : Window
         _hud.DragWindowRequested += e => { if (!IsFullscreen) BeginMoveDrag(e); };
         // Scheda Info: il pulsante "i" la apre e la chiude, la freccia, Esc e su la chiudono.
         _hud.QueueClicked += ShowPlaybackQueue;
+        _hud.HoldSpeedChanged = ChangeHeldSpeed;
+        _video.HoldSpeedFailed += () => PostVideoEvent(() =>
+        {
+            _hud.EndHoldSpeed();
+            _osd.Show("Velocità non disponibile con questa uscita audio o motore", 2800);
+        });
         _hud.InfoClicked += () => { if (_hud.InfoOpen) _hud.CloseInfo(); else _hud.OpenInfo(); };
         _hud.InfoCloseRequested += () => _hud.CloseInfo();
         // Cast e qualita' nella fascia in alto, come su Windows (TopCast, TopQuality).
@@ -591,7 +599,7 @@ public sealed partial class MainWindow : Window
         // Il livello torna normale solo quando la dissolvenza e' terminata, senza esporre la finestra nera sotto.
         _loading.PropertyChanged += (_, e) => { if (e.Property == IsVisibleProperty && !_loading.IsVisible) { SetLoadingRaised(false); WineWindowOrder.KeepAbove(VideoOwner, _video.ProcessId); } };
         // Cambiando app durante il caricamento Cinecore non deve restare sospeso sopra la nuova finestra.
-        Deactivated += (_, _) => { SetLoadingRaised(false); WineWindowOrder.SetRaised(this, false); };
+        Deactivated += (_, _) => { _hud.CancelPointerInteraction(); SetLoadingRaised(false); WineWindowOrder.SetRaised(this, false); };
         // Letture lente del menu del tasto destro gia' pronte al primo clic.
         MacDisc.RefreshOpticalVolumes(); LocalAddresses.Refresh();
         Activated += (_, _) =>
@@ -738,18 +746,71 @@ public sealed partial class MainWindow : Window
     }
 
     /// <summary>Impostazioni sopra il player (ShowSettingsHudPage): l'HUD si nasconde, il film continua sotto.</summary>
-    private void ShowPlaybackQueue(Point at)
+    private bool ChangeHeldSpeed(bool active)
     {
-        if (_menu.IsOpen || _file == null) return;
+        if (!active)
+        {
+            if (_holdSpeedSession == _video.SessionId) _video.SetHoldSpeed(false);
+            _holdSpeedSession = null;
+            return true;
+        }
+        if (!_videoReady || !_hud.IsPlaying || ScanActive) return false;
+        if (!_video.SetHoldSpeed(true))
+        {
+            _osd.Show("Velocità non disponibile con questa uscita audio o motore", 2800);
+            return false;
+        }
+        _holdSpeedSession = _video.SessionId;
+        return true;
+    }
+
+    private void PlayPlaybackListAt(System.Collections.Generic.List<LibraryItem> items, int index, double? resumeAt)
+    {
+        if (index < 0 || index >= items.Count) return;
+        SaveResumePoint();
+        _playbackList = items.ToList();
+        _videoQueue = items.Skip(index + 1).ToList();
+        _library.PauseMusic();
+        ShowLibrary(false);
+        StartVideo(items[index].Path, items[index].Title);
+        _resumeOnReady = resumeAt > 1 ? resumeAt : null;
+    }
+
+    private async void ShowPlaybackQueue(Point at)
+    {
+        if (_menu.IsOpen || _file is not { } current) return;
+        var known = _playbackList.Any(i => string.Equals(i.Path, current, StringComparison.OrdinalIgnoreCase))
+            ? _playbackList.Concat(_videoQueue).DistinctBy(i => i.Path, StringComparer.OrdinalIgnoreCase).ToList()
+            : new System.Collections.Generic.List<LibraryItem>();
+        if (known.Count == 0 && _videoQueue.Count == 0 && !IsStream(current) && LibraryStore.IsVideoPath(current))
+        {
+            known = await Task.Run(() =>
+            {
+                try
+                {
+                    string? folder = Path.GetDirectoryName(current);
+                    if (string.IsNullOrEmpty(folder) || !Directory.Exists(folder)) return new System.Collections.Generic.List<LibraryItem>();
+                    return Directory.EnumerateFiles(folder).Where(LibraryStore.IsVideoPath)
+                        .OrderBy(path => Path.GetFileName(path), StringComparer.CurrentCultureIgnoreCase)
+                        .Select(path => new LibraryItem { Path = path, Title = Path.GetFileNameWithoutExtension(path) })
+                        .ToList();
+                }
+                catch (System.IO.IOException) { return new System.Collections.Generic.List<LibraryItem>(); }
+                catch (UnauthorizedAccessException) { return new System.Collections.Generic.List<LibraryItem>(); }
+            });
+            if (_closing || _menu.IsOpen || !_hud.IsVisible || _file != current) return;
+        }
+        bool hasList = known.Count > 1;
+        var queue = hasList ? known : _videoQueue.ToList();
         var entries = new System.Collections.Generic.List<MenuEntry>
         {
             new MenuEntry("In riproduzione") { Enabled = false },
             new MenuEntry(_hud.Title, "play") { Enabled = false, Checked = true },
             MenuEntry.Sep()
         };
-        if (_videoQueue.Count == 0 && _nextDlnaEpisode == null)
+        if (queue.Count == 0 && _nextDlnaEpisode == null)
             entries.Add(new MenuEntry("Coda vuota") { Enabled = false });
-        var queued = _videoQueue.ToArray();
+        var queued = queue.ToArray();
         System.Collections.Generic.List<MenuEntry> QueueRows(int first, int count)
         {
             var rows = new System.Collections.Generic.List<MenuEntry>();
@@ -758,12 +819,15 @@ public sealed partial class MainWindow : Window
                 for (int i = first; i < first + count; i++)
                 {
                     var item = queued[i];
+                    int index = i;
+                    bool playing = string.Equals(item.Path, current, StringComparison.OrdinalIgnoreCase);
                     rows.Add(new MenuEntry(item.Title, "play", () =>
                     {
+                        if (hasList) { PlayPlaybackListAt(queue, index, null); return; }
                         if (!_videoQueue.Remove(item)) return;
                         SaveResumePoint();
                         StartVideo(item.Path, item.Title);
-                    }));
+                    }) { Enabled = !playing, Checked = playing });
                 }
                 return rows;
             }
@@ -1145,6 +1209,7 @@ public sealed partial class MainWindow : Window
 
     private void StartVideo(string file, string? title = null, string? rendererOverride = null, bool replacingStream = false)
     {
+        _hud.CancelPointerInteraction();
         CancelWebResolve();
         if (_spotlightReturnPath != null && !string.Equals(file, _spotlightReturnPath, StringComparison.Ordinal)) _spotlightReturnPath = null;
         // Un film aperto da fuori (telecomando, Esplora file, coda) mentre Spotlight o Trakt sono aperti: vanno via,
@@ -1510,9 +1575,9 @@ public sealed partial class MainWindow : Window
             _library.OpenExternalPhotos(list.Where(LibraryStore.IsPhotoPath).ToList());
             return;
         }
-        StartVideo(first);
-        foreach (var more in list.Skip(1).Where(p => LibraryStore.IsVideoPath(p) || MacDisc.TryResolve(p, out _)))
-            _videoQueue.Add(_library.ItemFor(more) ?? new LibraryItem { Path = more, Title = Path.GetFileNameWithoutExtension(more) });
+        var videos = list.Take(1).Concat(list.Skip(1).Where(p => LibraryStore.IsVideoPath(p) || MacDisc.TryResolve(p, out _)))
+            .Select(path => _library.ItemFor(path) ?? new LibraryItem { Path = path, Title = Path.GetFileNameWithoutExtension(path) }).ToList();
+        PlayPlaybackListAt(videos, 0, null);
     }
 
     /// <summary>"Chiudi file": il video si ferma e torna alla libreria, come su Windows.</summary>
@@ -1520,6 +1585,7 @@ public sealed partial class MainWindow : Window
 
     private void CloseFile(bool skipDemo)
     {
+        _hud.CancelPointerInteraction();
         CancelWebResolve();
         _pauseScreen.Hide();
         // Chiudere la demo (Esc, S) la salta: parte il film.
@@ -2333,6 +2399,7 @@ public sealed partial class MainWindow : Window
 
     private void TogglePlay()
     {
+        _hud.EndHoldSpeed();
         // Durante lo scan, play lo ferma e il film riprende da dove e' arrivato (come Windows).
         if (ScanActive) { StopScan(); if (!_hud.IsPlaying) { _video.Play(); _hud.IsPlaying = true; } _hud.Poke(); return; }
         if (!_video.IsRunning) { if (_file != null) StartVideo(_file, _titleOverride); return; }

@@ -1611,6 +1611,8 @@ internal sealed class VideoForm : Form
         try { BeginInvoke(new Action(Close)); } catch { }
     }
 
+    private double? _speedBeforeHold;
+
     private void Run(string cmd)
     {
         string[] p = cmd.Split(' ', StringSplitOptions.RemoveEmptyEntries);
@@ -1641,6 +1643,23 @@ internal sealed class VideoForm : Form
                     // Windows 11: angoli come la finestra del player (arrotondati in finestra, squadrati a schermo intero).
                     _rounded = p.Length > 1 && p[1] == "1";
                     ApplyCorners();
+                    break;
+                case "hold-speed" when p.Length == 2:
+                    if (_seeking == null || _dvd != null) { Out.Line("hold-speed-failed unavailable"); break; }
+                    if (p[1] == "on")
+                    {
+                        int getRate = _seeking.GetRate(out double previousRate);
+                        if (getRate < 0) { Out.Line($"hold-speed-failed 0x{getRate:X8}"); break; }
+                        int setRate = _seeking.SetRate(2.0);
+                        if (setRate < 0) Out.Line($"hold-speed-failed 0x{setRate:X8}");
+                        else _speedBeforeHold ??= previousRate > 0 ? previousRate : 1;
+                    }
+                    else if (_speedBeforeHold is double oldRate)
+                    {
+                        _speedBeforeHold = null;
+                        int restoreRate = _seeking.SetRate(oldRate);
+                        if (restoreRate < 0) Out.Line($"hold-speed-failed 0x{restoreRate:X8}");
+                    }
                     break;
                 case "seek" when _dvd != null:
                     _dvd.Seek(double.Parse(p[1], CultureInfo.InvariantCulture));

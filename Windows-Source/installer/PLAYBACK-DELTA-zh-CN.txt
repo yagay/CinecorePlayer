@@ -1,0 +1,14 @@
+CinecorePlayer Windows x64 Beta 4.1 简中增量包
+适用：上一版「单张预览／紧凑控件／播放手势」安装包（提交 02446e3）。
+只替换主程序和 VideoHost 的两个 DLL，不重装播放器，不改设置、媒体库或第三方组件。
+
+1. 完全退出 CinecorePlayer 后，解压这个 ZIP。
+2. 若装在 Program Files，以管理员身份打开 PowerShell，进入解压目录。
+3. 运行 .\Apply-PlaybackDelta.ps1
+   如果自动找不到安装目录，可指定：
+   .\Apply-PlaybackDelta.ps1 -InstallDir "D:\Apps\Cinecore"
+4. 如需撤回，退出播放器后，运行 .\Apply-PlaybackDelta.ps1 -Rollback
+   自定义安装目录时同样加 -InstallDir。
+
+脚本在覆盖前核对旧版文件和补丁的 SHA-256；版本不一致时拒绝写入。
+如果你的组织禁止执行 PowerShell 脚本，请不要更改它的策略。

@@ -679,7 +679,7 @@ internal sealed partial class LibraryView
     }
 
     /// <summary>Riproduce dalla voce indicata: musica nella barra in basso, video uno dopo l'altro nel player.</summary>
-    public event Action<List<LibraryItem>>? VideoQueueRequested;
+    public event Action<List<LibraryItem>, int, double?>? VideoQueueRequested;
 
     private void PlayPlaylist(int from)
     {
@@ -694,9 +694,10 @@ internal sealed partial class LibraryView
         }
         else
         {
-            var videos = items.Skip(from).Where(i => i.Category != "Music").ToList();
+            var videos = items.Where(i => i.Category != "Music").ToList();
+            int videoIndex = items.Take(from).Count(i => i.Category != "Music");
             _playlistOpen = null;
-            VideoQueueRequested?.Invoke(videos);
+            VideoQueueRequested?.Invoke(videos, videoIndex, null);
         }
         InvalidateVisual();
     }
