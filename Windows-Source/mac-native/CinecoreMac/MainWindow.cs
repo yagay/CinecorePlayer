@@ -20,6 +20,9 @@ namespace CinecoreMac;
 public sealed partial class MainWindow : Window
 {
     private readonly HudView _hud = new();
+    private readonly PlaybackQueuePanel _playbackQueuePanel = new();
+    private Point _playbackQueueAnchor;
+    private int _playbackQueueRequest;
     private readonly VideoHostClient _video = new();
     private string? _file;
     private string _renderer = Environment.GetEnvironmentVariable("CINECORE_RENDERER") ?? MacSettings.EffectiveRenderer;
@@ -239,7 +242,7 @@ public sealed partial class MainWindow : Window
         _settings.InputLayer = settingsInputs;
         _metadata.InputLayer = metadataInputs;
         var surface = new Grid();
-        foreach (var view in new Control[] { _dvdMenu, _pauseScreen, _hud, _loading, _subtitleSearch, _library, libraryInputs, _gate, _spotlight, spotlightInputs, _settings, settingsInputs, _metadata, metadataInputs, _report, _hdr, _components, _web, _wled, _goTo, _youtube, _audioSync, _trakt, _scrobble, _update, _photoViewer, _photoEdit, _manualMix, _automations, _layerFades, _textMenu, _menu, _pairing, _osd, _splash })
+        foreach (var view in new Control[] { _dvdMenu, _pauseScreen, _hud, _loading, _subtitleSearch, _library, libraryInputs, _gate, _spotlight, spotlightInputs, _settings, settingsInputs, _metadata, metadataInputs, _report, _hdr, _components, _web, _wled, _goTo, _youtube, _audioSync, _trakt, _scrobble, _update, _photoViewer, _photoEdit, _manualMix, _automations, _layerFades, _textMenu, _menu, _playbackQueuePanel, _pairing, _osd, _splash })
             surface.Children.Add(view);
         // Schede a pagina intera: entrata e uscita in dissolvenza (prima comparivano e sparivano di colpo).
         _layerFades.Watch(_settings, _metadata, _report, _hdr, _components, _web, _wled, _goTo, _youtube, _trakt, _scrobble, _update, _manualMix, _automations);
@@ -497,6 +500,7 @@ public sealed partial class MainWindow : Window
         _hud.DragWindowRequested += e => { if (!IsFullscreen) BeginMoveDrag(e); };
         // Scheda Info: il pulsante "i" la apre e la chiude, la freccia, Esc e su la chiudono.
         _hud.QueueClicked += ShowPlaybackQueue;
+        _playbackQueuePanel.Dismissed += () => { _hud.MenuClosed(_playbackQueueAnchor); if (_hud.IsVisible) _hud.Focus(); };
         _hud.HoldSpeedChanged = ChangeHeldSpeed;
         _video.HoldSpeedFailed += () => PostVideoEvent(() =>
         {
@@ -779,10 +783,11 @@ public sealed partial class MainWindow : Window
     private async void ShowPlaybackQueue(Point at)
     {
         if (_menu.IsOpen || _file is not { } current) return;
+        int request = ++_playbackQueueRequest;
         var known = _playbackList.Any(i => string.Equals(i.Path, current, StringComparison.OrdinalIgnoreCase))
             ? _playbackList.Concat(_videoQueue).DistinctBy(i => i.Path, StringComparer.OrdinalIgnoreCase).ToList()
             : new System.Collections.Generic.List<LibraryItem>();
-        if (known.Count == 0 && _videoQueue.Count == 0 && !IsStream(current) && LibraryStore.IsVideoPath(current))
+        if (known.Count <= 1 && _videoQueue.Count == 0 && !IsStream(current) && LibraryStore.IsVideoPath(current))
         {
             known = await Task.Run(() =>
             {
@@ -798,60 +803,41 @@ public sealed partial class MainWindow : Window
                 catch (System.IO.IOException) { return new System.Collections.Generic.List<LibraryItem>(); }
                 catch (UnauthorizedAccessException) { return new System.Collections.Generic.List<LibraryItem>(); }
             });
-            if (_closing || _menu.IsOpen || !_hud.IsVisible || _file != current) return;
+            if (request != _playbackQueueRequest || _closing || _menu.IsOpen || !_hud.IsVisible || _file != current) return;
         }
         bool hasList = known.Count > 1;
         var queue = hasList ? known : _videoQueue.ToList();
-        var entries = new System.Collections.Generic.List<MenuEntry>
+        var rows = new System.Collections.Generic.List<PlaybackQueuePanel.Row>();
+        if (!queue.Any(item => string.Equals(item.Path, current, StringComparison.OrdinalIgnoreCase)))
+            rows.Add(new PlaybackQueuePanel.Row(_hud.Title, true, null));
+        for (int i = 0; i < queue.Count; i++)
         {
-            new MenuEntry("In riproduzione") { Enabled = false },
-            new MenuEntry(_hud.Title, "play") { Enabled = false, Checked = true },
-            MenuEntry.Sep()
-        };
-        if (queue.Count == 0 && _nextDlnaEpisode == null)
-            entries.Add(new MenuEntry("Coda vuota") { Enabled = false });
-        var queued = queue.ToArray();
-        System.Collections.Generic.List<MenuEntry> QueueRows(int first, int count)
-        {
-            var rows = new System.Collections.Generic.List<MenuEntry>();
-            if (count <= 10)
+            var item = queue[i];
+            int index = i;
+            bool playing = string.Equals(item.Path, current, StringComparison.OrdinalIgnoreCase);
+            rows.Add(new PlaybackQueuePanel.Row(playing ? _hud.Title : item.Title, playing, playing ? null : () =>
             {
-                for (int i = first; i < first + count; i++)
-                {
-                    var item = queued[i];
-                    int index = i;
-                    bool playing = string.Equals(item.Path, current, StringComparison.OrdinalIgnoreCase);
-                    rows.Add(new MenuEntry(item.Title, "play", () =>
-                    {
-                        if (hasList) { PlayPlaybackListAt(queue, index, null); return; }
-                        if (!_videoQueue.Remove(item)) return;
-                        SaveResumePoint();
-                        StartVideo(item.Path, item.Title);
-                    }) { Enabled = !playing, Checked = playing });
-                }
-                return rows;
-            }
-            int page = Math.Max(10, (count + 9) / 10);
-            for (int i = first; i < first + count; i += page)
-            {
-                int n = Math.Min(page, first + count - i);
-                rows.Add(new MenuEntry($"{i + 1}–{i + n}", "queue") { Children = QueueRows(i, n) });
-            }
-            return rows;
+                if (hasList) { PlayPlaybackListAt(queue, index, null); return; }
+                if (!_videoQueue.Remove(item)) return;
+                SaveResumePoint();
+                StartVideo(item.Path, item.Title);
+            }));
         }
-        entries.AddRange(QueueRows(0, queued.Length));
-        if (_nextDlnaEpisode is { } episode)
-            entries.Add(new MenuEntry(episode.Title, "play", OpenNextEpisodeFromPrompt));
+        if (_nextDlnaEpisode is { } episode && !queue.Any(item => string.Equals(item.Path, episode.Path, StringComparison.OrdinalIgnoreCase)))
+            rows.Add(new PlaybackQueuePanel.Row(episode.Title, false, OpenNextEpisodeFromPrompt));
+
+        _playbackQueueAnchor = at;
         _hud.ResetPanels();
         _hud.FadeOutNow();
-        _menu.Open(entries, new Point(Math.Max(8, at.X - 220), at.Y), null);
-        if (!_menu.IsOpen) _hud.MenuClosed(at);
+        _playbackQueuePanel.Open(rows);
     }
 
     private void OpenSettings() => OpenSettings("Generali");
 
     private void OpenSettings(string tab)
     {
+        _playbackQueueRequest++;
+        _playbackQueuePanel.Dismiss();
         _hud.ResetPanels();
         _timelinePreview.Dismiss();
         if (_menu.IsOpen) _menu.Close();
@@ -1209,6 +1195,8 @@ public sealed partial class MainWindow : Window
 
     private void StartVideo(string file, string? title = null, string? rendererOverride = null, bool replacingStream = false)
     {
+        _playbackQueueRequest++;
+        _playbackQueuePanel.Dismiss();
         _hud.CancelPointerInteraction();
         CancelWebResolve();
         if (_spotlightReturnPath != null && !string.Equals(file, _spotlightReturnPath, StringComparison.Ordinal)) _spotlightReturnPath = null;
@@ -1585,6 +1573,8 @@ public sealed partial class MainWindow : Window
 
     private void CloseFile(bool skipDemo)
     {
+        _playbackQueueRequest++;
+        _playbackQueuePanel.Dismiss();
         _hud.CancelPointerInteraction();
         CancelWebResolve();
         _pauseScreen.Hide();
@@ -1887,7 +1877,7 @@ public sealed partial class MainWindow : Window
         _textMenu.Show(entries, at + origin, alignRight);
     }
 
-    private bool CanOpenPlaybackMenu => !_menu.IsOpen && _hud.IsVisible && !_loading.IsVisible && !_pairing.IsVisible;
+    private bool CanOpenPlaybackMenu => !_menu.IsOpen && !_playbackQueuePanel.IsVisible && _hud.IsVisible && !_loading.IsVisible && !_pairing.IsVisible;
 
     /// <summary>
     /// macOS ha visto il clic destro sulla nostra finestra ma Avalonia no (succede col trackpad dopo Spotlight o lo
@@ -2556,6 +2546,7 @@ public sealed partial class MainWindow : Window
 
     private void OnKey(object? sender, KeyEventArgs e)
     {
+        if (_playbackQueuePanel.IsVisible) return;
         // Si sta scrivendo in una casella (nuova playlist, ricerca, nomi): i tasti restano suoi. Su Windows un KeyDown
         // segnato come gestito qui toglie anche il carattere (niente WM_CHAR): nella "Nuova playlist" non si scriveva.
         if (FocusManager?.GetFocusedElement() is TextBox && e.Key is not (Key.Escape or Key.Enter or Key.Tab or Key.Up or Key.Down or Key.Left or Key.Right or Key.PageUp or Key.PageDown) && !(e.Key >= Key.F1 && e.Key <= Key.F24)
