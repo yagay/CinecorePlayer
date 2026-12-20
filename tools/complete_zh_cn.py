@@ -5,7 +5,7 @@ Preserves all existing translations, source columns, and format tokens.
 Run: python tools/complete_zh_cn.py
 """
 from __future__ import annotations
-import os
+import argparse
 import re
 import time
 from pathlib import Path
@@ -38,14 +38,20 @@ def protected_translate(source: str) -> str:
     return result
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--limit", type=int, default=1000, help="Maximum missing entries to translate in this batch")
+    args = parser.parse_args()
     rows = TSV.read_text(encoding="utf-8-sig").splitlines(keepends=True)
     pending = []
     for i, row in enumerate(rows):
         fields = row.rstrip("\r\n").split("\t")
         if len(fields) >= 4 and fields[1].strip() and not fields[3].strip():
             pending.append((i, fields))
-    print(f"Missing translations: {len(pending)}", flush=True)
+    total_missing = len(pending)
+    pending = pending[:args.limit]
+    print(f"Missing translations: {total_missing}; translating this batch: {len(pending)}", flush=True)
     failures = []
+    completed = 0
     for number, (idx, fields) in enumerate(pending, 1):
         english = fields[1]
         for attempt in range(5):
@@ -54,6 +60,7 @@ def main():
                 if zh == english and re.search(r"[A-Za-z]{3,}", english) and not PROTECTED.fullmatch(english):
                     raise ValueError("Untranslated English")
                 fields[3] = zh
+                completed += 1
                 ending = "\r\n" if rows[idx].endswith("\r\n") else "\n" if rows[idx].endswith("\n") else ""
                 rows[idx] = "\t".join(fields) + ending
                 break
@@ -64,9 +71,10 @@ def main():
                     time.sleep(min(2 ** attempt, 12))
         if number % 50 == 0:
             TSV.write_text("".join(rows), encoding="utf-8")
-            print(f"Processed {number}/{len(pending)}; failed {len(failures)}", flush=True)
+            print(f"PROGRESS {completed}/{len(pending)} translated; attempted {number}/{len(pending)}; failed {len(failures)}; remaining in batch {len(pending)-completed}", flush=True)
         time.sleep(0.1)
     TSV.write_text("".join(rows), encoding="utf-8")
+    print(f"BATCH_RESULT translated={completed} requested={len(pending)} remaining_total={total_missing-completed}", flush=True)
     if failures:
         print("Untranslated rows:", failures[:30], flush=True)
         raise SystemExit(f"{len(failures)} rows still require translation")
