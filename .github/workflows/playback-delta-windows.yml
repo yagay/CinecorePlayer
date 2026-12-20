@@ -66,8 +66,11 @@ jobs:
           Copy-Item Windows-Source/installer/Apply-PlaybackDelta.ps1,Windows-Source/installer/PLAYBACK-DELTA-zh-CN.txt delta
           $exe = Get-FileHash (Join-Path $env:CINECORE_DELTA_BASE 'CinecorePlayer2026.exe')
           foreach ($mode in @('apply','rollback','apply')) {
-            $arguments = if ($mode -eq 'rollback') { @('-Rollback') } else { @() }
-            pwsh -NoProfile -File delta/Apply-PlaybackDelta.ps1 -InstallDir $env:CINECORE_DELTA_BASE @arguments
+            if ($mode -eq 'rollback') {
+              pwsh -NoProfile -File delta/Apply-PlaybackDelta.ps1 -InstallDir $env:CINECORE_DELTA_BASE -Rollback
+            } else {
+              pwsh -NoProfile -File delta/Apply-PlaybackDelta.ps1 -InstallDir $env:CINECORE_DELTA_BASE
+            }
             if ($LASTEXITCODE -ne 0) { throw "Delta test failed: $mode" }
             foreach ($file in $files) {
               $hash = (Get-FileHash (Join-Path $env:CINECORE_DELTA_BASE $file.path)).Hash
