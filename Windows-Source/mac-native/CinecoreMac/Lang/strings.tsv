@@ -1294,657 +1294,657 @@ Vulkan sopra Metal, per la resa di mpv.	Vulkan over Metal, for mpv's rendering.	
 Vuoto: conserva il segreto salvato.	Empty: keeps the saved secret.	Vacío: conserva el secreto guardado.	空：保留保存的秘密。
 YouTube e video dal web.	YouTube and web videos.	YouTube y vídeos de la web.	YouTube 和网络视频。
 YouTube: max {s}p	YouTube: max {s}p	YouTube: máx. {s}p	YouTube：最大 {s}p
-accanto all'app	next to the app	junto a la app	
-analisi ancora in corso ({0}%)	analysis still running ({0}%)	análisis aún en curso ({0}%)	
-bianco di riferimento	reference white	blanco de referencia	
-bilanciamento centrato	balance centred	balance centrado	
-breve (3 s)	short-term (3 s)	breve (3 s)	
-contenuto 2D	2D content	contenido 2D	
-correlazione di fase	phase correlation	correlación de fase	
-correlazione stereo	stereo correlation	correlación estéreo	
-cresta L	crest L	cresta L	
-cresta R	crest R	cresta R	
-cresta ora	crest now	cresta ahora	
-da debole a forte	from weak to strong	de débil a fuerte	
-dispositivo di sistema	system device	dispositivo del sistema	
-errore sconosciuto	unknown error	error desconocido	
-es. Luci del salotto	e.g. Living room lights	p. ej. Luces del salón	
-fasce di luminosità	brightness bands	franjas de luminosidad	
-film intero	whole film	película entera	
-frequenza dominante	dominant frequency	frecuencia dominante	
-fuori fase	out of phase	fuera de fase	
-gamma dinamica (stop)	dynamic range (stops)	rango dinámico (stops)	
-i colori di un normale video	the colours of a normal video	los colores de un vídeo normal	
-in corso: 	in progress: 	en curso: 	
-livello medio	average level	nivel medio	
-luminosità tipica (nit)	typical brightness (nits)	luminosidad típica (nits)	
-madVR e MPC Video Renderer, con LAV Filters.	madVR and MPC Video Renderer, with LAV Filters.	madVR y MPC Video Renderer, con LAV Filters.	
-madVR in risparmio energetico	madVR in Low Power Mode	madVR en bajo consumo	
-media (nit)	average (nits)	media (nits)	
-media del fotogramma	frame average	media del fotograma	
-media ora	average now	media ahora	
-media più alta (nit)	highest average (nits)	media más alta (nits)	
-metadato stereo: side-by-side	stereo metadata: side-by-side	metadato estéreo: side-by-side	
-metadato stereo: top/bottom	stereo metadata: top/bottom	metadato estéreo: top/bottom	
-momentanea (0,4 s)	momentary (0.4 s)	momentánea (0,4 s)	
-nel pacchetto dell'app	in the app bundle	en el paquete de la app	
-nero (nit)	black (nits)	negro (nits)	
-nessun 3D	no 3D	sin 3D	
-nome del file SBS	SBS file name	nombre de archivo SBS	
-nome del file Top/Bottom	Top/Bottom file name	nombre de archivo Top/Bottom	
-non installato (brew install yt-dlp)	not installed (brew install yt-dlp)	no instalado (brew install yt-dlp)	
-non raggiungibile	unreachable	no accesible	
-non trovato: si usa mpv	not found: using mpv	no encontrado: se usa mpv	
-oltre P3	beyond P3	más allá de P3	
-oltre Rec.709	beyond Rec.709	más allá de Rec.709	
-oltre Rec.709, dentro P3	beyond Rec.709, within P3	más allá de Rec.709, dentro de P3	
-parte dei colori in ciascuno spazio	share of colours in each space	parte de los colores en cada espacio	
-picco (nit)	peak (nits)	pico (nits)	
-picco a 	peak at 	pico a 	
-picco del fotogramma	frame peak	pico del fotograma	
-picco misurato (nit)	measured peak (nits)	pico medido (nits)	
-quasi mono	almost mono	casi mono	
-risoluzione web	web resolution	resolución web	
-rosso, verde e blu	red, green and blue	rojo, verde y azul	
-salvata nel Portachiavi	saved in the Keychain	guardada en el Llavero	
-schermo intero	full screen	pantalla completa	
-serie TV	TV shows	series	
-serie · 	series · 	serie · 	
-software (CPU)	software (CPU)	software (CPU)	
-sopra 100 nit	above 100 nits	por encima de 100 nits	
-stereo largo	wide stereo	estéreo amplio	
-sì	yes	sí	
-tempo libero	free tempo	tempo libre	
-tinta e saturazione	hue and saturation	tono y saturación	
-tonalità	key	tonalidad	
-traccia audio	audio track	pista de audio	
-uscita audio	audio output	salida de audio	
-{0} battute	{0} bars	{0} compases	
-{0} fotogrammi: tempo, picco e media	{0} frames: time, peak and average	{0} fotogramas: tiempo, pico y media	
-{0} brani	{0} tracks	{0} pistas	
-{0} brani aggiunti alla coda	{0} tracks added to the queue	{0} pistas añadidas a la cola	
-{0} cartelle	{0} folders	{0} carpetas	
-{0} elementi	{0} items	{0} elementos	
-{0} episodi	{0} episodes	{0} episodios	
-{0} film	{0} films	{0} películas	
-{0} foto	{0} photos	{0} fotos	
-{0} h {1} min	{0} h {1} min	{0} h {1} min	
-{0} h {1} min in tutto	{0} h {1} min in all	{0} h {1} min en total	
-{0} min in tutto	{0} min in all	{0} min en total	
-{0} minuti	{0} minutes	{0} minutos	
-{0} ore	{0} hours	{0} horas	
-{0} ricevitori trovati: scegline uno in Dispositivo.	{0} receivers found: choose one in Device.	{0} receptores encontrados: elige uno en Dispositivo.	
-{0} sottotitoli trovati. Tocca quello che vuoi scaricare.	{0} subtitles found. Tap the one you want to download.	{0} subtítulos encontrados. Toca el que quieras descargar.	
-{0} stagioni	{0} seasons	{0} temporadas	
-{0} titoli	{0} titles	{0} títulos	
-{0} episodi   ·   {1} h {2} min in tutto	{0} episodes   ·   {1} h {2} min in all	{0} episodios   ·   {1} h {2} min en total	
-{0} episodi   ·   {1} min in tutto	{0} episodes   ·   {1} min in all	{0} episodios   ·   {1} min en total	
-È disponibile 	Available: 	Disponible: 	
-È in libreria: 	It's in the library: 	Está en la biblioteca: 	
-“Sempre” su schermi a 24 Hz crea ghosting.	“Always” on 24 Hz screens causes ghosting.	“Siempre” en pantallas de 24 Hz crea ghosting.	
-” nel Cestino	” to Trash	” a la Papelera	
-−1  controfase	−1  antiphase	−1  contrafase	
-Stagione {0}	Season {0}	Temporada {0}	
-Passo {0} di {1}	Step {0} of {1}	Paso {0} de {1}	
-Episodio {0}	Episode {0}	Episodio {0}	
-Riprendi l'episodio {0}	Resume episode {0}	Reanudar el episodio {0}	
-Guarda l'episodio {0}	Watch episode {0}	Ver el episodio {0}	
-Limita a {0}p	Limit to {0}p	Limitar a {0}p	
-Limita a {0}p (4K)	Limit to {0}p (4K)	Limitar a {0}p (4K)	
-Limita a {0}p (8K)	Limit to {0}p (8K)	Limitar a {0}p (8K)	
-Capitolo {0}	Chapter {0}	Capítulo {0}	
-Titolo {0}	Title {0}	Título {0}	
-Traccia {0}	Track {0}	Pista {0}	
-Filtro {0}	Filter {0}	Filtro {0}	
-Ritardo audio: {0} ms	Audio delay: {0} ms	Retardo de audio: {0} ms	
-Ritardo audio: +{0} ms	Audio delay: +{0} ms	Retardo de audio: +{0} ms	
-Ritardo audio: -{0} ms	Audio delay: -{0} ms	Retardo de audio: -{0} ms	
-Volume {0}%	Volume {0}%	Volumen {0}%	
+accanto all'app	next to the app	junto a la app	在应用程序旁边
+analisi ancora in corso ({0}%)	analysis still running ({0}%)	análisis aún en curso ({0}%)	分析仍在运行 ({0}%)
+bianco di riferimento	reference white	blanco de referencia	参考白色
+bilanciamento centrato	balance centred	balance centrado	以平衡为中心
+breve (3 s)	short-term (3 s)	breve (3 s)	短期（3 秒）
+contenuto 2D	2D content	contenido 2D	2D内容
+correlazione di fase	phase correlation	correlación de fase	相位相关
+correlazione stereo	stereo correlation	correlación estéreo	立体相关性
+cresta L	crest L	cresta L	波峰 L
+cresta R	crest R	cresta R	波峰R
+cresta ora	crest now	cresta ahora	现在波峰
+da debole a forte	from weak to strong	de débil a fuerte	从弱到强
+dispositivo di sistema	system device	dispositivo del sistema	系统设备
+errore sconosciuto	unknown error	error desconocido	未知错误
+es. Luci del salotto	e.g. Living room lights	p. ej. Luces del salón	例如客厅灯
+fasce di luminosità	brightness bands	franjas de luminosidad	亮度带
+film intero	whole film	película entera	整部电影
+frequenza dominante	dominant frequency	frecuencia dominante	主频
+fuori fase	out of phase	fuera de fase	异相
+gamma dinamica (stop)	dynamic range (stops)	rango dinámico (stops)	动态范围（停止）
+i colori di un normale video	the colours of a normal video	los colores de un vídeo normal	普通视频的颜色
+in corso: 	in progress: 	en curso: 	进行中： 
+livello medio	average level	nivel medio	平均水平
+luminosità tipica (nit)	typical brightness (nits)	luminosidad típica (nits)	典型亮度（尼特）
+madVR e MPC Video Renderer, con LAV Filters.	madVR and MPC Video Renderer, with LAV Filters.	madVR y MPC Video Renderer, con LAV Filters.	madVR 和 MPC 视频渲染器，带 LAV 过滤器。
+madVR in risparmio energetico	madVR in Low Power Mode	madVR en bajo consumo	madVR 处于低功耗模式
+media (nit)	average (nits)	media (nits)	平均（尼特）
+media del fotogramma	frame average	media del fotograma	帧平均
+media ora	average now	media ahora	现在平均
+media più alta (nit)	highest average (nits)	media más alta (nits)	最高平均值（尼特）
+metadato stereo: side-by-side	stereo metadata: side-by-side	metadato estéreo: side-by-side	立体元数据：并排
+metadato stereo: top/bottom	stereo metadata: top/bottom	metadato estéreo: top/bottom	立体声元数据：顶部/底部
+momentanea (0,4 s)	momentary (0.4 s)	momentánea (0,4 s)	瞬间（0.4秒）
+nel pacchetto dell'app	in the app bundle	en el paquete de la app	在应用程序包中
+nero (nit)	black (nits)	negro (nits)	黑色（尼特）
+nessun 3D	no 3D	sin 3D	没有 3D
+nome del file SBS	SBS file name	nombre de archivo SBS	SBS 文件名
+nome del file Top/Bottom	Top/Bottom file name	nombre de archivo Top/Bottom	顶部/底部文件名
+non installato (brew install yt-dlp)	not installed (brew install yt-dlp)	no instalado (brew install yt-dlp)	未安装（brew install yt-dlp）
+non raggiungibile	unreachable	no accesible	无法到达的
+non trovato: si usa mpv	not found: using mpv	no encontrado: se usa mpv	未找到：使用 mpv
+oltre P3	beyond P3	más allá de P3	超越P3
+oltre Rec.709	beyond Rec.709	más allá de Rec.709	超越 Rec.709
+oltre Rec.709, dentro P3	beyond Rec.709, within P3	más allá de Rec.709, dentro de P3	超出 Rec.709，在 P3 范围内
+parte dei colori in ciascuno spazio	share of colours in each space	parte de los colores en cada espacio	每个空间的颜色比例
+picco (nit)	peak (nits)	pico (nits)	峰值（尼特）
+picco a 	peak at 	pico a 	峰值于 
+picco del fotogramma	frame peak	pico del fotograma	帧峰值
+picco misurato (nit)	measured peak (nits)	pico medido (nits)	测量峰值（尼特）
+quasi mono	almost mono	casi mono	几乎单声道
+risoluzione web	web resolution	resolución web	网页分辨率
+rosso, verde e blu	red, green and blue	rojo, verde y azul	红、绿、蓝
+salvata nel Portachiavi	saved in the Keychain	guardada en el Llavero	保存在钥匙串中
+schermo intero	full screen	pantalla completa	全屏
+serie TV	TV shows	series	电视节目
+serie · 	series · 	serie · 	系列· 
+software (CPU)	software (CPU)	software (CPU)	软件（CPU）
+sopra 100 nit	above 100 nits	por encima de 100 nits	100 尼特以上
+stereo largo	wide stereo	estéreo amplio	宽立体声
+sì	yes	sí	是的
+tempo libero	free tempo	tempo libre	自由节奏
+tinta e saturazione	hue and saturation	tono y saturación	色调和饱和度
+tonalità	key	tonalidad	钥匙
+traccia audio	audio track	pista de audio	音轨
+uscita audio	audio output	salida de audio	音频输出
+{0} battute	{0} bars	{0} compases	{0}吧
+{0} fotogrammi: tempo, picco e media	{0} frames: time, peak and average	{0} fotogramas: tiempo, pico y media	{0} 帧：时间、峰值和平均值
+{0} brani	{0} tracks	{0} pistas	{0}轨道
+{0} brani aggiunti alla coda	{0} tracks added to the queue	{0} pistas añadidas a la cola	{0} 曲目已添加到队列中
+{0} cartelle	{0} folders	{0} carpetas	{0} 文件夹
+{0} elementi	{0} items	{0} elementos	{0} 项目
+{0} episodi	{0} episodes	{0} episodios	{0} 剧集
+{0} film	{0} films	{0} películas	{0} 电影
+{0} foto	{0} photos	{0} fotos	{0} 照片
+{0} h {1} min	{0} h {1} min	{0} h {1} min	{0} 小时 {1} 分钟
+{0} h {1} min in tutto	{0} h {1} min in all	{0} h {1} min en total	{0} h {1} 总计最小值
+{0} min in tutto	{0} min in all	{0} min en total	总计 {0} 分钟
+{0} minuti	{0} minutes	{0} minutos	{0} 分钟
+{0} ore	{0} hours	{0} horas	{0}小时
+{0} ricevitori trovati: scegline uno in Dispositivo.	{0} receivers found: choose one in Device.	{0} receptores encontrados: elige uno en Dispositivo.	找到 {0} 接收器：在设备中选择一个。
+{0} sottotitoli trovati. Tocca quello che vuoi scaricare.	{0} subtitles found. Tap the one you want to download.	{0} subtítulos encontrados. Toca el que quieras descargar.	{0} 找到字幕。点击您要下载的那个。
+{0} stagioni	{0} seasons	{0} temporadas	{0} 季节
+{0} titoli	{0} titles	{0} títulos	{0} 标题
+{0} episodi   ·   {1} h {2} min in tutto	{0} episodes   ·   {1} h {2} min in all	{0} episodios   ·   {1} h {2} min en total	{0} 集数 · {1} 总共 h {2} 分钟
+{0} episodi   ·   {1} min in tutto	{0} episodes   ·   {1} min in all	{0} episodios   ·   {1} min en total	{0} 集数 · {1} 总共分钟
+È disponibile 	Available: 	Disponible: 	可用： 
+È in libreria: 	It's in the library: 	Está en la biblioteca: 	它在图书馆里： 
+“Sempre” su schermi a 24 Hz crea ghosting.	“Always” on 24 Hz screens causes ghosting.	“Siempre” en pantallas de 24 Hz crea ghosting.	24 Hz 屏幕上的“始终”会导致重影。
+” nel Cestino	” to Trash	” a la Papelera	” 到垃圾箱
+−1  controfase	−1  antiphase	−1  contrafase	−1 反相
+Stagione {0}	Season {0}	Temporada {0}	季节 {0}
+Passo {0} di {1}	Step {0} of {1}	Paso {0} de {1}	{1} 的步骤 {0}
+Episodio {0}	Episode {0}	Episodio {0}	情节 {0}
+Riprendi l'episodio {0}	Resume episode {0}	Reanudar el episodio {0}	恢复剧集 {0}
+Guarda l'episodio {0}	Watch episode {0}	Ver el episodio {0}	观看剧集 {0}
+Limita a {0}p	Limit to {0}p	Limitar a {0}p	限制为 {0}p
+Limita a {0}p (4K)	Limit to {0}p (4K)	Limitar a {0}p (4K)	限制为 {0}p (4K)
+Limita a {0}p (8K)	Limit to {0}p (8K)	Limitar a {0}p (8K)	限制为 {0}p (8K)
+Capitolo {0}	Chapter {0}	Capítulo {0}	第{0}章
+Titolo {0}	Title {0}	Título {0}	标题 {0}
+Traccia {0}	Track {0}	Pista {0}	轨道{0}
+Filtro {0}	Filter {0}	Filtro {0}	过滤器 {0}
+Ritardo audio: {0} ms	Audio delay: {0} ms	Retardo de audio: {0} ms	音频延迟：{0} 毫秒
+Ritardo audio: +{0} ms	Audio delay: +{0} ms	Retardo de audio: +{0} ms	音频延迟：+{0} ms
+Ritardo audio: -{0} ms	Audio delay: -{0} ms	Retardo de audio: -{0} ms	音频延迟：-{0} 毫秒
+Volume {0}%	Volume {0}%	Volumen {0}%	体积{0}%
 Home	Home	Inicio	首页
 Video	Video	Vídeo	视频
 Playlist	Playlists	Listas	播放列表
-Opzioni	Options	Opciones	
-Cerca nella libreria	Search the library	Buscar en la biblioteca	
-Ordina	Sort	Ordenar	
-Ordina per	Sort by	Ordenar por	
-Titolo A–Z	Title A–Z	Título A–Z	
-Data di aggiunta	Date added	Fecha de adición	
+Opzioni	Options	Opciones	选项
+Cerca nella libreria	Search the library	Buscar en la biblioteca	搜索图书馆
+Ordina	Sort	Ordenar	排序
+Ordina per	Sort by	Ordenar por	排序依据
+Titolo A–Z	Title A–Z	Título A–Z	标题 A-Z
+Data di aggiunta	Date added	Fecha de adición	添加日期
 Ultime aggiunte	Recently added	Últimos añadidos	最近添加
-Il testo si cerca per i brani sul Mac.	Lyrics are searched for tracks on the Mac.	La letra se busca para las pistas del Mac.	
-Nessun testo per questo brano.	No lyrics for this track.	No hay letra para esta pista.	
-L'aggiornamento si scarica, si controlla e Cinecore si riapre da solo.	The update downloads, is checked, and Cinecore reopens on its own.	La actualización se descarga, se comprueba y Cinecore se vuelve a abrir solo.	
-Va bene anche 80 (minuti), 1h20, 50% o +5m.	80 (minutes), 1h20, 50% or +5m also work.	También vale 80 (minutos), 1h20, 50% o +5m.	
-.srt, .ass e simili accanto al video.	.srt, .ass and similar next to the video.	.srt, .ass y similares junto al vídeo.	
-All’apertura la sala a tutto schermo invece della libreria (Altro › Spotlight).	At launch the full-screen theatre instead of the library (More › Spotlight).	Al abrir, la sala a pantalla completa en lugar de la biblioteca (Más › Spotlight).	
-Spotlight all’avvio	Spotlight at launch	Spotlight al iniciar	
-Apro il film…	Opening the film…	Abriendo la película…	
-Azzera statistiche	Reset statistics	Restablecer estadísticas	
-DLNA Browse non riuscito.	DLNA browse failed.	Error al explorar DLNA.	
-Disco esterno	External drive	Disco externo	
-Disponibile solo per le foto salvate sul Mac	Only available for photos stored on the Mac	Solo disponible para fotos guardadas en el Mac	
+Il testo si cerca per i brani sul Mac.	Lyrics are searched for tracks on the Mac.	La letra se busca para las pistas del Mac.	在 Mac 上搜索歌词以查找曲目。
+Nessun testo per questo brano.	No lyrics for this track.	No hay letra para esta pista.	这首歌没有歌词。
+L'aggiornamento si scarica, si controlla e Cinecore si riapre da solo.	The update downloads, is checked, and Cinecore reopens on its own.	La actualización se descarga, se comprueba y Cinecore se vuelve a abrir solo.	下载更新并进行检查，然后 Cinecore 自行重新打开。
+Va bene anche 80 (minuti), 1h20, 50% o +5m.	80 (minutes), 1h20, 50% or +5m also work.	También vale 80 (minutos), 1h20, 50% o +5m.	80（分钟）、1h20、50% 或 +5m 也可以。
+.srt, .ass e simili accanto al video.	.srt, .ass and similar next to the video.	.srt, .ass y similares junto al vídeo.	.srt、.ass 以及视频旁边的类似文件。
+All’apertura la sala a tutto schermo invece della libreria (Altro › Spotlight).	At launch the full-screen theatre instead of the library (More › Spotlight).	Al abrir, la sala a pantalla completa en lugar de la biblioteca (Más › Spotlight).	推出时，全屏影院取代了图书馆（更多 › 聚光灯）。
+Spotlight all’avvio	Spotlight at launch	Spotlight al iniciar	发布会上的焦点
+Apro il film…	Opening the film…	Abriendo la película…	影片开场……
+Azzera statistiche	Reset statistics	Restablecer estadísticas	重置统计数据
+DLNA Browse non riuscito.	DLNA browse failed.	Error al explorar DLNA.	DLNA 浏览失败。
+Disco esterno	External drive	Disco externo	外部驱动器
+Disponibile solo per le foto salvate sul Mac	Only available for photos stored on the Mac	Solo disponible para fotos guardadas en el Mac	仅适用于 Mac 上存储的照片
 Episodio dopo	Next episode	Episodio siguiente	下一集
-Jellyfin o Emby	Jellyfin or Emby	Jellyfin o Emby	
-Motore video	Video engine	Motor de vídeo	
-Novità di prova: correzioni e miglioramenti.	Test release notes: fixes and improvements.	Novedades de prueba: correcciones y mejoras.	
-Prima della cartella	Before the folder	Antes de la carpeta	
-Ridimensionamento fine	Fine resizing	Redimensionado fino	
-Risultati per «	Results for «	Resultados para «	
-Scegli demo	Choose demo	Elegir demo	
-Scegli un server	Choose a server	Elige un servidor	
+Jellyfin o Emby	Jellyfin or Emby	Jellyfin o Emby	Jellyfin 或 Emby
+Motore video	Video engine	Motor de vídeo	视频引擎
+Novità di prova: correzioni e miglioramenti.	Test release notes: fixes and improvements.	Novedades de prueba: correcciones y mejoras.	测试发行说明：修复和改进。
+Prima della cartella	Before the folder	Antes de la carpeta	文件夹之前
+Ridimensionamento fine	Fine resizing	Redimensionado fino	精细调整大小
+Risultati per «	Results for «	Resultados para «	搜索结果 «
+Scegli demo	Choose demo	Elegir demo	选择演示
+Scegli un server	Choose a server	Elige un servidor	选择服务器
 Server non trovato	Server not found	Servidor no encontrado	未找到服务器
-Sfondo del film (TMDb)	Film backdrop (TMDb)	Fondo de la película (TMDb)	
-Statistiche madVR	madVR statistics	Estadísticas de madVR	
-Statistiche mpv	mpv statistics	Estadísticas de mpv	
-Tone mapping con uscita HDR	Tone mapping with HDR output	Tone mapping con salida HDR	
-Verifica metadati	Check metadata	Comprobar metadatos	
-YouTube, un altro sito video o un flusso diretto (.m3u8, .mp4…).	YouTube, another video site or a direct stream (.m3u8, .mp4…).	YouTube, otro sitio de vídeo o un flujo directo (.m3u8, .mp4…).	
-apertura non riuscita	opening failed	error al abrir	
-Player: 	Player: 	Reproductor: 	
+Sfondo del film (TMDb)	Film backdrop (TMDb)	Fondo de la película (TMDb)	电影背景 (TMDb)
+Statistiche madVR	madVR statistics	Estadísticas de madVR	madVR统计
+Statistiche mpv	mpv statistics	Estadísticas de mpv	mpv统计
+Tone mapping con uscita HDR	Tone mapping with HDR output	Tone mapping con salida HDR	使用 HDR 输出进行色调映射
+Verifica metadati	Check metadata	Comprobar metadatos	检查元数据
+YouTube, un altro sito video o un flusso diretto (.m3u8, .mp4…).	YouTube, another video site or a direct stream (.m3u8, .mp4…).	YouTube, otro sitio de vídeo o un flujo directo (.m3u8, .mp4…).	YouTube、另一个视频网站或直接流（.m3u8、.mp4…）。
+apertura non riuscita	opening failed	error al abrir	打开失败
+Player: 	Player: 	Reproductor: 	玩家： 
 Player	Player	Reproductor	播放器
-Componenti avanzati: 	Advanced components: 	Componentes avanzados: 	
-Allinea una traccia al film, a mano o trovando il ritardo da solo.	Align a track to the film, by hand or by finding the delay automatically.	Alinea una pista con la película, a mano o encontrando el retardo solo.	
-Cast e troupe	Cast & crew	Reparto y equipo	
-Oltre il 100% non è disponibile con questa sorgente	Above 100% is not available with this source	Por encima del 100% no está disponible con esta fuente	
-HDR: 3DLUT in SDR via madVR	HDR: 3DLUT to SDR via madVR	HDR: 3DLUT a SDR vía madVR	
-HDR → SDR con 3DLUT	HDR → SDR via 3DLUT	HDR → SDR con 3DLUT	
-Equalizzatore spento: la curva è solo un'anteprima.	Equalizer off: the curve is only a preview.	Ecualizador apagado: la curva es solo una vista previa.	
-Boost massimo +{0} dB · protezione disattivata: possibile clipping.	Max boost +{0} dB · protection off: clipping possible.	Realce máximo +{0} dB · protección desactivada: posible saturación.	
-Margine automatico −{0} dB: nessun campione oltre il soffitto.	Automatic headroom −{0} dB: no sample above the ceiling.	Margen automático −{0} dB: ninguna muestra por encima del techo.	
-Nessun boost: il livello resta invariato.	No boost: level unchanged.	Sin realce: el nivel no cambia.	
-Doppio clic per aggiungere una banda, rotella per il Q.	Double-click to add a band, wheel for Q.	Doble clic para añadir una banda, rueda para el Q.	
-Attiva Automix	Enable Automix	Activar Automix	
-Disattiva Automix	Disable Automix	Desactivar Automix	
-Mix manuale…	Manual mix…	Mezcla manual…	
-Anteprima	Preview	Vista previa	
+Componenti avanzati: 	Advanced components: 	Componentes avanzados: 	高级组件： 
+Allinea una traccia al film, a mano o trovando il ritardo da solo.	Align a track to the film, by hand or by finding the delay automatically.	Alinea una pista con la película, a mano o encontrando el retardo solo.	手动或通过自动查找延迟将轨道与影片对齐。
+Cast e troupe	Cast & crew	Reparto y equipo	演员及工作人员
+Oltre il 100% non è disponibile con questa sorgente	Above 100% is not available with this source	Por encima del 100% no está disponible con esta fuente	超过 100% i 不适用于此源
+HDR: 3DLUT in SDR via madVR	HDR: 3DLUT to SDR via madVR	HDR: 3DLUT a SDR vía madVR	HDR：3DLUT 通过 madVR 到 SDR
+HDR → SDR con 3DLUT	HDR → SDR via 3DLUT	HDR → SDR con 3DLUT	HDR → SDR 通过 3DLUT
+Equalizzatore spento: la curva è solo un'anteprima.	Equalizer off: the curve is only a preview.	Ecualizador apagado: la curva es solo una vista previa.	均衡器关闭：曲线只是预览。
+Boost massimo +{0} dB · protezione disattivata: possibile clipping.	Max boost +{0} dB · protection off: clipping possible.	Realce máximo +{0} dB · protección desactivada: posible saturación.	最大增强 +{0} dB · 保护关闭：可能削波。
+Margine automatico −{0} dB: nessun campione oltre il soffitto.	Automatic headroom −{0} dB: no sample above the ceiling.	Margen automático −{0} dB: ninguna muestra por encima del techo.	自动余量 −{0} dB：天花板上方没有样本。
+Nessun boost: il livello resta invariato.	No boost: level unchanged.	Sin realce: el nivel no cambia.	无提升：等级不变。
+Doppio clic per aggiungere una banda, rotella per il Q.	Double-click to add a band, wheel for Q.	Doble clic para añadir una banda, rueda para el Q.	双击添加乐队，滚轮添加 Q。
+Attiva Automix	Enable Automix	Activar Automix	启用自动混音
+Disattiva Automix	Disable Automix	Desactivar Automix	禁用自动混音
+Mix manuale…	Manual mix…	Mezcla manual…	手动混合…
+Anteprima	Preview	Vista previa	预览
 Velocità	Speed	Velocidad	速度
-Nessun consiglio per questo artista	No recommendations for this artist	No hay recomendaciones para este artista	
-Il server offre una sola versione	The server offers one version	El servidor ofrece una sola versión	
-Versione alternativa	Alternative version	Versión alternativa	
-Homebrew richiesto	Homebrew required	Se requiere Homebrew	
-Homebrew al riavvio	Homebrew after restart	Homebrew al reiniciar	
-Riavvia Cinecore per usare la nuova versione.	Restart Cinecore to use the new version.	Reinicia Cinecore para usar la nueva versión.	
-Componente non trovato dopo l’installazione	Component missing after installation	No se encontró el componente tras la instalación	
-Impossibile leggere le versioni	Couldn't read the versions	No se pudieron leer las versiones	
-Versione non disponibile	Version unavailable	Versión no disponible	
-Controllo non riuscito	Check failed	No se pudo comprobar	
-Aggiornamento in corso…	Updating…	Actualizando…	
-Controllo in corso…	Checking…	Comprobando…	
-Disponibile {s}	{s} available	{s} disponible	
-Fotogrammi al secondo	Frames per second	Fotogramas por segundo	
-Fotogrammi presentati	Frames presented	Fotogramas presentados	
-Scarto di sincronizzazione	Sync offset	Desfase de sincronización	
-CPU del renderer	Renderer CPU	CPU del renderizador	
-{0} album	{0} albums	{0} álbumes	
-{0} min	{0} min	{0} min	
-{0} h	{0} h	{0} h	
-{0}h {1}m rimanenti	{0}h {1}m left	quedan {0} h {1} min	
-{0}m rimanenti	{0}m left	quedan {0} min	
-{0} di {1}	{0} of {1}	{0} de {1}	
-gennaio	January	enero	
-febbraio	February	febrero	
-marzo	March	marzo	
-aprile	April	abril	
-maggio	May	mayo	
-giugno	June	junio	
-luglio	July	julio	
+Nessun consiglio per questo artista	No recommendations for this artist	No hay recomendaciones para este artista	没有对该艺术家的推荐
+Il server offre una sola versione	The server offers one version	El servidor ofrece una sola versión	服务器提供一个版本
+Versione alternativa	Alternative version	Versión alternativa	替代版本
+Homebrew richiesto	Homebrew required	Se requiere Homebrew	需要自制软件
+Homebrew al riavvio	Homebrew after restart	Homebrew al reiniciar	重启后自制
+Riavvia Cinecore per usare la nuova versione.	Restart Cinecore to use the new version.	Reinicia Cinecore para usar la nueva versión.	重启Cinecore即可使用新版本。
+Componente non trovato dopo l’installazione	Component missing after installation	No se encontró el componente tras la instalación	安装后缺少组件
+Impossibile leggere le versioni	Couldn't read the versions	No se pudieron leer las versiones	无法读取版本
+Versione non disponibile	Version unavailable	Versión no disponible	版本不可用
+Controllo non riuscito	Check failed	No se pudo comprobar	检查失败
+Aggiornamento in corso…	Updating…	Actualizando…	正在更新…
+Controllo in corso…	Checking…	Comprobando…	正在检查…
+Disponibile {s}	{s} available	{s} disponible	{s} 可用
+Fotogrammi al secondo	Frames per second	Fotogramas por segundo	每秒帧数
+Fotogrammi presentati	Frames presented	Fotogramas presentados	呈现的框架
+Scarto di sincronizzazione	Sync offset	Desfase de sincronización	同步偏移
+CPU del renderer	Renderer CPU	CPU del renderizador	渲染器CPU
+{0} album	{0} albums	{0} álbumes	{0}专辑
+{0} min	{0} min	{0} min	{0} 分钟
+{0} h	{0} h	{0} h	{0} 小时
+{0}h {1}m rimanenti	{0}h {1}m left	quedan {0} h {1} min	{0}h {1}m 左
+{0}m rimanenti	{0}m left	quedan {0} min	{0}m 左
+{0} di {1}	{0} of {1}	{0} de {1}	{0} 之 {1}
+gennaio	January	enero	一月
+febbraio	February	febrero	二月
+marzo	March	marzo	三月
+aprile	April	abril	四月
+maggio	May	mayo	五月
+giugno	June	junio	六月
+luglio	July	julio	七月
 agosto	August	agosto	八月
-settembre	September	septiembre	
-ottobre	October	octubre	
-novembre	November	noviembre	
-dicembre	December	diciembre	
-In libreria	In library	En la biblioteca	
-Azione	Action	Acción	
-Avventura	Adventure	Aventura	
-Animazione	Animation	Animación	
-Commedia	Comedy	Comedia	
-Crime	Crime	Crimen	
-Documentario	Documentary	Documental	
-Dramma	Drama	Drama	
-Famiglia	Family	Familia	
-Fantasy	Fantasy	Fantasía	
+settembre	September	septiembre	九月
+ottobre	October	octubre	十月
+novembre	November	noviembre	十一月
+dicembre	December	diciembre	十二月
+In libreria	In library	En la biblioteca	在图书馆
+Azione	Action	Acción	行动
+Avventura	Adventure	Aventura	冒险
+Animazione	Animation	Animación	动画
+Commedia	Comedy	Comedia	喜剧
+Crime	Crime	Crimen	犯罪
+Documentario	Documentary	Documental	纪录片
+Dramma	Drama	Drama	戏剧
+Famiglia	Family	Familia	家庭
+Fantasy	Fantasy	Fantasía	奇幻
 Storia	History	Historia	历史记录
-Horror	Horror	Terror	
-Mistero	Mystery	Misterio	
-Romance	Romance	Romance	
-Fantascienza	Science fiction	Ciencia ficción	
-Thriller	Thriller	Suspense	
-Guerra	War	Bélica	
-Western	Western	Western	
-Analisi HDR e SDR…	HDR and SDR analysis…	Análisis HDR y SDR…	
-Apri playlist (.wpl)…	Open playlist (.wpl)…	Abrir lista (.wpl)…	
+Horror	Horror	Terror	恐怖
+Mistero	Mystery	Misterio	神秘
+Romance	Romance	Romance	浪漫
+Fantascienza	Science fiction	Ciencia ficción	科幻小说
+Thriller	Thriller	Suspense	惊悚片
+Guerra	War	Bélica	战争
+Western	Western	Western	西式
+Analisi HDR e SDR…	HDR and SDR analysis…	Análisis HDR y SDR…	HDR 和 SDR 分析…
+Apri playlist (.wpl)…	Open playlist (.wpl)…	Abrir lista (.wpl)…	打开播放列表 (.wpl)…
 Attivi	On	Activados	开启
 Disattivati	Off	Desactivados	关闭
-Attivi solo nella copia installata con il setup.	Only active in the copy installed with the setup.	Activos solo en la copia instalada con el instalador.	
+Attivi solo nella copia installata con il setup.	Only active in the copy installed with the setup.	Activos solo en la copia instalada con el instalador.	仅在随安装程序一起安装的副本中有效。
 Aggiornato	Up to date	Actualizado	已是最新版本
-Aggiornamenti automatici	Automatic updates	Actualizaciones automáticas	
-Tonalità	Key	Tonalidad	
+Aggiornamenti automatici	Automatic updates	Actualizaciones automáticas	自动更新
+Tonalità	Key	Tonalidad	钥匙
 Ingresso	Input	Entrada	输入
-Ultima posizione	Last position	Última posición	
-Schermo all’avvio	Screen at startup	Pantalla al iniciar	
-Sempre lo stesso schermo, quello dove c’è il mouse o l’ultima posizione.	Always the same screen, the one with the mouse, or the last position.	Siempre la misma pantalla, la del ratón o la última posición.	
-Il player si apre senza finestra, sullo schermo scelto qui sotto.	The player opens without a window, on the screen chosen below.	El reproductor se abre sin ventana, en la pantalla elegida abajo.	
-Versione MPV	MPV version	Versión de MPV	
-Componenti: {s}	Components: {s}	Componentes: {s}	
-Aggiungi ai preferiti (F)	Add to favourites (F)	Añadir a favoritos (F)	
-Togli dai preferiti (F)	Remove from favourites (F)	Quitar de favoritos (F)	
-Ferma la presentazione (Spazio)	Stop the slideshow (Space)	Detener la presentación (Espacio)	
-Avvia la presentazione (Spazio)	Start the slideshow (Space)	Iniciar la presentación (Espacio)	
-100% = originale.	100% = original.	100% = original.	
-Vale dal prossimo avvio del player.	Applies from the next start of the player.	Se aplica a partir del próximo inicio del reproductor.	
-MaxCLL non dichiarato: il tone mapping deve indovinare il picco	MaxCLL not declared: tone mapping has to guess the peak	MaxCLL no declarado: el mapeo de tonos debe adivinar el pico	
-Video non disponibile: {s}	Video unavailable: {s}	Vídeo no disponible: {s}	
-Incluso nell’app	Included in the app	Incluido en la app	
-Installato nel sistema	Installed on the system	Instalado en el sistema	
-NGU Standard · massimo	NGU Standard · maximum	NGU Standard · máximo	
-massimo	maximum	máximo	
-IP del ricevitore o URL UPnP. Porta vuota = automatica.	Receiver IP or UPnP URL. Empty port = automatic.	IP del receptor o URL UPnP. Puerto vacío = automático.	
-yt-dlp, madVR, MPC Video Renderer, LAV Filters, mpv e FFmpeg: versioni e aggiornamenti.	yt-dlp, madVR, MPC Video Renderer, LAV Filters, mpv and FFmpeg: versions and updates.	yt-dlp, madVR, MPC Video Renderer, LAV Filters, mpv y FFmpeg: versiones y actualizaciones.	
-Adatta alla finestra (0)	Fit to window (0)	Ajustar a la ventana (0)	
-Aggiunta ai preferiti	Added to favourites	Añadida a favoritos	
-Tolta dai preferiti	Removed from favourites	Quitada de favoritos	
-Annulla l’ultima modifica (⌘Z)	Undo the last change (⌘Z)	Deshacer el último cambio (⌘Z)	
-Ripeti (⇧⌘Z)	Redo (⇧⌘Z)	Rehacer (⇧⌘Z)	
-Apri in Mappe	Open in Maps	Abrir en Mapas	
-Apro la foto…	Opening the photo…	Abriendo la foto…	
-Argento	Silver	Plata	
-Brillantezza	Brilliance	Brillantez	
-Calore	Warmth	Calidez	
-Chiudi (Esc)	Close (Esc)	Cerrar (Esc)	
-Cinema	Cinema	Cine	
-Condividi	Share	Compartir	
-Continua a modificare	Keep editing	Seguir editando	
-Definizione	Definition	Definición	
-Disegna	Draw	Dibujar	
-Drammatico	Dramatic	Dramático	
-Drammatico caldo	Dramatic warm	Dramático cálido	
-Drammatico freddo	Dramatic cool	Dramático frío	
-Esposizione	Exposure	Exposición	
-Foto precedente (←)	Previous photo (←)	Foto anterior (←)	
-Foto successiva (→)	Next photo (→)	Foto siguiente (→)	
-Gomma	Eraser	Goma	
-Imposta come sfondo della scrivania	Set as desktop background	Usar como fondo de escritorio	
-Sfondo della scrivania cambiato	Desktop background changed	Fondo de escritorio cambiado	
-Non è stato possibile cambiare lo sfondo	Couldn't change the background	No se pudo cambiar el fondo	
-Informazioni (I)	Info (I)	Información (I)	
-Ingrandisci (+)	Zoom in (+)	Ampliar (+)	
-Riduci (−)	Zoom out (−)	Reducir (−)	
+Ultima posizione	Last position	Última posición	最后位置
+Schermo all’avvio	Screen at startup	Pantalla al iniciar	启动时的屏幕
+Sempre lo stesso schermo, quello dove c’è il mouse o l’ultima posizione.	Always the same screen, the one with the mouse, or the last position.	Siempre la misma pantalla, la del ratón o la última posición.	始终相同的屏幕，使用鼠标的屏幕或最后一个位置。
+Il player si apre senza finestra, sullo schermo scelto qui sotto.	The player opens without a window, on the screen chosen below.	El reproductor se abre sin ventana, en la pantalla elegida abajo.	播放器在没有窗口的情况下打开，在下面选择的屏幕上。
+Versione MPV	MPV version	Versión de MPV	MPV版
+Componenti: {s}	Components: {s}	Componentes: {s}	元件：{s}
+Aggiungi ai preferiti (F)	Add to favourites (F)	Añadir a favoritos (F)	添加到收藏夹 (F)
+Togli dai preferiti (F)	Remove from favourites (F)	Quitar de favoritos (F)	从收藏夹中删除 (F)
+Ferma la presentazione (Spazio)	Stop the slideshow (Space)	Detener la presentación (Espacio)	停止幻灯片放映（空格键）
+Avvia la presentazione (Spazio)	Start the slideshow (Space)	Iniciar la presentación (Espacio)	开始幻灯片放映（空格）
+100% = originale.	100% = original.	100% = original.	100% = 原始。
+Vale dal prossimo avvio del player.	Applies from the next start of the player.	Se aplica a partir del próximo inicio del reproductor.	从玩家下次开始时适用。
+MaxCLL non dichiarato: il tone mapping deve indovinare il picco	MaxCLL not declared: tone mapping has to guess the peak	MaxCLL no declarado: el mapeo de tonos debe adivinar el pico	MaxCLL 未声明：色调映射必须猜测峰值
+Video non disponibile: {s}	Video unavailable: {s}	Vídeo no disponible: {s}	视频不可用：{s}
+Incluso nell’app	Included in the app	Incluido en la app	包含在应用程序中
+Installato nel sistema	Installed on the system	Instalado en el sistema	安装在系统上
+NGU Standard · massimo	NGU Standard · maximum	NGU Standard · máximo	NGU 标准 · 最大
+massimo	maximum	máximo	最大
+IP del ricevitore o URL UPnP. Porta vuota = automatica.	Receiver IP or UPnP URL. Empty port = automatic.	IP del receptor o URL UPnP. Puerto vacío = automático.	接收者 IP 或 UPnP URL。空端口 = 自动。
+yt-dlp, madVR, MPC Video Renderer, LAV Filters, mpv e FFmpeg: versioni e aggiornamenti.	yt-dlp, madVR, MPC Video Renderer, LAV Filters, mpv and FFmpeg: versions and updates.	yt-dlp, madVR, MPC Video Renderer, LAV Filters, mpv y FFmpeg: versiones y actualizaciones.	yt-dlp、madVR、MPC 视频渲染器、LAV 过滤器、mpv 和 FFmpeg：版本和更新。
+Adatta alla finestra (0)	Fit to window (0)	Ajustar a la ventana (0)	适合窗户 (0)
+Aggiunta ai preferiti	Added to favourites	Añadida a favoritos	已添加至收藏夹
+Tolta dai preferiti	Removed from favourites	Quitada de favoritos	已从收藏夹中删除
+Annulla l’ultima modifica (⌘Z)	Undo the last change (⌘Z)	Deshacer el último cambio (⌘Z)	撤消上次更改 (⌘Z)
+Ripeti (⇧⌘Z)	Redo (⇧⌘Z)	Rehacer (⇧⌘Z)	重做 (⇧⌘Z)
+Apri in Mappe	Open in Maps	Abrir en Mapas	在地图中打开
+Apro la foto…	Opening the photo…	Abriendo la foto…	打开照片…
+Argento	Silver	Plata	银牌
+Brillantezza	Brilliance	Brillantez	辉煌
+Calore	Warmth	Calidez	温暖
+Chiudi (Esc)	Close (Esc)	Cerrar (Esc)	关闭（Esc）
+Cinema	Cinema	Cine	电影院
+Condividi	Share	Compartir	分享
+Continua a modificare	Keep editing	Seguir editando	继续编辑
+Definizione	Definition	Definición	定义
+Disegna	Draw	Dibujar	抽奖
+Drammatico	Dramatic	Dramático	戏剧性的
+Drammatico caldo	Dramatic warm	Dramático cálido	戏剧性的温暖
+Drammatico freddo	Dramatic cool	Dramático frío	戏剧性的酷
+Esposizione	Exposure	Exposición	曝光
+Foto precedente (←)	Previous photo (←)	Foto anterior (←)	上一张照片 (←)
+Foto successiva (→)	Next photo (→)	Foto siguiente (→)	下一张照片 (→)
+Gomma	Eraser	Goma	橡皮擦
+Imposta come sfondo della scrivania	Set as desktop background	Usar como fondo de escritorio	设置为桌面背景
+Sfondo della scrivania cambiato	Desktop background changed	Fondo de escritorio cambiado	桌面背景已更改
+Non è stato possibile cambiare lo sfondo	Couldn't change the background	No se pudo cambiar el fondo	无法更改背景
+Informazioni (I)	Info (I)	Información (I)	信息（一）
+Ingrandisci (+)	Zoom in (+)	Ampliar (+)	放大 (+)
+Riduci (−)	Zoom out (−)	Reducir (−)	缩小 (−)
 Luce	Light	Luz	浅色
-Luci	Highlights	Luces	
-Ombre	Shadows	Sombras	
-Migliora automaticamente: corregge solo ciò che serve	Auto enhance: fixes only what's needed	Mejora automática: corrige solo lo necesario	
+Luci	Highlights	Luces	亮点
+Ombre	Shadows	Sombras	阴影
+Migliora automaticamente: corregge solo ciò che serve	Auto enhance: fixes only what's needed	Mejora automática: corrige solo lo necesario	自动增强：仅修复需要的内容
 Modifica	Edit	Editar	编辑
-Modifica (E)	Edit (E)	Editar (E)	
+Modifica (E)	Edit (E)	Editar (E)	编辑（E）
 Nitidezza	Sharpness	Nitidez	锐度
-Noir	Noir	Noir	
-Notte	Night	Noche	
-Non riesco ad aprire la foto	Can't open the photo	No puedo abrir la foto	
-Pellicola	Film	Película	
-Pixela una zona	Pixelate an area	Pixelar una zona	
-Presentazione (Spazio)	Slideshow (Space)	Presentación (Espacio)	
-Punto di nero	Black point	Punto negro	
-Regola	Adjust	Ajustar	
-Regola luce e colore	Adjust light and colour	Ajustar luz y color	
-Rifletti	Flip	Voltear	
-Rifletti (H)	Flip (H)	Voltear (H)	
+Noir	Noir	Noir	黑色
+Notte	Night	Noche	夜晚
+Non riesco ad aprire la foto	Can't open the photo	No puedo abrir la foto	无法打开照片
+Pellicola	Film	Película	电影
+Pixela una zona	Pixelate an area	Pixelar una zona	像素化一个区域
+Presentazione (Spazio)	Slideshow (Space)	Presentación (Espacio)	幻灯片（空间）
+Punto di nero	Black point	Punto negro	黑点
+Regola	Adjust	Ajustar	调整
+Regola luce e colore	Adjust light and colour	Ajustar luz y color	调整光线和颜色
+Rifletti	Flip	Voltear	翻转
+Rifletti (H)	Flip (H)	Voltear (H)	翻转 (H)
 Ritaglia	Crop	Recortar	裁剪
-Ruota a destra (R)	Rotate right (R)	Girar a la derecha (R)	
-Ruota a sinistra	Rotate left	Girar a la izquierda	
-Ruota a sinistra (⇧R)	Rotate left (⇧R)	Girar a la izquierda (⇧R)	
-Salva una copia	Save a copy	Guardar una copia	
-Salvare le modifiche?	Save the changes?	¿Guardar los cambios?	
-Sbiadito	Faded	Desvaído	
-Scarta modifiche	Discard changes	Descartar cambios	
-Scattata il	Taken on	Tomada el	
-Sposta nel Cestino (⌫)	Move to Trash (⌫)	Mover a la papelera (⌫)	
-Sposta nel Cestino “	Move to Trash “	Mover a la papelera “	
-Tinta	Tint	Tono	
-Torna alla foto intera	Back to the whole photo	Volver a la foto completa	
-Trascina gli angoli per ritagliare	Drag the corners to crop	Arrastra las esquinas para recortar	
-Trascina per regolare, doppio clic per tornare a zero	Drag to adjust, double-click to reset	Arrastra para ajustar, doble clic para volver a cero	
-Viene salvata una copia accanto all’originale, che resta com’è.	A copy is saved next to the original, which stays as it is.	Se guarda una copia junto al original, que queda como está.	
-Vignettatura	Vignette	Viñeta	
-Vivace	Vivid	Vívido	
-Vivace caldo	Vivid warm	Vívido cálido	
-Vivace freddo	Vivid cool	Vívido frío	
-Vividezza	Vibrance	Intensidad	
+Ruota a destra (R)	Rotate right (R)	Girar a la derecha (R)	向右旋转 (R)
+Ruota a sinistra	Rotate left	Girar a la izquierda	向左旋转
+Ruota a sinistra (⇧R)	Rotate left (⇧R)	Girar a la izquierda (⇧R)	向左旋转 (⇧R)
+Salva una copia	Save a copy	Guardar una copia	保存副本
+Salvare le modifiche?	Save the changes?	¿Guardar los cambios?	保存更改吗？
+Sbiadito	Faded	Desvaído	褪色
+Scarta modifiche	Discard changes	Descartar cambios	放弃更改
+Scattata il	Taken on	Tomada el	拍摄于
+Sposta nel Cestino (⌫)	Move to Trash (⌫)	Mover a la papelera (⌫)	移至垃圾箱 (⌫)
+Sposta nel Cestino “	Move to Trash “	Mover a la papelera “	移至垃圾箱“
+Tinta	Tint	Tono	色调
+Torna alla foto intera	Back to the whole photo	Volver a la foto completa	回到整张照片
+Trascina gli angoli per ritagliare	Drag the corners to crop	Arrastra las esquinas para recortar	拖动角点进行裁剪
+Trascina per regolare, doppio clic per tornare a zero	Drag to adjust, double-click to reset	Arrastra para ajustar, doble clic para volver a cero	拖动调整，双击重置
+Viene salvata una copia accanto all’originale, che resta com’è.	A copy is saved next to the original, which stays as it is.	Se guarda una copia junto al original, que queda como está.	副本保存在原件旁边，保持原样。
+Vignettatura	Vignette	Viñeta	小插图
+Vivace	Vivid	Vívido	生动
+Vivace caldo	Vivid warm	Vívido cálido	生动温暖
+Vivace freddo	Vivid cool	Vívido frío	生动酷炫
+Vividezza	Vibrance	Intensidad	活力
 Apri Cinecore all’avvio di Windows	Start Cinecore with Windows	Iniciar Cinecore con Windows	随 Windows 启动 Cinecore
-Scegli libreria locale o server di rete.	Choose a local library or a network server.	Elige una biblioteca local o un servidor de red.	
-Sinossi TMDb non ancora disponibile per questo titolo.	TMDb synopsis not yet available for this title.	Sinopsis de TMDb aún no disponible para este título.	
-Parti con la coda piena	Start with a full queue	Empezar con la cola llena	
-Il film parte quando madVR ha già pronti i fotogrammi: niente fotogrammi persi all’avvio.	Playback starts once madVR has frames ready: no dropped frames at startup.	La película empieza cuando madVR ya tiene los fotogramas listos: sin fotogramas perdidos al inicio.	
-Anche dopo un salto	After seeking too	También después de un salto	
-Sposta il player	Move the player	Mover el reproductor	
-Adesso, su un altro schermo (anche a schermo intero).	Now, to another screen (full screen too).	Ahora, a otra pantalla (también a pantalla completa).	
+Scegli libreria locale o server di rete.	Choose a local library or a network server.	Elige una biblioteca local o un servidor de red.	选择本地图书馆或网络服务器。
+Sinossi TMDb non ancora disponibile per questo titolo.	TMDb synopsis not yet available for this title.	Sinopsis de TMDb aún no disponible para este título.	TMDb 尚未提供此标题的概要。
+Parti con la coda piena	Start with a full queue	Empezar con la cola llena	从满队列开始
+Il film parte quando madVR ha già pronti i fotogrammi: niente fotogrammi persi all’avvio.	Playback starts once madVR has frames ready: no dropped frames at startup.	La película empieza cuando madVR ya tiene los fotogramas listos: sin fotogramas perdidos al inicio.	一旦 madVR 准备好帧，就开始播放：启动时不会丢帧。
+Anche dopo un salto	After seeking too	También después de un salto	寻求之后也
+Sposta il player	Move the player	Mover el reproductor	移动播放器
+Adesso, su un altro schermo (anche a schermo intero).	Now, to another screen (full screen too).	Ahora, a otra pantalla (también a pantalla completa).	现在，到另一个屏幕（也是全屏）。
 Output video	Video output	Salida de vídeo	视频输出
-principale	main	principal	
+principale	main	principal	主要
 Scegli	Choose	Elegir	选择
-Nuovo preset	New preset	Nuevo preset	
-Qualsiasi	Any	Cualquiera	
-SD (DVD)	SD (DVD)	SD (DVD)	
-HD 720p	HD 720p	HD 720p	
-Full HD 1080p	Full HD 1080p	Full HD 1080p	
-Sotto il 4K	Below 4K	Por debajo de 4K	
-Solo HDR	HDR only	Solo HDR	
-Solo SDR	SDR only	Solo SDR	
-Fino a 30 fps	Up to 30 fps	Hasta 30 fps	
-Oltre 30 fps	Over 30 fps	Más de 30 fps	
-Risparmio energetico attivo	Low Power Mode on	Ahorro de energía activado	
-Risparmio energetico spento	Low Power Mode off	Ahorro de energía desactivado	
-A batteria	On battery	Con batería	
-Alimentatore collegato	Power adapter connected	Cargador conectado	
-Schermo del Mac	Mac screen	Pantalla del Mac	
-Schermo del PC	Laptop screen	Pantalla del portátil	
-Schermo esterno	External screen	Pantalla externa	
-DVD e bassa qualità	DVD and low quality	DVD y baja calidad	
-Pulizia bassa qualità	Low-quality cleanup	Limpieza de baja calidad	
-sotto il 4K	below 4K	por debajo de 4K	
-oltre 30 fps	over 30 fps	a más de 30 fps	
-fino a 30 fps	up to 30 fps	hasta 30 fps	
-sullo schermo del Mac	on the Mac screen	en la pantalla del Mac	
-sullo schermo del PC	on the laptop screen	en la pantalla del portátil	
-su uno schermo esterno	on an external screen	en una pantalla externa	
-il film è	the film is	la película es	
-il risparmio energetico è attivo	Low Power Mode is on	el ahorro de energía está activado	
-il risparmio energetico è spento	Low Power Mode is off	el ahorro de energía está desactivado	
-il Mac va a batteria	the Mac is on battery	el Mac funciona con batería	
-il PC va a batteria	the PC is on battery	el PC funciona con batería	
-l’alimentatore è collegato	the power adapter is connected	el cargador está conectado	
-e	and	y	
-Usa	Use	Usar	
-nessun preset scelto	no preset chosen	ningún preset elegido	
-Nessuna voce cambiata	No settings changed	Ningún ajuste cambiado	
-1 voce cambiata	1 setting changed	1 ajuste cambiado	
-{0} voci cambiate	{0} settings changed	{0} ajustes cambiados	
-, usato da 1 automazione	, used by 1 automation	, usado por 1 automatización	
-, usato da {0} automazioni	, used by {0} automations	, usado por {0} automatizaciones	
-massima	maximum	máxima	
-alta	high	alta	
-media	medium	media	
-bassa	low	baja	
-banding	banding	banding	
-aloni	halos	halos	
-blocchi	blocks	bloques	
-colore massimo	maximum colour	color máximo	
-colore NGU	NGU colour	color NGU	
-Automatico: {s}	Automatic: {s}	Automático: {s}	
-Preset: {s}	Preset: {s}	Preset: {s}	
+Nuovo preset	New preset	Nuevo preset	新预设
+Qualsiasi	Any	Cualquiera	任意
+SD (DVD)	SD (DVD)	SD (DVD)	标清 (DVD)
+HD 720p	HD 720p	HD 720p	高清720p
+Full HD 1080p	Full HD 1080p	Full HD 1080p	全高清 1080p
+Sotto il 4K	Below 4K	Por debajo de 4K	4K以下
+Solo HDR	HDR only	Solo HDR	仅HDR
+Solo SDR	SDR only	Solo SDR	仅SDR
+Fino a 30 fps	Up to 30 fps	Hasta 30 fps	高达 30 帧/秒
+Oltre 30 fps	Over 30 fps	Más de 30 fps	超过 30 帧/秒
+Risparmio energetico attivo	Low Power Mode on	Ahorro de energía activado	低功耗模式开启
+Risparmio energetico spento	Low Power Mode off	Ahorro de energía desactivado	低功耗模式关闭
+A batteria	On battery	Con batería	使用电池
+Alimentatore collegato	Power adapter connected	Cargador conectado	已连接电源适配器
+Schermo del Mac	Mac screen	Pantalla del Mac	苹果电脑屏幕
+Schermo del PC	Laptop screen	Pantalla del portátil	笔记本电脑屏幕
+Schermo esterno	External screen	Pantalla externa	外屏
+DVD e bassa qualità	DVD and low quality	DVD y baja calidad	DVD 和低质量
+Pulizia bassa qualità	Low-quality cleanup	Limpieza de baja calidad	低质量的清理
+sotto il 4K	below 4K	por debajo de 4K	4K以下
+oltre 30 fps	over 30 fps	a más de 30 fps	超过 30 帧/秒
+fino a 30 fps	up to 30 fps	hasta 30 fps	高达 30 帧/秒
+sullo schermo del Mac	on the Mac screen	en la pantalla del Mac	在 Mac 屏幕上
+sullo schermo del PC	on the laptop screen	en la pantalla del portátil	在笔记本电脑屏幕上
+su uno schermo esterno	on an external screen	en una pantalla externa	在外部屏幕上
+il film è	the film is	la película es	这部电影是
+il risparmio energetico è attivo	Low Power Mode is on	el ahorro de energía está activado	低功耗模式已开启
+il risparmio energetico è spento	Low Power Mode is off	el ahorro de energía está desactivado	低功耗模式已关闭
+il Mac va a batteria	the Mac is on battery	el Mac funciona con batería	Mac 使用电池供电
+il PC va a batteria	the PC is on battery	el PC funciona con batería	电脑使用电池供电
+l’alimentatore è collegato	the power adapter is connected	el cargador está conectado	电源适配器已连接
+e	and	y	和
+Usa	Use	Usar	使用
+nessun preset scelto	no preset chosen	ningún preset elegido	未选择预设
+Nessuna voce cambiata	No settings changed	Ningún ajuste cambiado	未更改任何设置
+1 voce cambiata	1 setting changed	1 ajuste cambiado	1 个设置已更改
+{0} voci cambiate	{0} settings changed	{0} ajustes cambiados	已更改 {0} 项设置
+, usato da 1 automazione	, used by 1 automation	, usado por 1 automatización	，有 1 条自动化规则使用
+, usato da {0} automazioni	, used by {0} automations	, usado por {0} automatizaciones	，有 {0} 条自动化规则使用
+massima	maximum	máxima	最大
+alta	high	alta	高
+media	medium	media	中等
+bassa	low	baja	低
+banding	banding	banding	色带
+aloni	halos	halos	光晕
+blocchi	blocks	bloques	块
+colore massimo	maximum colour	color máximo	最大颜色
+colore NGU	NGU colour	color NGU	NGU 色度
+Automatico: {s}	Automatic: {s}	Automático: {s}	自动：{s}
+Preset: {s}	Preset: {s}	Preset: {s}	预设：{s}
 Preset	Presets	Presets	预设
-Disattiva preset	Turn off presets	Desactivar presets	
-Gestisci preset…	Manage presets…	Gestionar presets…	
-Preset automatico	Automatic preset	Preset automático	
-Preset personalizzati	Custom presets	Presets personalizados	
-Preset disattivati: valgono le Impostazioni	Presets off: Settings apply	Presets desactivados: se aplican los Ajustes	
-‹ Automazioni e preset	‹ Automations and presets	‹ Automatizaciones y presets	
+Disattiva preset	Turn off presets	Desactivar presets	关闭预设
+Gestisci preset…	Manage presets…	Gestionar presets…	管理预设…
+Preset automatico	Automatic preset	Preset automático	自动预设
+Preset personalizzati	Custom presets	Presets personalizados	自定义预设
+Preset disattivati: valgono le Impostazioni	Presets off: Settings apply	Presets desactivados: se aplican los Ajustes	预设关闭：应用设置
+‹ Automazioni e preset	‹ Automations and presets	‹ Automatizaciones y presets	← 自动化和预设
 Fatto	Done	Hecho	完成
-Risoluzione del film	Film resolution	Resolución de la película	
-Alimentazione	Power	Alimentación	
-Quello su cui si trova la finestra all’apertura del film.	The one the window is on when the film opens.	Aquella en la que está la ventana al abrir la película.	
-Allora	Then	Entonces	
+Risoluzione del film	Film resolution	Resolución de la película	影片分辨率
+Alimentazione	Power	Alimentación	电源
+Quello su cui si trova la finestra all’apertura del film.	The one the window is on when the film opens.	Aquella en la que está la ventana al abrir la película.	打开影片时播放窗口所在的屏幕。
+Allora	Then	Entonces	然后
 Renderer	Renderer	Renderer	渲染器
-L’automazione vale per i film che si aprono con questo renderer.	The automation applies to films that open with this renderer.	La automatización se aplica a las películas que se abren con este renderer.	
-Usa il preset	Use preset	Usar el preset	
-Scegli un preset	Choose a preset	Elige un preset	
-Automazione	Automation	Automatización	
-Posizione nell’elenco	Position in the list	Posición en la lista	
-Se valgono più automazioni, vince quella più in alto.	If several automations apply, the highest one wins.	Si se aplican varias automatizaciones, gana la que está más arriba.	
-Elimina automazione	Delete automation	Eliminar automatización	
-Cambiandolo si azzerano le voci del preset.	Changing it resets the preset's settings.	Al cambiarlo se reinician los ajustes del preset.	
-Come nelle Impostazioni	As in Settings	Como en los Ajustes	
-Elimina preset	Delete preset	Eliminar preset	
-Le automazioni valgono con Personalizzato (menu del tasto destro del film: Video › Preset). Con Automatico sceglie il player.	Automations apply with Custom (film right-click menu: Video › Presets). With Automatic, the player chooses.	Las automatizaciones se aplican con Personalizado (menú del clic derecho de la película: Vídeo › Presets). Con Automático elige el reproductor.	
-Dallo stesso menu si sceglie anche un preset a mano.	From the same menu you can also pick a preset by hand.	En el mismo menú también se puede elegir un preset a mano.	
-Nessuna automazione	No automations	Ninguna automatización	
-Nessun preset	No presets	Ningún preset	
-Elimina “{s}”	Delete “{s}”	Eliminar «{s}»	
-Preset madVR	madVR presets	Presets de madVR	
-Preset MPC Video Renderer	MPC Video Renderer presets	Presets de MPC Video Renderer	
-Preset MPV	MPV presets	Presets de MPV	
-Non mostrare più	Don't show again	No volver a mostrar	
-Avviso disattivato: si riattiva da Impostazioni › Generali	Warning turned off: turn it back on in Settings › General	Aviso desactivado: se reactiva en Ajustes › Generales	
-Compromessi qualità/prestazioni	Quality/performance trade-offs	Compromisos calidad/rendimiento	
-Scala la crominanza a parte	Scale chroma separately	Escalar la crominancia por separado	
-Quando fa risparmiare lavoro alla GPU.	When it saves GPU work.	Cuando ahorra trabajo a la GPU.	
-Immagine a 10 bit invece di 16	10-bit image instead of 16	Imagen de 10 bits en lugar de 16	
-Meno memoria e meno lavoro per la GPU, un po’ meno precisione.	Less memory and less GPU work, slightly less precision.	Menos memoria y menos trabajo para la GPU, algo menos de precisión.	
-Crominanza a 10 bit invece di 16	10-bit chroma instead of 16	Crominancia de 10 bits en lugar de 16	
-Come sopra, solo per il colore.	As above, colour only.	Como arriba, solo para el color.	
-Dithering senza luce lineare	Dithering without linear light	Dithering sin luz lineal	
-Smooth Motion senza luce lineare	Smooth Motion without linear light	Smooth Motion sin luz lineal	
-Fusione dei fotogrammi più leggera.	Lighter frame blending.	Fusión de fotogramas más ligera.	
-Non ridisegnare le dissolvenze	Don't re-render fades	No volver a dibujar los fundidos	
-Niente secondo passaggio quando madVR riconosce una dissolvenza.	No second pass when madVR detects a fade.	Sin segunda pasada cuando madVR detecta un fundido.	
-Deband senza analisi degli angoli	Deband without angle analysis	Deband sin análisis de ángulos	
-Sottotitoli veloci	Fast subtitles	Subtítulos rápidos	
-Sottotitoli ottimizzati per le prestazioni invece che per la qualità.	Subtitles optimised for performance instead of quality.	Subtítulos optimizados para el rendimiento en lugar de la calidad.	
-Tone mapping meno preciso	Less precise tone mapping	Tone mapping menos preciso	
-Compromesso su tone mapping e gamut mapping HDR.	Trade-off on HDR tone and gamut mapping.	Compromiso en el tone mapping y gamut mapping HDR.	
-Shader personalizzati a 16 bit	16-bit custom shaders	Shaders personalizados de 16 bits	
-Invece di 32 bit.	Instead of 32-bit.	En lugar de 32 bits.	
-Shader personalizzati in livelli video	Custom shaders in video levels	Shaders personalizados en niveles de vídeo	
-Invece dei livelli PC.	Instead of PC levels.	En lugar de los niveles de PC.	
-Taglia sotto il nero e sopra il bianco	Clip below black and above white	Recortar por debajo del negro y por encima del blanco	
-Perde i livelli BTB e WTW se migliora le prestazioni.	Drops BTB and WTW levels if it improves performance.	Pierde los niveles BTB y WTW si mejora el rendimiento.	
-Crominanza DXVA con la decodifica DXVA	DXVA chroma with DXVA decoding	Crominancia DXVA con la decodificación DXVA	
-La scheda video ingrandisce il colore: più leggero, meno preciso.	The graphics card upscales colour: lighter, less precise.	La tarjeta gráfica amplía el color: más ligero, menos preciso.	
-Crominanza DXVA con il deinterlacciamento DXVA	DXVA chroma with DXVA deinterlacing	Crominancia DXVA con el desentrelazado DXVA	
-Niente copia indietro della decodifica DXVA	No DXVA decoding copyback	Sin copia de vuelta de la decodificación DXVA	
-Meno traffico verso la memoria di sistema; alcune funzioni di madVR non vedono il fotogramma.	Less traffic to system memory; some madVR features can't see the frame.	Menos tráfico hacia la memoria del sistema; algunas funciones de madVR no ven el fotograma.	
-Niente copia indietro del deinterlacciamento DXVA	No DXVA deinterlacing copyback	Sin copia de vuelta del desentrelazado DXVA	
-Deinterlacciamento DXVA a metà fotogrammi	DXVA deinterlacing at half frame rate	Desentrelazado DXVA a la mitad de fotogramas	
-Dimezza il lavoro sui video interlacciati.	Halves the work on interlaced video.	Reduce a la mitad el trabajo en vídeos entrelazados.	
-3DLUT a profondità ridotta	Lower bit depth 3DLUT	3DLUT de menor profundidad	
-Meno memoria per la tabella di calibrazione.	Less memory for the calibration table.	Menos memoria para la tabla de calibración.	
-basso	low	bajo	
-medio	medium	medio	
-alto	high	alto	
-Con madVR e MPC Video Renderer l’audio passa da MPC Audio Renderer, se installato. Le modifiche valgono dal prossimo video.	With madVR and MPC Video Renderer the audio goes through MPC Audio Renderer, if installed. Changes apply from the next video.	Con madVR y MPC Video Renderer el audio pasa por MPC Audio Renderer, si está instalado. Los cambios se aplican desde el próximo vídeo.	
-Modalità WASAPI	WASAPI mode	Modo WASAPI	
-Esclusiva: il player usa il dispositivo da solo, senza il mixer di Windows.	Exclusive: the player uses the device on its own, without the Windows mixer.	Exclusivo: el reproductor usa el dispositivo solo, sin el mezclador de Windows.	
-Condivisa	Shared	Compartido	
-Esclusiva	Exclusive	Exclusivo	
-Metodo	Method	Método	
-Evento	Event	Evento	
+L’automazione vale per i film che si aprono con questo renderer.	The automation applies to films that open with this renderer.	La automatización se aplica a las películas que se abren con este renderer.	自动化适用于使用此渲染器打开的影片。
+Usa il preset	Use preset	Usar el preset	使用预设
+Scegli un preset	Choose a preset	Elige un preset	选择预设
+Automazione	Automation	Automatización	自动化
+Posizione nell’elenco	Position in the list	Posición en la lista	在列表中的位置
+Se valgono più automazioni, vince quella più in alto.	If several automations apply, the highest one wins.	Si se aplican varias automatizaciones, gana la que está más arriba.	若匹配多条规则，则优先使用列表最上方的一条。
+Elimina automazione	Delete automation	Eliminar automatización	删除自动化
+Cambiandolo si azzerano le voci del preset.	Changing it resets the preset's settings.	Al cambiarlo se reinician los ajustes del preset.	更改它会重置预设的设置。
+Come nelle Impostazioni	As in Settings	Como en los Ajustes	如设置中所示
+Elimina preset	Delete preset	Eliminar preset	删除预设
+Le automazioni valgono con Personalizzato (menu del tasto destro del film: Video › Preset). Con Automatico sceglie il player.	Automations apply with Custom (film right-click menu: Video › Presets). With Automatic, the player chooses.	Las automatizaciones se aplican con Personalizado (menú del clic derecho de la película: Vídeo › Presets). Con Automático elige el reproductor.	自动化适用于自定义（影片右键菜单：视频>预设）。使用“自动”，由玩家选择。
+Dallo stesso menu si sceglie anche un preset a mano.	From the same menu you can also pick a preset by hand.	En el mismo menú también se puede elegir un preset a mano.	您还可以从同一菜单中手动选择预设。
+Nessuna automazione	No automations	Ninguna automatización	无自动化
+Nessun preset	No presets	Ningún preset	无预设
+Elimina “{s}”	Delete “{s}”	Eliminar «{s}»	删除“{s}”
+Preset madVR	madVR presets	Presets de madVR	madVR 预设
+Preset MPC Video Renderer	MPC Video Renderer presets	Presets de MPC Video Renderer	MPC 视频渲染器预设
+Preset MPV	MPV presets	Presets de MPV	MPV 预设
+Non mostrare più	Don't show again	No volver a mostrar	不再显示
+Avviso disattivato: si riattiva da Impostazioni › Generali	Warning turned off: turn it back on in Settings › General	Aviso desactivado: se reactiva en Ajustes › Generales	警告已关闭：在“设置”>“常规”中将其重新打开
+Compromessi qualità/prestazioni	Quality/performance trade-offs	Compromisos calidad/rendimiento	质量/性能权衡
+Scala la crominanza a parte	Scale chroma separately	Escalar la crominancia por separado	单独缩放色度
+Quando fa risparmiare lavoro alla GPU.	When it saves GPU work.	Cuando ahorra trabajo a la GPU.	当它节省 GPU 工作时。
+Immagine a 10 bit invece di 16	10-bit image instead of 16	Imagen de 10 bits en lugar de 16	10 位图像而不是 16 位图像
+Meno memoria e meno lavoro per la GPU, un po’ meno precisione.	Less memory and less GPU work, slightly less precision.	Menos memoria y menos trabajo para la GPU, algo menos de precisión.	内存和 GPU 工作量较少，精度稍差。
+Crominanza a 10 bit invece di 16	10-bit chroma instead of 16	Crominancia de 10 bits en lugar de 16	10 位色度而不是 16 位
+Come sopra, solo per il colore.	As above, colour only.	Como arriba, solo para el color.	如上所述，仅颜色。
+Dithering senza luce lineare	Dithering without linear light	Dithering sin luz lineal	无线性光的抖动
+Smooth Motion senza luce lineare	Smooth Motion without linear light	Smooth Motion sin luz lineal	无线性光的平滑运动
+Fusione dei fotogrammi più leggera.	Lighter frame blending.	Fusión de fotogramas más ligera.	较轻的帧混合。
+Non ridisegnare le dissolvenze	Don't re-render fades	No volver a dibujar los fundidos	不要重新渲染淡入淡出
+Niente secondo passaggio quando madVR riconosce una dissolvenza.	No second pass when madVR detects a fade.	Sin segunda pasada cuando madVR detecta un fundido.	当 madVR 检测到淡入淡出时，不会进行第二遍。
+Deband senza analisi degli angoli	Deband without angle analysis	Deband sin análisis de ángulos	无需角度分析即可解带
+Sottotitoli veloci	Fast subtitles	Subtítulos rápidos	快速字幕
+Sottotitoli ottimizzati per le prestazioni invece che per la qualità.	Subtitles optimised for performance instead of quality.	Subtítulos optimizados para el rendimiento en lugar de la calidad.	字幕针对性能而不是质量进行了优化。
+Tone mapping meno preciso	Less precise tone mapping	Tone mapping menos preciso	不太精确的色调映射
+Compromesso su tone mapping e gamut mapping HDR.	Trade-off on HDR tone and gamut mapping.	Compromiso en el tone mapping y gamut mapping HDR.	HDR 色调和色域映射的权衡。
+Shader personalizzati a 16 bit	16-bit custom shaders	Shaders personalizados de 16 bits	16 位自定义着色器
+Invece di 32 bit.	Instead of 32-bit.	En lugar de 32 bits.	而不是 32 位。
+Shader personalizzati in livelli video	Custom shaders in video levels	Shaders personalizados en niveles de vídeo	视频关卡中的自定义着色器
+Invece dei livelli PC.	Instead of PC levels.	En lugar de los niveles de PC.	而不是PC级别。
+Taglia sotto il nero e sopra il bianco	Clip below black and above white	Recortar por debajo del negro y por encima del blanco	剪辑下方为黑色，上方为白色
+Perde i livelli BTB e WTW se migliora le prestazioni.	Drops BTB and WTW levels if it improves performance.	Pierde los niveles BTB y WTW si mejora el rendimiento.	如果可以提高性能，则降低 BTB 和 WTW 级别。
+Crominanza DXVA con la decodifica DXVA	DXVA chroma with DXVA decoding	Crominancia DXVA con la decodificación DXVA	具有 DXVA 解码功能的 DXVA 色度
+La scheda video ingrandisce il colore: più leggero, meno preciso.	The graphics card upscales colour: lighter, less precise.	La tarjeta gráfica amplía el color: más ligero, menos preciso.	显卡升级了颜色：更浅，更不精确。
+Crominanza DXVA con il deinterlacciamento DXVA	DXVA chroma with DXVA deinterlacing	Crominancia DXVA con el desentrelazado DXVA	具有 DXVA 去隔行功能的 DXVA 色度
+Niente copia indietro della decodifica DXVA	No DXVA decoding copyback	Sin copia de vuelta de la decodificación DXVA	无 DXVA 解码拷回
+Meno traffico verso la memoria di sistema; alcune funzioni di madVR non vedono il fotogramma.	Less traffic to system memory; some madVR features can't see the frame.	Menos tráfico hacia la memoria del sistema; algunas funciones de madVR no ven el fotograma.	减少系统内存的流量；一些madVR功能看不到框架。
+Niente copia indietro del deinterlacciamento DXVA	No DXVA deinterlacing copyback	Sin copia de vuelta del desentrelazado DXVA	无 DXVA 去隔行回录
+Deinterlacciamento DXVA a metà fotogrammi	DXVA deinterlacing at half frame rate	Desentrelazado DXVA a la mitad de fotogramas	半帧速率 DXVA 去隔行
+Dimezza il lavoro sui video interlacciati.	Halves the work on interlaced video.	Reduce a la mitad el trabajo en vídeos entrelazados.	将隔行扫描视频的工作量减半。
+3DLUT a profondità ridotta	Lower bit depth 3DLUT	3DLUT de menor profundidad	较低位深度 3DLUT
+Meno memoria per la tabella di calibrazione.	Less memory for the calibration table.	Menos memoria para la tabla de calibración.	校准表的内存较少。
+basso	low	bajo	低
+medio	medium	medio	中等
+alto	high	alto	高
+Con madVR e MPC Video Renderer l’audio passa da MPC Audio Renderer, se installato. Le modifiche valgono dal prossimo video.	With madVR and MPC Video Renderer the audio goes through MPC Audio Renderer, if installed. Changes apply from the next video.	Con madVR y MPC Video Renderer el audio pasa por MPC Audio Renderer, si está instalado. Los cambios se aplican desde el próximo vídeo.	使用 madVR 和 MPC 视频渲染器，音频将通过 MPC 音频渲染器（如果已安装）。更改从下一个视频开始生效。
+Modalità WASAPI	WASAPI mode	Modo WASAPI	WASAPI模式
+Esclusiva: il player usa il dispositivo da solo, senza il mixer di Windows.	Exclusive: the player uses the device on its own, without the Windows mixer.	Exclusivo: el reproductor usa el dispositivo solo, sin el mezclador de Windows.	独家：播放器单独使用该设备，无需 Windows 混音器。
+Condivisa	Shared	Compartido	共享
+Esclusiva	Exclusive	Exclusivo	独家
+Metodo	Method	Método	方法
+Evento	Event	Evento	活动
 Predefinito	Default	Predeterminado	默认
-Uscita bit-exact	Bit-exact output	Salida bit-exact	
-Canali come in Windows	Channels as in Windows	Canales como en Windows	
-Libera il dispositivo in pausa	Release the device when paused	Liberar el dispositivo en pausa	
-Crossfeed per cuffie	Headphone crossfeed	Crossfeed para auriculares	
-Suono più naturale in cuffia per i mix stereo.	More natural headphone sound for stereo mixes.	Sonido más natural con auriculares en mezclas estéreo.	
-Canali fittizi	Dummy channels	Canales ficticios	
-Upscaling con l’intelligenza artificiale delle GPU NVIDIA RTX, per i video fino alla risoluzione scelta.	AI upscaling on NVIDIA RTX GPUs, for videos up to the chosen resolution.	Escalado con la inteligencia artificial de las GPU NVIDIA RTX, para vídeos hasta la resolución elegida.	
-Fino a SD	Up to SD	Hasta SD	
-Fino a 720p	Up to 720p	Hasta 720p	
-Fino a 1080p	Up to 1080p	Hasta 1080p	
-Fino a 1440p	Up to 1440p	Hasta 1440p	
-Trasforma i video SDR in HDR. Serve una GPU NVIDIA RTX e l’HDR attivo in Windows sullo schermo del film.	Turns SDR video into HDR. Needs an NVIDIA RTX GPU and HDR turned on in Windows on the film's screen.	Convierte los vídeos SDR en HDR. Necesita una GPU NVIDIA RTX y el HDR activado en Windows en la pantalla de la película.	
-{s} pronto	{s} ready	{s} listo	
-Quasi pronto…	Almost ready…	Casi listo…	
-Avvio di {s}…	Starting {s}…	Iniciando {s}…	
-Afrikaans	Afrikaans	Afrikáans	
-Amarico	Amharic	Amárico	
-Armeno	Armenian	Armenio	
-Azero	Azerbaijani	Azerí	
-Basco	Basque	Vasco	
-Bengali	Bengali	Bengalí	
-Burmese	Burmese	Birmano	
-Catalano	Catalan	Catalán	
-Esperanto	Esperanto	Esperanto	
-Estone	Estonian	Estonio	
-Galiziano	Galician	Gallego	
-Gallese	Welsh	Galés	
-Georgiano	Georgian	Georgiano	
-Giavanese	Javanese	Javanés	
-Gujarati	Gujarati	Guyaratí	
-Hindi	Hindi	Hindi	
-Irlandese	Irish	Irlandés	
-Islandese	Icelandic	Islandés	
+Uscita bit-exact	Bit-exact output	Salida bit-exact	位精确输出
+Canali come in Windows	Channels as in Windows	Canales como en Windows	Windows 中的通道
+Libera il dispositivo in pausa	Release the device when paused	Liberar el dispositivo en pausa	暂停时释放设备
+Crossfeed per cuffie	Headphone crossfeed	Crossfeed para auriculares	耳机交叉馈送
+Suono più naturale in cuffia per i mix stereo.	More natural headphone sound for stereo mixes.	Sonido más natural con auriculares en mezclas estéreo.	立体声混音的耳机声音更自然。
+Canali fittizi	Dummy channels	Canales ficticios	虚拟通道
+Upscaling con l’intelligenza artificiale delle GPU NVIDIA RTX, per i video fino alla risoluzione scelta.	AI upscaling on NVIDIA RTX GPUs, for videos up to the chosen resolution.	Escalado con la inteligencia artificial de las GPU NVIDIA RTX, para vídeos hasta la resolución elegida.	在 NVIDIA RTX GPU 上进行 AI 升级，将视频提升至所选分辨率。
+Fino a SD	Up to SD	Hasta SD	高达标清
+Fino a 720p	Up to 720p	Hasta 720p	高达 720p
+Fino a 1080p	Up to 1080p	Hasta 1080p	高达 1080p
+Fino a 1440p	Up to 1440p	Hasta 1440p	高达 1440p
+Trasforma i video SDR in HDR. Serve una GPU NVIDIA RTX e l’HDR attivo in Windows sullo schermo del film.	Turns SDR video into HDR. Needs an NVIDIA RTX GPU and HDR turned on in Windows on the film's screen.	Convierte los vídeos SDR en HDR. Necesita una GPU NVIDIA RTX y el HDR activado en Windows en la pantalla de la película.	将 SDR 视频转换为 HDR。需要 NVIDIA RTX GPU 并在电影屏幕上的 Windows 中打开 HDR。
+{s} pronto	{s} ready	{s} listo	{s} 准备就绪
+Quasi pronto…	Almost ready…	Casi listo…	快准备好了……
+Avvio di {s}…	Starting {s}…	Iniciando {s}…	开始{s}…
+Afrikaans	Afrikaans	Afrikáans	南非荷兰语
+Amarico	Amharic	Amárico	阿姆哈拉语
+Armeno	Armenian	Armenio	亚美尼亚语
+Azero	Azerbaijani	Azerí	阿塞拜疆语
+Basco	Basque	Vasco	巴斯克语
+Bengali	Bengali	Bengalí	孟加拉语
+Burmese	Burmese	Birmano	缅甸语
+Catalano	Catalan	Catalán	加泰罗尼亚语
+Esperanto	Esperanto	Esperanto	世界语
+Estone	Estonian	Estonio	爱沙尼亚语
+Galiziano	Galician	Gallego	加利西亚语
+Gallese	Welsh	Galés	威尔士语
+Georgiano	Georgian	Georgiano	格鲁吉亚语
+Giavanese	Javanese	Javanés	爪哇语
+Gujarati	Gujarati	Guyaratí	古吉拉特语
+Hindi	Hindi	Hindi	印地语
+Irlandese	Irish	Irlandés	爱尔兰语
+Islandese	Icelandic	Islandés	冰岛语
 Italiano	Italian	Italiano	意大利语
-Kannada	Kannada	Canarés	
-Kazako	Kazakh	Kazajo	
-Khmer	Khmer	Jemer	
-Lao	Lao	Lao	
-Latino	Latin	Latín	
-Lettone	Latvian	Letón	
-Lituano	Lithuanian	Lituano	
-Malayalam	Malayalam	Malayalam	
-Malese	Malay	Malayo	
-Marathi	Marathi	Maratí	
-Mongolo	Mongolian	Mongol	
-Nepalese	Nepali	Nepalí	
-Non udenti	SDH	Para sordos	
-Persiano	Persian	Persa	
-Punjabi	Punjabi	Panyabí	
-Singalese	Sinhala	Cingalés	
-Swahili	Swahili	Suajili	
-Tamil	Tamil	Tamil	
-Telugu	Telugu	Telugu	
-Thai	Thai	Tailandés	
-Tibetano	Tibetan	Tibetano	
-Urdu	Urdu	Urdu	
-Forzati	Forced	Forzados	
-Traccia audio {0}	Audio track {0}	Pista de audio {0}	
-Disattiva sincronizzazione audio	Turn off audio sync	Desactivar sincronización de audio	
-fino a SD	up to SD	hasta SD	
-fino a 720p	up to 720p	hasta 720p	
-fino a 1080p	up to 1080p	hasta 1080p	
-fino a 1440p	up to 1440p	hasta 1440p	
-disattivata	off	desactivada	
-1,85:1	1.85:1	1,85:1	
-2,00:1	2.00:1	2,00:1	
-2,20:1	2.20:1	2,20:1	
-2,35:1	2.35:1	2,35:1	
-2,39:1	2.39:1	2,39:1	
-2,76:1	2.76:1	2,76:1	
-Ordina: {s}	Sort: {s}	Ordenar: {s}	
-Statistiche {s}	{s} statistics	Estadísticas de {s}	
-CD audio	Audio CD	CD de audio	
-Non mi interessa	Not interested	No me interesa	
-Disco	Disc	Disco	
-Salvare il passaggio?	Save the transition?	¿Guardar la transición?	
-La prossima volta questi due brani si uniranno così.	Next time these two tracks will be joined like this.	La próxima vez estas dos canciones se unirán así.	
-Non salvare	Don't save	No guardar	
-Auto: il passaggio lo sceglie il player, come nell'automix	Auto: the player chooses the transition, as in automix	Auto: el reproductor elige la transición, como en el automix	
-Nessuna: il brano nuovo parte quando finisce l'altro, senza incrocio	None: the new track starts when the other ends, with no overlap	Ninguna: la nueva canción empieza cuando termina la otra, sin cruce	
-{s}: volume {s}, EQ {s}, filtro {s}, effetto {s}	{s}: volume {s}, EQ {s}, filter {s}, effect {s}	{s}: volumen {s}, EQ {s}, filtro {s}, efecto {s}	
-{s}: volume {s}, EQ {s}, filtro {s}	{s}: volume {s}, EQ {s}, filter {s}	{s}: volumen {s}, EQ {s}, filtro {s}	
-Volume: come si incrociano i due brani. Clic o frecce per cambiare	Volume: how the two tracks cross. Click or use the arrows to change	Volumen: cómo se cruzan las dos canciones. Clic o flechas para cambiar	
-EQ: quando i bassi passano da un brano all'altro, per non sovrapporli	EQ: when the bass moves from one track to the other, so they don't overlap	EQ: cuándo pasan los graves de una canción a la otra, para no superponerlos	
-Filtro: apre o chiude le frequenze durante il passaggio	Filter: opens or closes the frequencies during the transition	Filtro: abre o cierra las frecuencias durante la transición	
-Effetto da DJ sul brano che esce (eco, loop, brake…)	DJ effect on the outgoing track (echo, loop, brake…)	Efecto de DJ en la canción que sale (eco, loop, brake…)	
-Chiudi. Se hai cambiato qualcosa ti chiede se salvare	Close. If you changed something it asks whether to save	Cerrar. Si cambiaste algo te pregunta si guardar	
-Ascolta da solo il brano che esce	Play the outgoing track on its own	Escuchar sola la canción que sale	
-Ascolta da solo il brano che entra	Play the incoming track on its own	Escuchar sola la canción que entra	
-Ascolta il passaggio (Spazio)	Play the transition (Space)	Escuchar la transición (Espacio)	
-Tempo del brano che entra. Clic per tornare ad Auto, rotella per 0,1 %	Tempo of the incoming track. Click to go back to Auto, scroll wheel for 0.1 %	Tempo de la canción que entra. Clic para volver a Auto, rueda para 0,1 %	
-Rallenta il brano che entra di 0,5 %	Slow the incoming track down by 0.5 %	Ralentizar la canción que entra un 0,5 %	
-Accelera il brano che entra di 0,5 %	Speed the incoming track up by 0.5 %	Acelerar la canción que entra un 0,5 %	
-Tempo del brano che esce durante il passaggio. Clic per tornare all'originale	Tempo of the outgoing track during the transition. Click to go back to the original	Tempo de la canción que sale durante la transición. Clic para volver al original	
-Rallenta il brano che esce durante il passaggio (1 % a clic)	Slow the outgoing track down during the transition (1 % per click)	Ralentizar la canción que sale durante la transición (1 % por clic)	
-Accelera il brano che esce durante il passaggio (1 % a clic)	Speed the outgoing track up during the transition (1 % per click)	Acelerar la canción que sale durante la transición (1 % por clic)	
-Tonalità (ruota Camelot): stesso numero o numeri vicini si mescolano bene	Key (Camelot wheel): the same or neighbouring numbers mix well	Tonalidad (rueda Camelot): el mismo número o números vecinos se mezclan bien	
-Battiti al minuto alla fine del brano	Beats per minute at the end of the track	Pulsaciones por minuto al final de la canción	
-Battiti al minuto all'inizio del brano, con il tempo applicato	Beats per minute at the start of the track, with the tempo applied	Pulsaciones por minuto al inicio de la canción, con el tempo aplicado	
-Punto in cui il brano comincia a uscire, sulla durata totale	Point where the track starts to go out, over the total length	Punto en que la canción empieza a salir, sobre la duración total	
-Punto da cui parte il brano che entra, sulla durata totale	Point where the incoming track starts, over the total length	Punto desde el que empieza la canción que entra, sobre la duración total	
-Trascina per allungare o accorciare il passaggio	Drag to lengthen or shorten the transition	Arrastra para alargar o acortar la transición	
-Trascina per spostare l'uscita. Clic per ascoltare da qui	Drag to move the exit. Click to listen from here	Arrastra para mover la salida. Clic para escuchar desde aquí	
-Trascina per spostare l'ingresso. Clic per ascoltare da qui	Drag to move the entry. Click to listen from here	Arrastra para mover la entrada. Clic para escuchar desde aquí	
-Tutto il brano che esce: clic o trascina per scegliere il punto	The whole outgoing track: click or drag to choose the point	Toda la canción que sale: clic o arrastra para elegir el punto	
-Tutto il brano che entra: clic o trascina per scegliere il punto	The whole incoming track: click or drag to choose the point	Toda la canción que entra: clic o arrastra para elegir el punto	
-Il tasto al centro (o Spazio) fa ascoltare il passaggio; quelli a destra dei brani li fanno ascoltare da soli. Con la X (o Esc) scegli se salvarlo: la prossima volta i due brani si uniranno così. Fermati col puntatore su un comando per la spiegazione.	The button in the middle (or Space) plays the transition; the ones to the right of the tracks play them on their own. With the X (or Esc) you choose whether to save it: next time the two tracks will be joined like this. Rest the pointer on a control for an explanation.	El botón del centro (o Espacio) reproduce la transición; los de la derecha de las canciones las reproducen solas. Con la X (o Esc) eliges si guardarla: la próxima vez las dos canciones se unirán así. Deja el puntero sobre un control para ver la explicación.	
-Preparo i due brani	Preparing the two tracks	Preparando las dos canciones	
-Preparo i due brani…	Preparing the two tracks…	Preparando las dos canciones…	
-muto	muted	silenciado	
-aperto	open	abierto	
-bassi pieni	full bass	graves completos	
-{0} % eco	{0} % echo	{0} % eco	
-passa-alto 	high-pass 	paso alto 	
-passa-basso 	low-pass 	paso bajo 	
-Disegna il volume dei due brani	Draw the volume of the two tracks	Dibuja el volumen de las dos canciones	
-Disegna quando entrano e escono i bassi	Draw when the bass comes in and goes out	Dibuja cuándo entran y salen los graves	
-Disegna il filtro: sopra la linea il passa-alto, sotto il passa-basso	Draw the filter: high-pass above the line, low-pass below	Dibuja el filtro: encima de la línea el paso alto, debajo el paso bajo	
-Disegna quanto brano finisce nell'eco (a tempo)	Draw how much of the track goes into the echo (in time)	Dibuja cuánta canción acaba en el eco (a tempo)	
-Torna alle curve del preset (della corsia scelta, o di tutte)	Back to the preset curves (for the chosen lane, or all of them)	Volver a las curvas del preset (del carril elegido, o de todos)	
-Trascina il punto (Maiuscole: senza aggancio). Tasto destro: toglilo	Drag the point (Shift: no snapping). Right click: remove it	Arrastra el punto (Mayúsculas: sin ajuste). Clic derecho: quitarlo	
-Clic per aggiungere un punto qui	Click to add a point here	Clic para añadir un punto aquí	
-Solo dissolvenza	Crossfade only	Solo fundido	
-Solo dissolvenza; Delicata (a tempo quando si può, mai effetti); Bilanciata (filtri, riverbero); DJ (anche eco, brake e loop, solo fra brani da ballo).	Crossfade only; Gentle (in time when possible, never effects); Balanced (filters, reverb); DJ (also echo, brake and loops, only between dance tracks).	Solo fundido; Suave (a tempo cuando se puede, nunca efectos); Equilibrada (filtros, reverberación); DJ (también eco, brake y loops, solo entre canciones de baile).	
-Sinistra {0}	Left {0}	Izquierda {0}	
-Destra {0}	Right {0}	Derecha {0}	
-sovrapposizione	overlap	superposición	
-dissolvenza	fade	fundido	
-lineare	linear	lineal	
-lenta	slow	lenta	
-taglio al centro	centre cut	corte al centro	
-nessuna	none	ninguna	
-nessuno	none	ninguno	
-bassi a metà	bass swap, middle	graves a la mitad	
-bassi alla fine	bass swap, end	graves al final	
-tre bande	three bands	tres bandas	
-si apre e si chiude	opens and closes	se abre y se cierra	
-passa alto	high-pass	paso alto	
-passa basso	low-pass	paso bajo	
-eco in uscita	echo out	eco de salida	
-riverbero	reverb	reverberación	
-loop di una battuta	one-bar loop	bucle de un compás	
-costruzione	build-up	construcción	
-Nit usati dal tone mapping: più bassi = immagine più luminosa.	Nits used by tone mapping: lower = brighter picture.	Nits usados por el tone mapping: más bajos = imagen más luminosa.	
-Più alto = più stabile, più basso = pausa e ricerca più reattive.	Higher = more stable, lower = more responsive pause and seeking.	Más alto = más estable, más bajo = pausa y búsqueda más rápidas.	
-non installato	not installed	no instalado	
-Ordina la coda per il mix	Sort the queue for mixing	Ordenar la cola para la mezcla	
-Coda ordinata per il mix	Queue sorted for mixing	Cola ordenada para la mezcla	
-Sincronizzo il testo con la voce…	Syncing the lyrics to the vocals…	Sincronizando la letra con la voz…	
-Sincronizzo il testo…	Syncing the lyrics…	Sincronizando la letra…	
-Testo già sincronizzato	Lyrics already synced	Letra ya sincronizada	
-Sincronizza il testo	Sync the lyrics	Sincronizar la letra	
-Non sono riuscito ad allineare il testo alla voce di questo brano.	I couldn't align the lyrics to the vocals of this track.	No he podido alinear la letra con la voz de esta canción.	
-Non ho trovato un testo per questo brano.	I couldn't find lyrics for this track.	No he encontrado letra para esta canción.	
-Il menu del tasto destro	The right-click menu	El menú del botón derecho	
-Il nome della playlist	The playlist name	El nombre de la lista	
-Facoltativa. Invio per salvare.	Optional. Enter to save.	Opcional. Intro para guardar.	
-Playlist non leggibile: {s}	Playlist can't be read: {s}	Lista ilegible: {s}	
-La playlist è vuota	The playlist is empty	La lista está vacía	
-Nessun file della playlist trovato su questo computer	No file from the playlist found on this computer	No se ha encontrado ningún archivo de la lista en este ordenador	
-1 file della playlist non trovato	1 file from the playlist not found	1 archivo de la lista no encontrado	
-{0} file della playlist non trovati	{0} files from the playlist not found	{0} archivos de la lista no encontrados	
-Playlist non trovata	Playlist not found	Lista no encontrada	
-Già in {s}	Already in {s}	Ya está en {s}	
-Aggiunto a {s}	Added to {s}	Añadido a {s}	
-{0} titoli aggiunti a {s}	{0} titles added to {s}	{0} títulos añadidos a {s}	
-Recensioni non disponibili	Reviews not available	Reseñas no disponibles	
-Si cercano solo per i film sul Mac.	They're only looked up for films on the Mac.	Solo se buscan para las películas del Mac.	
-Cast non disponibile	Cast not available	Reparto no disponible	
-Il server non ha il cast di questo titolo.	The server has no cast for this title.	El servidor no tiene el reparto de este título.	
-Arriva insieme ai metadati del film.	It comes with the film's metadata.	Llega con los metadatos de la película.	
-{0} Mrd di visualizzazioni	{0} B views	{0} mil M de visualizaciones	
-{0} Mln di visualizzazioni	{0} M views	{0} M de visualizaciones	
-{0}K visualizzazioni	{0}K views	{0} K visualizaciones	
-{0} visualizzazioni	{0} views	{0} visualizaciones	
-Limite di sicurezza del player: {s}. Oltre si alza dal ricevitore	Player safety limit: {s}. Go higher from the receiver	Límite de seguridad del reproductor: {s}. Más alto, desde el receptor	
-Schermo non collegato	Screen not connected	Pantalla no conectada	
-Passo alla qualità automatica…	Switching to automatic quality…	Cambiando a calidad automática…	
-Preparo il video di YouTube…	Preparing the YouTube video…	Preparando el vídeo de YouTube…	
-Chiudi il film per provare il ricevitore	Close the film to test the receiver	Cierra la película para probar el receptor	
-La scheda video non sta al passo con madVR e perde fotogrammi. Vuoi passare a un motore più leggero? La scelta resta nelle impostazioni.	The graphics card can't keep up with madVR and is dropping frames. Do you want to switch to a lighter engine? The choice is kept in the settings.	La tarjeta gráfica no puede con madVR y pierde fotogramas. ¿Quieres pasar a un motor más ligero? La elección se guarda en los ajustes.	
-Scarica il motore madVR / MPC-VR da Impostazioni › Generali › Aggiornamenti	Download the madVR / MPC-VR engine from Settings › General › Updates	Descarga el motor madVR / MPC-VR desde Ajustes › General › Actualizaciones	
-Playlist di Windows Media Player	Windows Media Player playlist	Lista de Windows Media Player	
-{0} ascolti in attesa di invio	{0} plays waiting to be sent	{0} escuchas pendientes de envío	
-scegli l’uscita audio collegata: altrimenti il volume del player non lo comanda.	choose the connected audio output: otherwise the player's volume doesn't control it.	elige la salida de audio conectada: si no, el volumen del reproductor no lo controla.	
-IP del ricevitore o URL UPnP. Si cambia dal PC.	Receiver IP or UPnP URL. It's changed from the PC.	IP del receptor o URL UPnP. Se cambia desde el PC.	
-Questa uscita HDMI dichiara solo PCM: il bitstream passa dentro il PCM. Prova a volume basso e attiva i formati che il ricevitore mostra.	This HDMI output only declares PCM: the bitstream travels inside the PCM. Test at low volume and turn on the formats the receiver shows.	Esta salida HDMI solo declara PCM: el bitstream pasa dentro del PCM. Prueba a volumen bajo y activa los formatos que muestre el receptor.	
-si prova con un film	tested with a film	se prueba con una película	
-All’avvio cerca una nuova versione e la propone.	At startup it looks for a new version and offers it.	Al iniciar busca una nueva versión y la ofrece.	
-Nessun titolo con questi filtri	No titles with these filters	Ningún título con estos filtros	
-Nessun risultato per «{s}»	No results for “{s}”	Ningún resultado para «{s}»	
-Il server non ha titoli	The server has no titles	El servidor no tiene títulos	
-Controlla che il server sia acceso, oppure torna alla tua libreria.	Check that the server is on, or go back to your library.	Comprueba que el servidor esté encendido, o vuelve a tu biblioteca.	
-Aggiungi una cartella di film o serie nella libreria e comparirà qui.	Add a folder of films or series to the library and it will appear here.	Añade una carpeta de películas o series a la biblioteca y aparecerá aquí.	
-Apri la libreria	Open the library	Abrir la biblioteca	
-Segna la serie come già vista	Mark the series as watched	Marcar la serie como vista	
+Kannada	Kannada	Canarés	卡纳达语
+Kazako	Kazakh	Kazajo	哈萨克语
+Khmer	Khmer	Jemer	高棉语
+Lao	Lao	Lao	老挝
+Latino	Latin	Latín	拉丁语
+Lettone	Latvian	Letón	拉脱维亚语
+Lituano	Lithuanian	Lituano	立陶宛语
+Malayalam	Malayalam	Malayalam	马拉雅拉姆语
+Malese	Malay	Malayo	马来语
+Marathi	Marathi	Maratí	马拉地语
+Mongolo	Mongolian	Mongol	蒙古语
+Nepalese	Nepali	Nepalí	尼泊尔语
+Non udenti	SDH	Para sordos	SDH
+Persiano	Persian	Persa	波斯语
+Punjabi	Punjabi	Panyabí	旁遮普语
+Singalese	Sinhala	Cingalés	僧伽罗语
+Swahili	Swahili	Suajili	斯瓦希里语
+Tamil	Tamil	Tamil	泰米尔语
+Telugu	Telugu	Telugu	泰卢固语
+Thai	Thai	Tailandés	泰语
+Tibetano	Tibetan	Tibetano	藏语
+Urdu	Urdu	Urdu	乌尔都语
+Forzati	Forced	Forzados	被迫
+Traccia audio {0}	Audio track {0}	Pista de audio {0}	音轨 {0}
+Disattiva sincronizzazione audio	Turn off audio sync	Desactivar sincronización de audio	关闭音频同步
+fino a SD	up to SD	hasta SD	高达标清
+fino a 720p	up to 720p	hasta 720p	高达 720p
+fino a 1080p	up to 1080p	hasta 1080p	高达 1080p
+fino a 1440p	up to 1440p	hasta 1440p	高达 1440p
+disattivata	off	desactivada	关闭
+1,85:1	1.85:1	1,85:1	1.85:1
+2,00:1	2.00:1	2,00:1	2.00:1
+2,20:1	2.20:1	2,20:1	2.20:1
+2,35:1	2.35:1	2,35:1	2.35:1
+2,39:1	2.39:1	2,39:1	2.39:1
+2,76:1	2.76:1	2,76:1	2.76:1
+Ordina: {s}	Sort: {s}	Ordenar: {s}	排序：{s}
+Statistiche {s}	{s} statistics	Estadísticas de {s}	{s}统计
+CD audio	Audio CD	CD de audio	音频CD
+Non mi interessa	Not interested	No me interesa	不感兴趣
+Disco	Disc	Disco	光盘
+Salvare il passaggio?	Save the transition?	¿Guardar la transición?	保存过渡吗？
+La prossima volta questi due brani si uniranno così.	Next time these two tracks will be joined like this.	La próxima vez estas dos canciones se unirán así.	下次这两个曲目将像这样连接起来。
+Non salvare	Don't save	No guardar	不保存
+Auto: il passaggio lo sceglie il player, come nell'automix	Auto: the player chooses the transition, as in automix	Auto: el reproductor elige la transición, como en el automix	自动：玩家选择过渡，如自动混音
+Nessuna: il brano nuovo parte quando finisce l'altro, senza incrocio	None: the new track starts when the other ends, with no overlap	Ninguna: la nueva canción empieza cuando termina la otra, sin cruce	无：新轨道在另一轨道结束时开始，没有重叠
+{s}: volume {s}, EQ {s}, filtro {s}, effetto {s}	{s}: volume {s}, EQ {s}, filter {s}, effect {s}	{s}: volumen {s}, EQ {s}, filtro {s}, efecto {s}	{s}：音量{s}、EQ {s}、滤波器{s}、效果{s}
+{s}: volume {s}, EQ {s}, filtro {s}	{s}: volume {s}, EQ {s}, filter {s}	{s}: volumen {s}, EQ {s}, filtro {s}	{s}：音量{s}，EQ {s}，滤波器{s}
+Volume: come si incrociano i due brani. Clic o frecce per cambiare	Volume: how the two tracks cross. Click or use the arrows to change	Volumen: cómo se cruzan las dos canciones. Clic o flechas para cambiar	音量：两条轨道如何交叉。单击或使用箭头进行更改
+EQ: quando i bassi passano da un brano all'altro, per non sovrapporli	EQ: when the bass moves from one track to the other, so they don't overlap	EQ: cuándo pasan los graves de una canción a la otra, para no superponerlos	EQ：当低音从一个轨道移动到另一轨道时，因此它们不会重叠
+Filtro: apre o chiude le frequenze durante il passaggio	Filter: opens or closes the frequencies during the transition	Filtro: abre o cierra las frecuencias durante la transición	滤波器：在过渡期间打开或关闭频率
+Effetto da DJ sul brano che esce (eco, loop, brake…)	DJ effect on the outgoing track (echo, loop, brake…)	Efecto de DJ en la canción que sale (eco, loop, brake…)	输出曲目上的 DJ 效果（回声、循环、制动……）
+Chiudi. Se hai cambiato qualcosa ti chiede se salvare	Close. If you changed something it asks whether to save	Cerrar. Si cambiaste algo te pregunta si guardar	关闭。如果您更改了某些内容，它会询问是否保存
+Ascolta da solo il brano che esce	Play the outgoing track on its own	Escuchar sola la canción que sale	单独播放传出曲目
+Ascolta da solo il brano che entra	Play the incoming track on its own	Escuchar sola la canción que entra	单独播放传入的曲目
+Ascolta il passaggio (Spazio)	Play the transition (Space)	Escuchar la transición (Espacio)	播放过渡（空格）
+Tempo del brano che entra. Clic per tornare ad Auto, rotella per 0,1 %	Tempo of the incoming track. Click to go back to Auto, scroll wheel for 0.1 %	Tempo de la canción que entra. Clic para volver a Auto, rueda para 0,1 %	传入曲目的速度。点击返回自动，滚轮0.1%
+Rallenta il brano che entra di 0,5 %	Slow the incoming track down by 0.5 %	Ralentizar la canción que entra un 0,5 %	将传入轨迹减慢 0.5%
+Accelera il brano che entra di 0,5 %	Speed the incoming track up by 0.5 %	Acelerar la canción que entra un 0,5 %	将传入轨道速度提高 0.5%
+Tempo del brano che esce durante il passaggio. Clic per tornare all'originale	Tempo of the outgoing track during the transition. Click to go back to the original	Tempo de la canción que sale durante la transición. Clic para volver al original	过渡期间传出曲目的速度。点击返回原来
+Rallenta il brano che esce durante il passaggio (1 % a clic)	Slow the outgoing track down during the transition (1 % per click)	Ralentizar la canción que sale durante la transición (1 % por clic)	在过渡期间减慢传出曲目的速度（每次点击 1%）
+Accelera il brano che esce durante il passaggio (1 % a clic)	Speed the outgoing track up during the transition (1 % per click)	Acelerar la canción que sale durante la transición (1 % por clic)	在转换期间加快传出曲目的速度（每次点击 1%）
+Tonalità (ruota Camelot): stesso numero o numeri vicini si mescolano bene	Key (Camelot wheel): the same or neighbouring numbers mix well	Tonalidad (rueda Camelot): el mismo número o números vecinos se mezclan bien	钥匙（卡米洛轮）：相同或相邻的数字混合得很好
+Battiti al minuto alla fine del brano	Beats per minute at the end of the track	Pulsaciones por minuto al final de la canción	曲目末尾的每分钟节拍数
+Battiti al minuto all'inizio del brano, con il tempo applicato	Beats per minute at the start of the track, with the tempo applied	Pulsaciones por minuto al inicio de la canción, con el tempo aplicado	曲目开始时的每分钟节拍数（应用节奏）
+Punto in cui il brano comincia a uscire, sulla durata totale	Point where the track starts to go out, over the total length	Punto en que la canción empieza a salir, sobre la duración total	总长度上轨道开始向外的点
+Punto da cui parte il brano che entra, sulla durata totale	Point where the incoming track starts, over the total length	Punto desde el que empieza la canción que entra, sobre la duración total	总长度上传入轨道的起始点
+Trascina per allungare o accorciare il passaggio	Drag to lengthen or shorten the transition	Arrastra para alargar o acortar la transición	拖动以延长或缩短过渡
+Trascina per spostare l'uscita. Clic per ascoltare da qui	Drag to move the exit. Click to listen from here	Arrastra para mover la salida. Clic para escuchar desde aquí	拖动以移动出口。点击此处收听
+Trascina per spostare l'ingresso. Clic per ascoltare da qui	Drag to move the entry. Click to listen from here	Arrastra para mover la entrada. Clic para escuchar desde aquí	拖动以移动条目。点击此处收听
+Tutto il brano che esce: clic o trascina per scegliere il punto	The whole outgoing track: click or drag to choose the point	Toda la canción que sale: clic o arrastra para elegir el punto	整个出线轨迹：单击或拖动选择点
+Tutto il brano che entra: clic o trascina per scegliere il punto	The whole incoming track: click or drag to choose the point	Toda la canción que entra: clic o arrastra para elegir el punto	整个传入轨迹：单击或拖动选择点
+Il tasto al centro (o Spazio) fa ascoltare il passaggio; quelli a destra dei brani li fanno ascoltare da soli. Con la X (o Esc) scegli se salvarlo: la prossima volta i due brani si uniranno così. Fermati col puntatore su un comando per la spiegazione.	The button in the middle (or Space) plays the transition; the ones to the right of the tracks play them on their own. With the X (or Esc) you choose whether to save it: next time the two tracks will be joined like this. Rest the pointer on a control for an explanation.	El botón del centro (o Espacio) reproduce la transición; los de la derecha de las canciones las reproducen solas. Con la X (o Esc) eliges si guardarla: la próxima vez las dos canciones se unirán así. Deja el puntero sobre un control para ver la explicación.	中间的按钮（或空格）播放过渡；曲目右侧的曲目自行播放。使用 X（或 Esc）您可以选择是否保存它：下次两个曲目将像这样连接起来。将指针放在控件上以获取解释。
+Preparo i due brani	Preparing the two tracks	Preparando las dos canciones	准备两条轨道
+Preparo i due brani…	Preparing the two tracks…	Preparando las dos canciones…	准备两条轨道…
+muto	muted	silenciado	静音
+aperto	open	abierto	打开
+bassi pieni	full bass	graves completos	全低音
+{0} % eco	{0} % echo	{0} % eco	{0} % 回波
+passa-alto 	high-pass 	paso alto 	高通 
+passa-basso 	low-pass 	paso bajo 	低通 
+Disegna il volume dei due brani	Draw the volume of the two tracks	Dibuja el volumen de las dos canciones	绘制两个轨道的音量
+Disegna quando entrano e escono i bassi	Draw when the bass comes in and goes out	Dibuja cuándo entran y salen los graves	当贝斯进来和出去时画图
+Disegna il filtro: sopra la linea il passa-alto, sotto il passa-basso	Draw the filter: high-pass above the line, low-pass below	Dibuja el filtro: encima de la línea el paso alto, debajo el paso bajo	画出滤波器：线上方高通，线下方低通
+Disegna quanto brano finisce nell'eco (a tempo)	Draw how much of the track goes into the echo (in time)	Dibuja cuánta canción acaba en el eco (a tempo)	绘制有多少曲目进入回声（及时）
+Torna alle curve del preset (della corsia scelta, o di tutte)	Back to the preset curves (for the chosen lane, or all of them)	Volver a las curvas del preset (del carril elegido, o de todos)	返回预设曲线（针对所选车道或所有车道）
+Trascina il punto (Maiuscole: senza aggancio). Tasto destro: toglilo	Drag the point (Shift: no snapping). Right click: remove it	Arrastra el punto (Mayúsculas: sin ajuste). Clic derecho: quitarlo	拖动点（Shift：不捕捉）。右键：删除它
+Clic per aggiungere un punto qui	Click to add a point here	Clic para añadir un punto aquí	单击此处添加点
+Solo dissolvenza	Crossfade only	Solo fundido	仅交叉淡入淡出
+Solo dissolvenza; Delicata (a tempo quando si può, mai effetti); Bilanciata (filtri, riverbero); DJ (anche eco, brake e loop, solo fra brani da ballo).	Crossfade only; Gentle (in time when possible, never effects); Balanced (filters, reverb); DJ (also echo, brake and loops, only between dance tracks).	Solo fundido; Suave (a tempo cuando se puede, nunca efectos); Equilibrada (filtros, reverberación); DJ (también eco, brake y loops, solo entre canciones de baile).	仅交叉淡入淡出；温和（尽可能及时，绝不影响）；平衡（滤波器、混响）； DJ（也有回声、刹车和循环，仅在舞曲之间）。
+Sinistra {0}	Left {0}	Izquierda {0}	左{0}
+Destra {0}	Right {0}	Derecha {0}	右{0}
+sovrapposizione	overlap	superposición	重叠
+dissolvenza	fade	fundido	褪色
+lineare	linear	lineal	线性
+lenta	slow	lenta	慢
+taglio al centro	centre cut	corte al centro	中心切割
+nessuna	none	ninguna	无
+nessuno	none	ninguno	无
+bassi a metà	bass swap, middle	graves a la mitad	低音交换，中音
+bassi alla fine	bass swap, end	graves al final	低音交换，结束
+tre bande	three bands	tres bandas	三个乐队
+si apre e si chiude	opens and closes	se abre y se cierra	打开和关闭
+passa alto	high-pass	paso alto	高通
+passa basso	low-pass	paso bajo	低通
+eco in uscita	echo out	eco de salida	回声
+riverbero	reverb	reverberación	混响
+loop di una battuta	one-bar loop	bucle de un compás	单节循环
+costruzione	build-up	construcción	积累
+Nit usati dal tone mapping: più bassi = immagine più luminosa.	Nits used by tone mapping: lower = brighter picture.	Nits usados por el tone mapping: más bajos = imagen más luminosa.	色调映射使用的尼特：较低 = 图像更亮。
+Più alto = più stabile, più basso = pausa e ricerca più reattive.	Higher = more stable, lower = more responsive pause and seeking.	Más alto = más estable, más bajo = pausa y búsqueda más rápidas.	较高=更稳定，较低=更灵敏的暂停和搜索。
+non installato	not installed	no instalado	未安装
+Ordina la coda per il mix	Sort the queue for mixing	Ordenar la cola para la mezcla	对混合队列进行排序
+Coda ordinata per il mix	Queue sorted for mixing	Cola ordenada para la mezcla	队列已排序以进行混合
+Sincronizzo il testo con la voce…	Syncing the lyrics to the vocals…	Sincronizando la letra con la voz…	将歌词与人声同步…
+Sincronizzo il testo…	Syncing the lyrics…	Sincronizando la letra…	正在同步歌词…
+Testo già sincronizzato	Lyrics already synced	Letra ya sincronizada	歌词已经同步
+Sincronizza il testo	Sync the lyrics	Sincronizar la letra	同步歌词
+Non sono riuscito ad allineare il testo alla voce di questo brano.	I couldn't align the lyrics to the vocals of this track.	No he podido alinear la letra con la voz de esta canción.	我无法将歌词与这首歌的人声对齐。
+Non ho trovato un testo per questo brano.	I couldn't find lyrics for this track.	No he encontrado letra para esta canción.	我找不到这首歌的歌词。
+Il menu del tasto destro	The right-click menu	El menú del botón derecho	右键菜单
+Il nome della playlist	The playlist name	El nombre de la lista	播放列表名称
+Facoltativa. Invio per salvare.	Optional. Enter to save.	Opcional. Intro para guardar.	可选。输入保存。
+Playlist non leggibile: {s}	Playlist can't be read: {s}	Lista ilegible: {s}	无法读取播放列表：{s}
+La playlist è vuota	The playlist is empty	La lista está vacía	播放列表为空
+Nessun file della playlist trovato su questo computer	No file from the playlist found on this computer	No se ha encontrado ningún archivo de la lista en este ordenador	在此计算机上找不到播放列表中的文件
+1 file della playlist non trovato	1 file from the playlist not found	1 archivo de la lista no encontrado	未找到播放列表中的 1 个文件
+{0} file della playlist non trovati	{0} files from the playlist not found	{0} archivos de la lista no encontrados	未找到播放列表中的 {0} 文件
+Playlist non trovata	Playlist not found	Lista no encontrada	未找到播放列表
+Già in {s}	Already in {s}	Ya está en {s}	已经在{s}
+Aggiunto a {s}	Added to {s}	Añadido a {s}	添加到{s}
+{0} titoli aggiunti a {s}	{0} titles added to {s}	{0} títulos añadidos a {s}	{0} 标题添加到 {s}
+Recensioni non disponibili	Reviews not available	Reseñas no disponibles	无法提供评论
+Si cercano solo per i film sul Mac.	They're only looked up for films on the Mac.	Solo se buscan para las películas del Mac.	它们仅在 Mac 上查找电影。
+Cast non disponibile	Cast not available	Reparto no disponible	演员阵容不可用
+Il server non ha il cast di questo titolo.	The server has no cast for this title.	El servidor no tiene el reparto de este título.	服务器没有此标题的角色。
+Arriva insieme ai metadati del film.	It comes with the film's metadata.	Llega con los metadatos de la película.	它带有电影的元数据。
+{0} Mrd di visualizzazioni	{0} B views	{0} mil M de visualizaciones	{0} B 视图
+{0} Mln di visualizzazioni	{0} M views	{0} M de visualizaciones	{0} M 意见
+{0}K visualizzazioni	{0}K views	{0} K visualizaciones	{0}K 浏览次数
+{0} visualizzazioni	{0} views	{0} visualizaciones	{0} 浏览次数
+Limite di sicurezza del player: {s}. Oltre si alza dal ricevitore	Player safety limit: {s}. Go higher from the receiver	Límite de seguridad del reproductor: {s}. Más alto, desde el receptor	玩家安全限制：{s}。从接收器走得更高
+Schermo non collegato	Screen not connected	Pantalla no conectada	屏幕未连接
+Passo alla qualità automatica…	Switching to automatic quality…	Cambiando a calidad automática…	切换到自动质量…
+Preparo il video di YouTube…	Preparing the YouTube video…	Preparando el vídeo de YouTube…	正在准备 YouTube 视频…
+Chiudi il film per provare il ricevitore	Close the film to test the receiver	Cierra la película para probar el receptor	合上薄膜以测试接收器
+La scheda video non sta al passo con madVR e perde fotogrammi. Vuoi passare a un motore più leggero? La scelta resta nelle impostazioni.	The graphics card can't keep up with madVR and is dropping frames. Do you want to switch to a lighter engine? The choice is kept in the settings.	La tarjeta gráfica no puede con madVR y pierde fotogramas. ¿Quieres pasar a un motor más ligero? La elección se guarda en los ajustes.	显卡无法跟上 madVR 的速度并且正在丢帧。您想换用更轻的发动机吗？该选择保留在设置中。
+Scarica il motore madVR / MPC-VR da Impostazioni › Generali › Aggiornamenti	Download the madVR / MPC-VR engine from Settings › General › Updates	Descarga el motor madVR / MPC-VR desde Ajustes › General › Actualizaciones	从“设置”>“常规”>“更新”下载 madVR / MPC-VR 引擎
+Playlist di Windows Media Player	Windows Media Player playlist	Lista de Windows Media Player	Windows 媒体播放器播放列表
+{0} ascolti in attesa di invio	{0} plays waiting to be sent	{0} escuchas pendientes de envío	{0} 播放等待发送
+scegli l’uscita audio collegata: altrimenti il volume del player non lo comanda.	choose the connected audio output: otherwise the player's volume doesn't control it.	elige la salida de audio conectada: si no, el volumen del reproductor no lo controla.	选择连接的音频输出：否则播放器的音量无法控制它。
+IP del ricevitore o URL UPnP. Si cambia dal PC.	Receiver IP or UPnP URL. It's changed from the PC.	IP del receptor o URL UPnP. Se cambia desde el PC.	接收者 IP 或 UPnP URL。从PC端改过来了。
+Questa uscita HDMI dichiara solo PCM: il bitstream passa dentro il PCM. Prova a volume basso e attiva i formati che il ricevitore mostra.	This HDMI output only declares PCM: the bitstream travels inside the PCM. Test at low volume and turn on the formats the receiver shows.	Esta salida HDMI solo declara PCM: el bitstream pasa dentro del PCM. Prueba a volumen bajo y activa los formatos que muestre el receptor.	此 HDMI 输出仅声明 PCM：比特流在 PCM 内传输。以低音量进行测试并打开接收器显示的格式。
+si prova con un film	tested with a film	se prueba con una película	用胶片测试
+All’avvio cerca una nuova versione e la propone.	At startup it looks for a new version and offers it.	Al iniciar busca una nueva versión y la ofrece.	在启动时，它会寻找新版本并提供它。
+Nessun titolo con questi filtri	No titles with these filters	Ningún título con estos filtros	没有带有这些过滤器的标题
+Nessun risultato per «{s}»	No results for “{s}”	Ningún resultado para «{s}»	没有找到“{s}”的结果
+Il server non ha titoli	The server has no titles	El servidor no tiene títulos	服务器没有标题
+Controlla che il server sia acceso, oppure torna alla tua libreria.	Check that the server is on, or go back to your library.	Comprueba que el servidor esté encendido, o vuelve a tu biblioteca.	检查服务器是否已打开，或返回您的图书馆。
+Aggiungi una cartella di film o serie nella libreria e comparirà qui.	Add a folder of films or series to the library and it will appear here.	Añade una carpeta de películas o series a la biblioteca y aparecerá aquí.	将电影或连续剧的文件夹添加到库中，它将显示在此处。
+Apri la libreria	Open the library	Abrir la biblioteca	打开图书馆
+Segna la serie come già vista	Mark the series as watched	Marcar la serie como vista	将系列标记为已观看
 Segna come già visto	Mark as watched	Marcar como visto	标记为已观看
-Trakt non consiglierà più “{s}”	Trakt won't recommend “{s}” any more	Trakt ya no recomendará «{s}»	
-{s} è scaricato e verificato. Cinecore si chiude, si aggiorna e si riapre.	{s} is downloaded and verified. Cinecore closes, updates and reopens.	{s} está descargado y verificado. Cinecore se cierra, se actualiza y se vuelve a abrir.	
-yt-dlp non disponibile: controlla la connessione a internet	yt-dlp not available: check the internet connection	yt-dlp no disponible: comprueba la conexión a internet	
-YouTube rifiuta tutti i flussi di questo video	YouTube refuses every stream of this video	YouTube rechaza todos los flujos de este vídeo	
-Valore non accettato.	Value not accepted.	Valor no aceptado.	
-Anni {0}	{0}s	Años {0}	
+Trakt non consiglierà più “{s}”	Trakt won't recommend “{s}” any more	Trakt ya no recomendará «{s}»	Trakt 不再推荐“{s}”
+{s} è scaricato e verificato. Cinecore si chiude, si aggiorna e si riapre.	{s} is downloaded and verified. Cinecore closes, updates and reopens.	{s} está descargado y verificado. Cinecore se cierra, se actualiza y se vuelve a abrir.	{s} 已下载并验证。 Cinecore 关闭、更新并重新打开。
+yt-dlp non disponibile: controlla la connessione a internet	yt-dlp not available: check the internet connection	yt-dlp no disponible: comprueba la conexión a internet	yt-dlp 不可用：检查互联网连接
+YouTube rifiuta tutti i flussi di questo video	YouTube refuses every stream of this video	YouTube rechaza todos los flujos de este vídeo	YouTube 拒绝该视频的所有流媒体播放
+Valore non accettato.	Value not accepted.	Valor no aceptado.	价值不被接受。
+Anni {0}	{0}s	Años {0}	{0} 秒
