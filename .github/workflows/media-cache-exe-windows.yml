@@ -162,7 +162,7 @@ jobs:
             $p = Start-Process -FilePath $patch.FullName -ArgumentList "$silent /DIR=""$root""" -PassThru -Wait
             if ($p.ExitCode -ne 0) { throw "Playlist update failed at attempt $attempt (exit $($p.ExitCode))" }
             $installed = Get-FileHash $baseApp.Path
-            $backup = Get-FileHash (Join-Path $root '.cinecore-playlist-details-backup/CinecorePlayer2026.dll')
+            $backup = Get-FileHash (Join-Path $root '.cinecore-media-cache-backup/CinecorePlayer2026.dll')
             if ($installed.Hash -ine $after -or $backup.Hash -ine $baseApp.Hash) { throw 'Install or backup checksum mismatch' }
             if ((Get-FileHash $baseExe.Path).Hash -ine $baseExe.Hash -or (Get-FileHash $baseHost.Path).Hash -ine $baseHost.Hash) { throw 'Launcher or VideoHost was modified' }
           }
@@ -172,6 +172,7 @@ jobs:
           $p = Start-Process -FilePath $patch.FullName -ArgumentList "$silent /DIR=""$early""" -PassThru -Wait
           if ($p.ExitCode -ne 0 -or (Get-FileHash $earlyBefore.Path).Hash -ine $after) { throw 'Direct update from a4e8061 failed' }
           if ((Get-FileHash $earlyHost.Path).Hash -ine $earlyHost.Hash) { throw 'Updated a4e8061 VideoHost was changed unexpectedly' }
+          if ((Get-FileHash (Join-Path $early '.cinecore-media-cache-backup/CinecorePlayer2026.dll')).Hash -ine $earlyBefore.Hash) { throw 'a4e8061 backup checksum mismatch' }
           Write-Host 'Verified direct media-cache update from a4e8061 and 1a11e70.'
 
       - uses: actions/upload-artifact@v4
