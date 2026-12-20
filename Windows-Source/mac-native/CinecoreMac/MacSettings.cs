@@ -60,6 +60,7 @@ internal static class MacSettings
     public static string PlaybackHudSize => Get("playbackHudSize", OperatingSystem.IsWindows() ? "compact" : "normal");
     public static bool PlaybackQueueButton => Get("playbackQueueButton", OperatingSystem.IsWindows());
     public static bool PlaybackTouchGestures => OperatingSystem.IsWindows() && Get("playbackTouchGestures", true);
+    public static bool PlaybackQuietGestures => OperatingSystem.IsWindows() && Get("playbackQuietGestures", true);
     public static bool PlaybackHoldSpeed => OperatingSystem.IsWindows() && Get("playbackHoldSpeed", true);
     public static bool PlaybackMouseGestures => OperatingSystem.IsWindows() && Get("playbackMouseGestures", false);
     public static string PlaybackHorizontalGesture => Get("playbackHorizontalGesture", "seek");

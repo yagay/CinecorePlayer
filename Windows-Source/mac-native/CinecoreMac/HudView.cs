@@ -77,6 +77,7 @@ public sealed partial class HudView : Control
         ScanDirection = direction; _scanLabel = label;
         InvalidateVisual();
     }
+    public event Action<double, bool>? GestureSeekRequested;
     public event Action<double>? SeekRequested;  // secondi
     /// <summary>Clic sul video fuori dai comandi (menu dei DVD): true se e' stato usato. Punti in coordinate del controllo.</summary>
     public Func<Point, bool>? VideoClick;
@@ -107,6 +108,21 @@ public sealed partial class HudView : Control
     private double _gestureStartPosition, _gestureValue;
     private float _gestureStartVolume;
     private string? _gestureLabel;
+    private bool _gestureQuiet;
+    private Point? _quietReleaseAnchor;
+    private string? _quietFeedback;
+    private DateTime _quietFeedbackUntil;
+    internal bool CanKeepPlaybackControlsHidden => MacSettings.PlaybackQuietGestures && IsVisible && VideoVisible && IsPlaying
+        && !AlwaysVisible && !_forcedHide && !_infoOpen && !_castOpen && !InDiscMenu && _opacity <= .01f;
+
+    internal void ShowQuietSeekFeedback(double seconds) => ShowQuietFeedback(FormatTime(seconds));
+
+    private void ShowQuietFeedback(string text)
+    {
+        _quietFeedback = text;
+        _quietFeedbackUntil = DateTime.UtcNow.AddMilliseconds(650);
+        InvalidateVisual();
+    }
     private bool CompactHud => MacSettings.PlaybackHudSize != "normal";
     private int HudVariant => MacSettings.PlaybackHudSize switch { "compact" => 1, "small" => 2, _ => 0 };
 
@@ -163,7 +179,14 @@ public sealed partial class HudView : Control
     }
 
     /// <summary>Mostra l'HUD subito (nuovo file, tasto premuto).</summary>
-    public void Poke() { if (DiscMenuActive?.Invoke() == true) return; if (!_menuBlock) { _forcedHide = false; _wakeAnchor = null; } _lastMove = DateTime.UtcNow; }
+    public void Poke()
+    {
+        if (_gestureQuiet || InDiscMenu) return;
+        _quietReleaseAnchor = null;
+        _quietFeedback = null;
+        if (!_menuBlock) { _forcedHide = false; _wakeAnchor = null; }
+        _lastMove = DateTime.UtcNow;
+    }
 
     /// <summary>
     /// Menu di un DVD con pulsanti: l'HUD resta chiuso (tasti, Invio e mouse vanno al disco); il puntatore resta visibile.
@@ -206,6 +229,12 @@ public sealed partial class HudView : Control
     /// <summary>Il mouse si e' mosso sull'HUD nel punto <paramref name="at"/>: falso se l'HUD deve restare chiuso.</summary>
     private bool PointerActivity(Point at)
     {
+        if (_gestureQuiet) return false;
+        if (_quietReleaseAnchor is { } release)
+        {
+            if (Math.Abs(at.X - release.X) < 6 && Math.Abs(at.Y - release.Y) < 6) return false;
+            _quietReleaseAnchor = null;
+        }
         // Menu del disco: l'HUD resta bloccato (i pulsanti del disco sono spesso proprio in basso).
         if (InDiscMenu && _opacity <= .01f) return false;
         if (_forcedHide)
@@ -213,6 +242,7 @@ public sealed partial class HudView : Control
             if (_menuBlock || _wakeAnchor is not { } anchor || (Math.Abs(at.X - anchor.X) < WakeAfterHidePx && Math.Abs(at.Y - anchor.Y) < WakeAfterHidePx)) return false;
             _forcedHide = false; _wakeAnchor = null;
         }
+        if (_quietFeedback != null) { _quietFeedback = null; InvalidateVisual(); }
         _lastMove = DateTime.UtcNow;
         return true;
     }
@@ -223,8 +253,13 @@ public sealed partial class HudView : Control
         // HUD nascosto (libreria, impostazioni): il timer si ferma (prima 66 risvegli al secondo anche a riposo);
         // CursorTick qui sopra ha gia' rimesso il puntatore. Riparte quando l'HUD torna visibile.
         if (!IsVisible) { _timer.Stop(); return; }
+        if (_quietFeedback != null && DateTime.UtcNow >= _quietFeedbackUntil)
+        {
+            _quietFeedback = null;
+            InvalidateVisual();
+        }
         bool pointerBusy = _dragTimeline || _dragVol || _gesturePointer != null;
-        bool keep = !_forcedHide && (AlwaysVisible || !IsPlaying || pointerBusy || _infoOpen || _castOpen || (DateTime.UtcNow - _lastMove).TotalMilliseconds < Math.Max(IdleHideDelayMs, HideGraceMs));
+        bool keep = !_gestureQuiet && !_forcedHide && _quietFeedback == null && (AlwaysVisible || !IsPlaying || pointerBusy || _infoOpen || _castOpen || (DateTime.UtcNow - _lastMove).TotalMilliseconds < Math.Max(IdleHideDelayMs, HideGraceMs));
         // Menu del disco: l'HUD si chiude subito e resta chiuso finche' il puntatore non va sul bordo basso.
         if (keep && !pointerBusy && !_infoOpen && !_castOpen && InDiscMenu) keep = false;
         float target = keep ? 1f : 0f;
@@ -336,7 +371,11 @@ public sealed partial class HudView : Control
         if (_opacity <= 0.01f)
         {
             // Comandi nascosti: "Salta intro" / "Prossimo episodio" restano da soli.
-            if (PromptActive) using (ctx.PushTransform(Matrix.CreateScale(_scale, _scale))) DrawPrompts(ctx);
+            using (ctx.PushTransform(Matrix.CreateScale(_scale, _scale)))
+            {
+                if (PromptActive) DrawPrompts(ctx);
+                DrawPlaybackFeedback(ctx, size);
+            }
             return;
         }
         float op = Math.Clamp(_opacity, 0f, 1f);
@@ -351,12 +390,7 @@ public sealed partial class HudView : Control
         if (CastVisible) { DrawCastSheet(ctx, Math.Round(size.Width / _scale), Math.Round(size.Height / _scale)); return; }
         DrawTimeline(ctx, op);
         DrawTimelinePreview(ctx, op, size);
-        if (_gestureLabel is { } gesture)
-        {
-            var badge = new Rect(size.Width / _scale / 2 - 66, _rcTopBar.Bottom + 10, 132, 32);
-            ctx.DrawRectangle(new SolidColorBrush(Color.FromArgb(150, 5, 7, 10)), null, badge, 7, 7);
-            ShadowText(ctx, gesture, TimeFont, badge, Colors.White, TextAlignment.Center);
-        }
+        DrawPlaybackFeedback(ctx, size);
 
         DrawButton(ctx, _rcRemove, "close", op);
         DrawButton(ctx, _rcOpen, "library", op);
@@ -414,6 +448,16 @@ public sealed partial class HudView : Control
 
     // Caratteri di Windows: Segoe UI Semibold 10 e 14 punti a 96 dpi = 13,3 e 18,7 pixel; qui Inter SemiBold.
     private const double TimeFont = 13.3, TitleFont = 18.7;
+
+    private void DrawPlaybackFeedback(DrawingContext ctx, Size size)
+    {
+        if ((_gestureLabel ?? _quietFeedback) is not { } feedback) return;
+        double y = _opacity <= .01f ? 20 : _rcTopBar.Bottom + 8;
+        double width = Math.Max(58, MeasureText(feedback, TimeFont) + 20);
+        var badge = new Rect((size.Width / _scale - width) / 2, y, width, 26);
+        ctx.DrawRectangle(new SolidColorBrush(Color.FromArgb(158, 5, 7, 10)), null, badge, 6, 6);
+        ShadowText(ctx, feedback, TimeFont, badge, Colors.White, TextAlignment.Center);
+    }
 
     private void DrawTopBar(DrawingContext ctx, float op)
     {
@@ -672,7 +716,6 @@ public sealed partial class HudView : Control
         var props = e.GetCurrentPoint(this).Properties;
         // MainWindow intercetta il clic secondario a livello della finestra.
         if (props.IsRightButtonPressed || e.KeyModifiers.HasFlag(KeyModifiers.Control)) return;
-        _lastMove = DateTime.UtcNow;
         if (!props.IsLeftButtonPressed && e.Pointer.Type != PointerType.Touch) return;
         bool wasHidden = _opacity <= 0.01f;
         var p = Base(e);
@@ -695,6 +738,7 @@ public sealed partial class HudView : Control
             e.Handled = true; return;
         }
         if (videoSurface && VideoVisible && StartPlaybackGesture(e)) return;
+        Poke();
         if (wasHidden) return; // il primo clic sull'HUD nascosto lo fa solo ricomparire
         if (_rcTimelineHit.Contains(p) && Duration > 0)
         {
@@ -779,6 +823,8 @@ public sealed partial class HudView : Control
     public void CancelPointerInteraction()
     {
         ClearPlaybackGesture();
+        _quietReleaseAnchor = null;
+        _quietFeedback = null;
         _dragTimeline = _dragVol = _timelineHover = _volHot = false;
         _hot = null;
         DismissPreview();
@@ -794,6 +840,11 @@ public sealed partial class HudView : Control
         double x = _gestureStart.X / Math.Max(1, Bounds.Width);
         bool hold = MacSettings.PlaybackHoldSpeed && IsPlaying && (x <= .33 || x >= .67);
         if (!_gestureAllowDrag && !hold) return false;
+        bool quiet = CanKeepPlaybackControlsHidden;
+        if (!quiet) Poke();
+        _gestureQuiet = quiet;
+        _quietReleaseAnchor = null;
+        _quietFeedback = null;
         _gesturePointer = e.Pointer;
         if (hold)
         {
@@ -824,7 +875,7 @@ public sealed partial class HudView : Control
         double dx = current.X - _gestureStart.X, dy = current.Y - _gestureStart.Y;
         double travel = Math.Max(Math.Abs(dx), Math.Abs(dy));
         if (travel >= 12) _holdSpeedTimer?.Stop();
-        if (_holdSpeedActive) { _lastMove = DateTime.UtcNow; e.Handled = true; return true; }
+        if (_holdSpeedActive) { if (!_gestureQuiet) _lastMove = DateTime.UtcNow; e.Handled = true; return true; }
         if (_gestureAllowDrag && _gestureAxis == 0 && travel >= 18)
         {
             if (Math.Abs(dx) > Math.Abs(dy) * 1.25 && _gestureVideo && MacSettings.PlaybackHorizontalGesture == "seek") _gestureAxis = 1;
@@ -840,7 +891,7 @@ public sealed partial class HudView : Control
             _gestureValue = Math.Clamp(_gestureStartVolume - dy / Math.Max(220, Bounds.Height * .75), 0, 1);
             _gestureLabel = $"{_gestureValue:P0}";
         }
-        _lastMove = DateTime.UtcNow;
+        if (!_gestureQuiet) _lastMove = DateTime.UtcNow;
         e.Handled = true;
         InvalidateVisual();
         return true;
@@ -852,10 +903,18 @@ public sealed partial class HudView : Control
         UpdatePlaybackGesture(e);
         int axis = _gestureAxis;
         double value = _gestureValue;
+        bool quiet = _gestureQuiet;
+        bool wasHold = _holdSpeedActive;
         ClearPlaybackGesture();
-        e.Pointer.Capture(null);
-        if (axis == 1) { Position = value; SeekRequested?.Invoke(value); }
-        if (axis == 2) { Volume = (float)value; VolumeChanged?.Invoke((float)value); }
+        if (quiet) _quietReleaseAnchor = e.GetPosition(this);
+        if (axis == 1) { Position = value; GestureSeekRequested?.Invoke(value, quiet); }
+        if (axis == 2)
+        {
+            Volume = (float)value;
+            VolumeChanged?.Invoke((float)value);
+            if (quiet) ShowQuietFeedback($"{value:P0}");
+        }
+        if (quiet && axis == 0 && !wasHold) Poke();
         e.Handled = true;
         InvalidateVisual();
         return true;
@@ -876,6 +935,7 @@ public sealed partial class HudView : Control
         EndHoldSpeed();
         var pointer = _gesturePointer;
         _gesturePointer = null;
+        _gestureQuiet = false;
         _gestureAxis = 0;
         _gestureLabel = null;
         if (pointer?.Captured == this) pointer.Capture(null);

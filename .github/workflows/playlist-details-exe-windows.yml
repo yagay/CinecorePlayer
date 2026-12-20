@@ -23,6 +23,7 @@ jobs:
             8.0.x
             9.0.x
       - run: python tests/windows-flat-queue.py
+      - run: python tests/windows-quiet-gestures.py
       - run: dotnet run --project tests/queue-order/QueueOrder.csproj -c Release
       - uses: actions/download-artifact@v4
         with:
@@ -83,7 +84,7 @@ jobs:
             if ((Get-FileHash "fresh/$name").Hash -ine (Get-FileHash (Join-Path $root $name)).Hash) { throw "App runtime dependencies changed: $name" }
           }
           $lang = 'Windows-Source/mac-native/CinecoreMac/Lang/strings.tsv'
-          python -c "import pathlib,sys; p=pathlib.Path(sys.argv[1]).read_bytes(); rows=p.decode('utf-8-sig').splitlines()[1:]; assert len(rows)==1976 and all(len(f)==4 and f[3].strip() for f in (r.split(chr(9)) for r in rows)); assert p in pathlib.Path(sys.argv[2]).read_bytes()" $lang fresh/CinecorePlayer2026.dll
+          python -c "import pathlib,sys; p=pathlib.Path(sys.argv[1]).read_bytes(); rows=p.decode('utf-8-sig').splitlines()[1:]; assert len(rows)==1977 and all(len(f)==4 and f[3].strip() for f in (r.split(chr(9)) for r in rows)); assert p in pathlib.Path(sys.argv[2]).read_bytes()" $lang fresh/CinecorePlayer2026.dll
           if ($LASTEXITCODE -ne 0) { throw 'Simplified Chinese resource verification failed' }
           New-Item -ItemType Directory -Force staging,output | Out-Null
           Copy-Item fresh/CinecorePlayer2026.dll staging/delta-main.dll

@@ -491,6 +491,7 @@ public sealed partial class MainWindow : Window
         _hud.SkipClicked += s => { if (ScanActive) StepScan(Math.Sign(s), fromHud: true); else SeekTo(_hud.Position + s); };
         _hud.ScanStepRequested += dir => StepScan(dir, fromHud: true);
         _hud.SeekRequested += SeekTo;
+        _hud.GestureSeekRequested += SeekTo;
         _hud.FullscreenClicked += ToggleFullscreen;
         _hud.OpacityChanged += _ => ApplyWindowButtonsAlpha();
         _hud.CloseClicked += () => Close();
@@ -2423,13 +2424,16 @@ public sealed partial class MainWindow : Window
         _goTo.Open(_hud.Position, _hud.Duration);
     }
 
-    private void SeekTo(double seconds)
+    private void SeekTo(double seconds) => SeekTo(seconds, false);
+
+    private void SeekTo(double seconds, bool keepHudHidden)
     {
         if (_hud.Duration > 0) seconds = Math.Clamp(seconds, 0, _hud.Duration);
         _hud.Position = Math.Max(0, seconds);
         _dropSamples.Clear();
         _video.Seek(Math.Max(0, seconds));
-        _hud.Poke();
+        if (keepHudHidden) _hud.ShowQuietSeekFeedback(seconds);
+        else _hud.Poke();
     }
 
     private string? _filmVolumeKey;
@@ -2620,7 +2624,8 @@ public sealed partial class MainWindow : Window
             e.Handled = true;
             return;
         }
-        _hud.Poke();
+        bool quietSeek = (e.Key is Key.Left or Key.Right) && _hud.CanKeepPlaybackControlsHidden;
+        if (!quietSeek) _hud.Poke();
         bool cmd = e.KeyModifiers.HasFlag(PlatformKeys.Command);
         switch (e.Key)
         {
@@ -2643,8 +2648,8 @@ public sealed partial class MainWindow : Window
                 dvdNav.Move(e.Key switch { Key.Up => "up", Key.Down => "down", Key.Left => "left", _ => "right" }); break;
             case Key.Enter or Key.Return when _video.ActiveDvdNav is { Buttons: > 0 } dvdNav: dvdNav.Activate(); break;
             case Key.Space: TogglePlay(); break;
-            case Key.Left: SeekTo(_hud.Position - 10); break;
-            case Key.Right: SeekTo(_hud.Position + 10); break;
+            case Key.Left: SeekTo(_hud.Position - 10, quietSeek); break;
+            case Key.Right: SeekTo(_hud.Position + 10, quietSeek); break;
             case Key.Up: if (TryAmplifierVolume(step: +1)) break; if (!TryStepVolumeBoost(+1)) { _volume = Math.Min(1, _volume + .05f); _hud.Volume = _volume; ApplyVolume(); RememberFilmVolume(); } break;
             case Key.Down: if (TryAmplifierVolume(step: -1)) break; if (!TryStepVolumeBoost(-1)) { _volume = Math.Max(0, _volume - .05f); _hud.Volume = _volume; ApplyVolume(); RememberFilmVolume(); } break;
             // DVD come su Windows: M porta al menu del disco, Indietro torna al menu precedente.
